@@ -1,15 +1,19 @@
 name: Cross-platform CI
 on:
-  push:
   pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   tests:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         node: ['22', '24', '26']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -17,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
@@ -30,3 +34,42 @@ jobs:
         with:
           name: audit-${{ matrix.os }}
           path: artifacts/audit
+
+  # Not part of the required gate: hosted macOS runners have repeatedly stayed queued until cancelled.
+  tests-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        node: ['22', '24', '26']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: npm run validate
+      - run: npm run doctor
+      - run: node packages/cli/evalsutra.mjs audit --out artifacts/audit
+      - run: node scripts/build-docs.mjs --check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.node == '24'
+        with:
+          name: audit-${{ matrix.os }}
+          path: artifacts/audit
+
+  gate:
+    name: CI gate
+    needs: [tests]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every Linux and Windows test job to pass
+        env:
+          RESULT: ${{ needs.tests.result }}
+        run: test "$RESULT" = "success"

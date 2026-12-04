@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased (repository hardening)
+- Added CodeQL, OpenSSF Scorecard, gitleaks secret scan, dependency review, actionlint, zizmor and a packed-tarball smoke test.
+- CI: a single "CI gate" check covers Linux and Windows; macOS runs but is not required.
+- Added CODEOWNERS and a pull request template; main branch is protected.
+
 ## Unreleased (documentation)
 - Rebuilt the documentation website: landing page, sidebar navigation, light theme by default with a dark toggle, mobile menu, flowcharts, charts and architecture figures.
 - New pages: real-world scenarios (terminal output computed by the engine at build time) and how it works. User guide rewritten.
