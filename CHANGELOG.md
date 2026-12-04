@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (repository hardening)
+- One logo (assets/logo.svg) on the README and docs site; repository hygiene rules for editor agents; removed internal prompt and planning documents under docs/ (docs/STATUS.md stays).
 - Fixed code scanning findings: skill install now creates files exclusively and never writes through a symlinked lock file; audit Markdown escapes backslashes; check-then-use file races removed.
 - Added CodeQL, OpenSSF Scorecard, gitleaks secret scan, dependency review, actionlint, zizmor and a packed-tarball smoke test.
 - CI: a single "CI gate" check covers Linux and Windows; macOS runs but is not required.

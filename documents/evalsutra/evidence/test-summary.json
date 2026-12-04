@@ -3,9 +3,9 @@
   "node": "v24.15.0",
   "platform": "win32",
   "exitCode": 0,
-  "tests": 59,
+  "tests": 60,
   "pass": 58,
   "fail": 0,
-  "skipped": 1,
+  "skipped": 2,
   "cancelled": 0
 }
