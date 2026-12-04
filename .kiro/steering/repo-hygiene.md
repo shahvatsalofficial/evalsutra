@@ -1,0 +1,11 @@
+---
+inclusion: always
+---
+
+# Public repo hygiene
+
+Kiro, Claude, Cursor, and Antigravity follow the same bar. Full text: `.cursor/skills/repo-hygiene/SKILL.md`.
+
+Delete a file in the same session once it has been used and nothing public still needs it. Do not commit scratch prompts, duplicate docs, or ClickUp dumps. `steering/` is local and gitignored.
+
+One logo, `assets/logo.svg`, on the README and the docs site. Do not add a nineteenth skill under `.agents/skills/`.

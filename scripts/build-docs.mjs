@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSyn
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, icon, logo, FAVICON, flow, decision, bars, layers, ladder, terminal, resetIds } from '../documents/site/diagrams.mjs';
+import { esc, icon, logo, flow, decision, bars, layers, ladder, terminal, resetIds } from '../documents/site/diagrams.mjs';
 import { evaluateSuite, compareReports, readJson, ASSERTION_TYPES } from '../packages/core/evaluate.mjs';
 import { analyzeTrace } from '../packages/core/trace.mjs';
 import { exportCapsule, verifyCapsule } from '../packages/core/capsule.mjs';
@@ -190,7 +190,7 @@ function shell({ file, title, desc, body, cur, docs, base = '', landing = false,
   const main = landing ? `<div class="doc">${sidebar}</div><main id="main">${body}</main>` : `<div class="doc">${sidebar}<main class="prose" id="main">${body}</main>${tocHtml}</div>`;
   const url = SITE + (file === 'index.html' ? '' : file);
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'EvalSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: VERSION, license: 'https://www.apache.org/licenses/LICENSE-2.0', codeRepository: REPO, url: SITE, author: { '@type': 'Person', name: 'Vatsal Shah' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Evidence-first, offline AI agent evaluation.' });
-  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${FAVICON}"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script></head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/logo.svg"><meta property="og:image" content="${SITE}html/assets/logo.svg"><meta name="twitter:image" content="${SITE}html/assets/logo.svg"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script></head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
 }
 
 function loadDocs() {
@@ -250,7 +250,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const files = [
     ...Object.entries(buildDocs()).map(([n, c]) => [join(OUT, n), c]),
     ...Object.entries(evidencePages()).map(([n, c]) => [join(SRC, 'evidence', n), c]),
-    ...['site.css', 'site.js'].map(n => [join(OUT, 'assets', n), readFileSync(join(ROOT, 'documents/site', n), 'utf8').replace(/\r\n/g, '\n')])
+    ...['site.css', 'site.js'].map(n => [join(OUT, 'assets', n), readFileSync(join(ROOT, 'documents/site', n), 'utf8').replace(/\r\n/g, '\n')]),
+    [join(OUT, 'assets', 'logo.svg'), readFileSync(join(ROOT, 'assets/logo.svg'), 'utf8').replace(/\r\n/g, '\n')]
   ];
   mkdirSync(join(OUT, 'assets'), { recursive: true });
   const stale = [];

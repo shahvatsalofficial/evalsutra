@@ -1,0 +1,15 @@
+---
+description: After any EvalSutra change, update the local steering knowledge base
+alwaysApply: true
+---
+
+# Steering knowledge base
+
+`steering/` at the repo root is the living handoff. It is gitignored. Do not commit it. Do not copy it to ClickUp. `artifacts/notes.md` is stale.
+
+Before you stop:
+
+1. Update the steering file the change touches (`product.md`, `structure.md`, or `handoff.md`).
+2. Add one session-log line to `steering/handoff.md`, including where work stopped.
+
+Do not claim a planned feature is shipped. `GO_CANDIDATE` is not deployment approval.

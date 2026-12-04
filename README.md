@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="88" height="88" alt="EvalSutra AI logo">
+</p>
+
 # EvalSutra AI
 
 **The Agent Evaluation & Reliability Intelligence Platform**
@@ -154,10 +158,6 @@ Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-s
 
 See [CITATION.cff](CITATION.cff). Machine-readable summary for AI search tools: [llms.txt](llms.txt).
 
-## Keywords
-
-AI agent evaluation, LLM evals, agent testing, agent reliability, tool-use evaluation, prompt injection testing, regression testing for AI agents, offline evaluation, Claude Code skills, Cursor skills, Codex skills, Gemini CLI skills, GitHub Copilot skills, agent skills, release gate, evidence-based AI testing.
-
 ---
 
-Created by Vatsal Shah · [GitHub](https://github.com/shahvatsalofficial/evalsutra) · Apache-2.0
+Created by Vatsal Shah · [GitHub](https://github.com/shahvatsalofficial/evalsutra) · [Docs](https://shahvatsalofficial.github.io/evalsutra/) · Apache-2.0

@@ -7,3 +7,7 @@ artifacts/
 !.env.example
 .DS_Store
 .claude/
+
+# Local knowledge base at the repo root. Do not commit.
+# Leading slash keeps .kiro/steering/ (the public rule) trackable.
+/steering/

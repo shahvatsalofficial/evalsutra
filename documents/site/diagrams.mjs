@@ -108,7 +108,6 @@ export function ladder() {
 const LOGO_PATHS = '<circle cx="14.5" cy="14.5" r="7.5"/><path d="M11.5 14.5l2.2 2.2 4-4.4M20 20l5 5"/>';
 const TILE = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b3fd6"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#${id})"/><g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${LOGO_PATHS}</g>`;
 export const logo = (size = 30) => `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true">${TILE('lg' + (++uid))}</svg>`;
-export const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${TILE('g')}</svg>`);
 
 /** Terminal mock-up (always dark). Lines starting with $ are commands. */
 export function terminal(lines, title = 'terminal') {
