@@ -1,3 +1,4 @@
 # Claude Project Instructions
-Read `AGENTS.md` and `docs/master-claude-prompt.md` before major work.
+Read `AGENTS.md` and `steering/handoff.md` before major work. Public docs are `documents/evalsutra/` and `docs/STATUS.md`. Do not recreate internal prompt files.
+After any change, update `steering/` before you stop and add one line to `steering/handoff.md`. Delete scratch files in the same session. Full rule: `.cursor/skills/repo-hygiene/SKILL.md`. Do not copy the knowledge base to ClickUp. `steering/` is gitignored. Never commit a token.
 This repository is a verified starter, not the full product. Implement honest, small, testable milestones. Confirm installations and permissions; prefer project-local tooling. Use the host AI capabilities for code authoring; do not assume private inference APIs are accessible to `.sh` / `.ps1` launchers. Never self-approve release or silently deploy.

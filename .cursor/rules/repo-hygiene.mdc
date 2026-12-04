@@ -1,0 +1,14 @@
+---
+description: Delete scratch files and keep the public EvalSutra repo at release quality
+alwaysApply: true
+---
+
+# Public repo hygiene
+
+Follow `.cursor/skills/repo-hygiene/SKILL.md`.
+
+- Delete a file in the same session if nothing public, no test, and no CLI still needs it.
+- Do not commit scratch prompts, duplicate docs, ClickUp exports, or a second knowledge base. `steering/` stays gitignored.
+- One logo: `assets/logo.svg`. README and GitHub Pages use it. Do not add another mark.
+- Do not add a folder under `.agents/skills/` (the audit requires exactly 18 product skills).
+- Before you stop: `git status` has no leftover scratch file. If docs or the logo changed, run `node scripts/build-docs.mjs`.

@@ -1,2 +1,4 @@
-# Gemini CLI guidance
-Follow `AGENTS.md` and `docs/master-claude-prompt.md`. Portable agent skills are located in `.agents/skills/`. Validate discovery in your installed Gemini CLI version. Avoid any additional AI key for local replay evaluations.
+# Gemini CLI and Antigravity guidance
+Follow `AGENTS.md` and `steering/handoff.md`. Public docs are `documents/evalsutra/` and `docs/STATUS.md`. Portable product skills are in `.agents/skills/` (exactly 18). The hygiene rule is `.cursor/skills/repo-hygiene/SKILL.md`, also in `.agent/rules/repo-hygiene.md`. Validate discovery in your installed Gemini CLI or Antigravity version. Avoid any additional AI key for local replay evaluations.
+
+After any change, update `steering/` before you stop, add one line to `steering/handoff.md`, and delete scratch files from the same session. Do not copy the knowledge base to ClickUp. `steering/` is gitignored. Never commit a token.

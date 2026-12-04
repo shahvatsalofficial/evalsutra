@@ -208,7 +208,7 @@
     {
       "category": "Security",
       "id": "S3",
-      "title": "Secret scan over 149 text files",
+      "title": "Secret scan over 158 text files",
       "expected": "0 files with credential patterns",
       "observed": "0",
       "status": "pass",
