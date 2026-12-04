@@ -2,13 +2,22 @@
 
 ## Pipeline
 
-Files: `.github/workflows/ci.yml` (tests) and `publish.yml` (npm release). Triggers: push and pull request for CI; a published GitHub release for npm. CI permissions: `contents: read` only. Actions are pinned to full commit SHAs (checkout v7.0.1, setup-node v7.1.0, upload-artifact v7.0.2); Dependabot proposes weekly updates.
+Workflows live in `.github/workflows/`. Default permission is `contents: read`. Actions are pinned to full commit SHAs and downloaded tools are checked against a SHA-256; Dependabot proposes weekly updates.
 
-| Job | Matrix | Steps |
-|---|---|---|
-| `tests` | Ubuntu, Windows, macOS × Node 22, 24, 26 | `npm test`, `npm run validate`, `npm run doctor`, `audit`, docs freshness check |
+| Workflow | Runs on | What it does | Required to merge |
+|---|---|---|---|
+| `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, audit, docs freshness | yes, through the single check `CI gate` |
+| `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
+| `quality.yml` | push to main, pull request | syntax check; install the packed tarball in a clean folder and run it; actionlint; zizmor | yes |
+| `security.yml` | push to main, pull request, weekly | gitleaks over the full history; dependency review (pull requests only) | yes |
+| `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
+| `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
+| `pages.yml` | push to main touching `documents/` | deploys this documentation site | no |
+| `publish.yml` | published GitHub release | npm publish with provenance | no |
 
-No secrets are used. No network is needed by the tests. A failing job blocks nothing automatically unless branch protection requires it; enable branch protection with the `tests` checks required.
+## Branch protection
+
+`main` accepts changes only through a pull request. The checks marked required above must pass on an up-to-date branch. History is linear, force pushes and deletion are blocked, review conversations must be resolved, and the rules apply to administrators. No approving review is required because there is one maintainer. Secret scanning, push protection and Dependabot alerts are enabled in repository settings.
 
 <!--@diagram:ci-->
 
@@ -29,7 +38,7 @@ No secrets are used. No network is needed by the tests. A failing job blocks not
 2. `node packages/cli/evalsutra.mjs audit` is `PASS`.
 3. `node scripts/build-docs.mjs` and `node scripts/build-evidence.mjs` re-run; commit results.
 4. Update `CHANGELOG.md`, `package.json` version, `.claude-plugin/plugin.json` version, `CITATION.cff`.
-5. Push; wait for all CI jobs green.
+5. Open a pull request; wait for the required checks; squash merge.
 6. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 7. `gh release create vX.Y.Z --notes-file ...`.
 8. Optional npm publish (maintainer's account, see below).
@@ -53,4 +62,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot for Actions, provenance publish workflow (untested). Still open: dependency review, secret scanning (Gitleaks), CodeQL, OpenSSF Scorecard, SBOM, signed releases. None of the open items is claimed as done.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, provenance publish workflow (not yet run successfully). Still open: SBOM, signed releases, fuzzing, an OpenSSF Best Practices badge, a second reviewer. None of the open items is claimed as done.
