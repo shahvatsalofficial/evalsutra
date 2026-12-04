@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased (repository hardening)
+- Fixed code scanning findings: skill install now creates files exclusively and never writes through a symlinked lock file; audit Markdown escapes backslashes; check-then-use file races removed.
 - Added CodeQL, OpenSSF Scorecard, gitleaks secret scan, dependency review, actionlint, zizmor and a packed-tarball smoke test.
 - CI: a single "CI gate" check covers Linux and Windows; macOS runs but is not required.
 - Added CODEOWNERS and a pull request template; main branch is protected.

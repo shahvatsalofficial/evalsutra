@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, realpathSync, lstatSync, rmSync, rmdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync, realpathSync, lstatSync, rmSync, rmdirSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sha256 } from '../core/security.mjs';
@@ -10,6 +10,18 @@ const LOCK = '.evalsutra-install.json';
 export function listSkills() {
   const dir = join(ROOT, '.agents/skills');
   return readdirSync(dir).filter(n => existsSync(join(dir, n, 'SKILL.md'))).sort();
+}
+
+// Missing file gives null; any other read error still throws.
+function readIfPresent(path) {
+  try { return readFileSync(path); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+}
+
+// Exclusive temp file then rename: a symlink planted at the lock path is replaced, never written through.
+function writeLock(path, lock) {
+  const tmp = `${path}.${process.pid}.tmp`;
+  writeFileSync(tmp, JSON.stringify(lock, null, 2) + '\n', { flag: 'wx' });
+  renameSync(tmp, path);
 }
 
 // Refuse if the target resolves outside the project (symlink escape / traversal).
@@ -37,14 +49,14 @@ export function install({ ide, project, skills, dryRun }) {
   if (clobber.length) throw new Error(`Refusing to overwrite existing skill: ${clobber[0].target}`);
   if (!dryRun) {
     const lockPath = join(base, LOCK);
-    const lock = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, 'utf8')) : { files: {} };
+    const lock = JSON.parse(readIfPresent(lockPath) ?? '{"files":{}}');
     for (const i of items) {
       mkdirSync(dirname(i.target), { recursive: true });
       if (lstatSync(dirname(i.target)).isSymbolicLink()) throw new Error('Refusing symlinked skill directory');
-      writeFileSync(i.target, i.content);
+      writeFileSync(i.target, i.content, { flag: 'wx' }); // fails if the file appeared after the check above
       lock.files[`${i.name}/SKILL.md`] = sha256(i.content);
     }
-    writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n');
+    writeLock(lockPath, lock);
   }
   return { base, dryRun: !!dryRun, files: items.map(i => i.target) };
 }
@@ -53,16 +65,18 @@ export function install({ ide, project, skills, dryRun }) {
 export function uninstall({ ide, project, dryRun }) {
   const { base } = plan(ide, project, null);
   const lockPath = join(base, LOCK);
-  if (!existsSync(lockPath)) throw new Error('No EvalSutra install record found');
-  const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
+  const record = readIfPresent(lockPath);
+  if (!record) throw new Error('No EvalSutra install record found');
+  const lock = JSON.parse(record);
   const removed = [], kept = [];
   for (const [rel, hash] of Object.entries(lock.files)) {
     const f = join(base, rel);
-    if (!existsSync(f)) continue;
-    if (sha256(readFileSync(f)) !== hash) { kept.push(f); continue; }
+    const current = readIfPresent(f);
+    if (!current) continue;
+    if (sha256(current) !== hash) { kept.push(f); continue; }
     removed.push(f);
     if (!dryRun) { rmSync(f); try { rmdirSync(dirname(f)); } catch { /* dir not empty */ } }
   }
-  if (!dryRun) { if (kept.length) { for (const f of removed) delete lock.files[relative(base, f).split(sep).join('/')]; writeFileSync(lockPath, JSON.stringify(lock, null, 2) + '\n'); } else rmSync(lockPath); }
+  if (!dryRun) { if (kept.length) { for (const f of removed) delete lock.files[relative(base, f).split(sep).join('/')]; writeLock(lockPath, lock); } else rmSync(lockPath); }
   return { removed, keptModified: kept, dryRun: !!dryRun };
 }
