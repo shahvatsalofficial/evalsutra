@@ -30,7 +30,7 @@ const GROUPS = [
 const ORDER = GROUPS.flatMap(g => g[1]);
 
 // ---------- markdown ----------
-const slug = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const unmd = t => t.replace(/[`*_]/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 // Only http(s), mailto, relative and fragment links survive; javascript: and data: are dropped.
 function safeUrl(u) { const d = u.replace(/&amp;/g, '&'); return /^(https?:|mailto:|#|\.{0,2}\/|[A-Za-z0-9_.-]+(\/|#|$))/i.test(d) && !/^(javascript|data|vbscript):/i.test(d) ? esc(d) : '#'; }
@@ -91,7 +91,7 @@ export function mdToHtml(md, directive = () => '') {
       const tag = ordered ? 'ol' : 'ul';
       out.push(`<${tag}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${tag}>`); continue;
     }
-    if (!l.trim() || /^<!--.*-->\s*$/.test(l)) { i++; continue; }
+    if (!l.trim() || (l.startsWith('<!--') && l.trimEnd().endsWith('-->'))) { i++; continue; }
     const buf = [lines[i++]];
     while (i < lines.length && lines[i].trim() && !BRK.test(lines[i])) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join(' '))}</p>`);

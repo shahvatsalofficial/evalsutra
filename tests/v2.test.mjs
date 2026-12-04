@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, existsSync, symlinkSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, existsSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { evaluateAssertion, evaluateSuite, validateSuite, compareReports, readJson } from '../packages/core/evaluate.mjs';
@@ -113,8 +113,7 @@ test('install all skills, dry-run, uninstall respects edits', () => {
   assert.equal(run('install', '--ide', 'cursor', '--project', p).status, 0);
   assert.equal(run('list-skills').stdout.trim().split('\n').length, 18);
   const f = join(p, '.cursor/skills/evalsutra-verify/SKILL.md');
-  assert.ok(existsSync(f));
-  writeFileSync(f, 'edited');
+  writeFileSync(f, 'edited', { flag: 'r+' }); // r+ fails if the skill was not installed
   const u = JSON.parse(run('uninstall', '--ide', 'cursor', '--project', p).stdout);
   assert.equal(u.keptModified.length, 1);
   assert.equal(u.removed.length, 17);
@@ -133,3 +132,10 @@ test('skills: canonical and plugin copies identical, valid frontmatter', () => {
   }
 });
 test('trace CLI exit code', () => assert.equal(run('trace', 'analyze', '--input', 'examples/traces/bad-trace.json', '--forbid', 'run_tests').status, 2));
+test('install never writes through a symlinked lock file', { skip: process.platform === 'win32' }, () => {
+  const p = tmp(), outside = join(tmp(), 'victim.json');
+  mkdirSync(join(p, '.claude/skills'), { recursive: true });
+  symlinkSync(outside, join(p, '.claude/skills/.evalsutra-install.json'));
+  assert.equal(run('install', '--ide', 'claude', '--project', p).status, 0);
+  assert.ok(!existsSync(outside));
+});

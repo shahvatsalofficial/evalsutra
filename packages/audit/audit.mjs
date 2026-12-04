@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { join, relative } from 'node:path';
 import { ROOT } from '../cli/install.mjs';
 import { evaluateAssertion, evaluateSuite, validateSuite, compareReports, readJson } from '../core/evaluate.mjs';
 import { analyzeTrace } from '../core/trace.mjs';
@@ -116,7 +116,7 @@ export function runAudit({ root = ROOT } = {}) {
   const files = walk(root).filter(textFile);
   const leaks = files.filter(f => hasSecret(readFileSync(f, 'utf8'))).map(f => relative(root, f));
   add('Security', 'S3', `Secret scan over ${files.length} text files`, '0 files with credential patterns', `${leaks.length}`, leaks.length === 0, leaks.join(', '));
-  const banned = ['node:' + 'http', 'node:' + 'https', 'node:' + 'net', 'node:' + 'dgram', 'node:' + 'child_process', 'node:' + 'worker_threads', 'fe' + 'tch(', 'ev' + 'al(', 'new Fun' + 'ction'];
+  const banned = ['node:' + 'http', 'node:' + 'https', 'node:' + 'net', 'node:' + 'dgram', 'node:' + 'child_process', 'node:' + 'worker_threads', 'fe' + 'tch(', 'ev' + 'al(', ['new Fun', 'ction'].join('')];
   const src = files.filter(f => /packages[\\/].*\.mjs$/.test(f));
   const hits = [];
   for (const f of src) { const t = readFileSync(f, 'utf8'); for (const b of banned) if (t.includes(b)) hits.push(`${relative(root, f)}: ${b}`); }
@@ -160,7 +160,7 @@ export function runAudit({ root = ROOT } = {}) {
   };
 }
 
-const mdCell = s => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const mdCell = s => String(s).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 export function auditMarkdown(a) {
   const rows = a.checks.map(c => `| ${c.id} | ${c.category} | ${mdCell(c.title)} | ${mdCell(c.expected)} | ${mdCell(c.observed)} | ${c.status.toUpperCase()} |`).join('\n');
   const cats = a.categories.map(c => `| ${c.category} | ${c.passed}/${c.total} |`).join('\n');
