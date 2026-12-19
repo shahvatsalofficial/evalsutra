@@ -134,7 +134,8 @@ function xmlWellFormed(xml) {
 }
 
 test('A1 nested-group ReDoS patterns are rejected and finish immediately', () => {
-  for (const p of ['^((a+))+$', '^((a|aa))+$', '^((a|b))+$', '^(a{2,})+$']) {
+  const patterns = JSON.parse(readFileSync(join(root, 'tests/fixtures/redos-patterns.json'), 'utf8')).patterns;
+  for (const p of patterns) {
     assert.equal(unsafeRegex(p), true, p);
     const t0 = Date.now();
     const r = evaluateAssertion({ type: 'regex', value: p }, { output: 'a'.repeat(24) + '!' });
