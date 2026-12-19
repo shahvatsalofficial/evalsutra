@@ -21,7 +21,7 @@ const tmp = () => mkdtempSync(join(tmpdir(), 'esa-'));
 const suite = readJson(join(root, 'suites/demo.json'));
 const good = readJson(join(root, 'examples/demo-observations.json'));
 
-const REDOS = ['^(a|aa)+$', '^(a|a)*$', '^(a?){30}a{30}$', '(a+)+$', '(a|a?)+$', '^(a+)+$'];
+const REDOS = readJson(join(root, 'tests/fixtures/redos-patterns.json')).patterns;
 
 test('A1 review ReDoS patterns are rejected', () => {
   for (const p of REDOS) assert.equal(unsafeRegex(p), true, p);
