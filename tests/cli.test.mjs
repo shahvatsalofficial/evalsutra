@@ -15,7 +15,9 @@ test('CLI run writes attributable reports',()=>{
  const out=mkdtempSync(join(tmpdir(),'evalsutra-reports-'));
  const p=run('run','--suite','examples/suite.json','--observations','examples/observations.json','--out',out);
  assert.equal(p.status,0,p.stderr);
+ const jsonStart=p.stdout.indexOf('{');
  const r=JSON.parse(readFileSync(join(out,'report.json'),'utf8'));
+ assert.ok(jsonStart>=0);
  assert.match(r.warning,/no target agent was executed/i);
  assert.equal(r.releaseGate,'GO_CANDIDATE');
  assert.ok(existsSync(join(out,'report.md')));

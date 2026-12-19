@@ -86,7 +86,7 @@ test('CLI run writes 4 files, exit codes, dry-run writes none', () => {
   const o2 = tmp();
   assert.equal(run('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations-bad.json', '--out', o2, '--dry-run').status, 2);
   assert.ok(!existsSync(join(o2, 'report.json')));
-  assert.equal(run('run', '--runner', 'docker').status, 1);
+  assert.equal(run('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations.json', '--runner', 'docker').status, 1);
 });
 test('CLI invalid evidence exits 4', () => {
   const f = join(tmp(), 's.json');

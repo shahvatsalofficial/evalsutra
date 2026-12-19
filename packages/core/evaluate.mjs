@@ -1,37 +1,90 @@
-import { readFileSync } from 'node:fs';
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+import { readFileSync, statSync } from 'node:fs';
 import { wilson } from './stats.mjs';
+import { digest } from './security.mjs';
 
-export const SCORING_VERSION = 'scoring-v2';
+export const SCORING_VERSION = 'scoring-v3';
 export const SOURCE_TYPES = ['actual_run', 'imported_trace', 'human_label', 'test_fixture', 'model_judge', 'unverified_claim'];
-// Sources that are opinions or claims: they may reveal failures but never prove a pass.
-const WEAK_SOURCES = new Set(['model_judge', 'unverified_claim']);
+// Sources that are opinions, claims, or unlabelled: they may reveal failures but never prove a pass.
+const WEAK_SOURCES = new Set(['model_judge', 'unverified_claim', 'unspecified']);
 const TEXT = ['equals', 'normalized_equals', 'contains', 'not_contains', 'regex', 'json_has_keys'];
 const TOOLS = ['required_tools', 'forbidden_tools', 'tool_order'];
 export const ASSERTION_TYPES = [...TEXT, ...TOOLS, 'max_steps', 'max_latency_ms'];
+export const MAX_JSON_BYTES = 2_000_000;
+export const MAX_JSON_DEPTH = 32;
+
+function jsonDepth(value, depth = 0) {
+  if (depth > MAX_JSON_DEPTH) return depth;
+  if (Array.isArray(value)) {
+    let max = depth;
+    for (const item of value) max = Math.max(max, jsonDepth(item, depth + 1));
+    return max;
+  }
+  if (value && typeof value === 'object') {
+    let max = depth;
+    for (const item of Object.values(value)) max = Math.max(max, jsonDepth(item, depth + 1));
+    return max;
+  }
+  return depth;
+}
 
 export function readJson(path) {
-  try { return JSON.parse(readFileSync(path, 'utf8')); }
-  catch (e) { throw new Error(`cannot read JSON ${path}: ${e.message}`); }
+  try {
+    const st = statSync(path);
+    if (!st.isFile()) throw new Error('not a file');
+    if (st.size > MAX_JSON_BYTES) throw new Error(`file larger than ${MAX_JSON_BYTES} bytes`);
+    const parsed = JSON.parse(readFileSync(path, 'utf8'));
+    if (jsonDepth(parsed) > MAX_JSON_DEPTH) throw new Error(`JSON deeper than ${MAX_JSON_DEPTH}`);
+    return parsed;
+  } catch (e) { throw new Error(`cannot read JSON ${path}: ${e.message}`); }
 }
 
-// shortcut: heuristic ReDoS guard (length cap + nested quantifier/backreference ban); upgrade to RE2 if untrusted suites become common.
+// Conservative ReDoS guard: reject nested quantifiers, quantified alternation, backreferences,
+// lookaround, and counted repeats above 20. Supported patterns are a documented subset, not full JS regex.
 export function unsafeRegex(p) {
-  return typeof p !== 'string' || !p || p.length > 200 || /\([^)]*[+*][^)]*\)[+*{]/.test(p) || /\\[1-9]/.test(p);
+  if (typeof p !== 'string' || !p || p.length > 200) return true;
+  if (/\\[1-9]/.test(p) || /\(\?/.test(p)) return true;
+  if (/\([^)]*[+*?][^)]*\)[+*{]/.test(p)) return true;
+  if (/\([^)]*\|[^)]*\)[+*{?]/.test(p)) return true;
+  if (/\([^)]*[+*][^)]*\)[+*{]/.test(p)) return true;
+  for (const m of p.matchAll(/\{(\d+)(?:,(\d*))?\}/g)) {
+    const a = Number(m[1]);
+    const b = m[2] === undefined || m[2] === '' ? a : Number(m[2]);
+    if (!Number.isFinite(a) || a > 20 || (Number.isFinite(b) && b > 20)) return true;
+  }
+  return false;
 }
+
+export function normalizeTool(name) {
+  return String(name).normalize('NFKC').trim().toLowerCase().replace(/-/g, '_');
+}
+
+export function toolMatches(actual, expected) {
+  const a = normalizeTool(actual), e = normalizeTool(expected);
+  if (!a || !e) return false;
+  if (a === e) return true;
+  return a.endsWith('__' + e) || a.endsWith('_' + e) || a.endsWith('.' + e) || a.endsWith('/' + e) || a.endsWith(':' + e);
+}
+
+function isPlainObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
 
 export function validateSuite(suite) {
   const errors = [];
-  if (suite?.schemaVersion !== 1) errors.push('schemaVersion must equal 1');
-  if (typeof suite?.name !== 'string' || !suite.name.trim()) errors.push('suite.name is required');
-  if (!Array.isArray(suite?.cases) || suite.cases.length === 0) errors.push('cases must be a nonempty array');
+  if (!isPlainObject(suite)) return ['suite must be an object'];
+  if (suite.schemaVersion !== 1) errors.push('schemaVersion must equal 1');
+  if (typeof suite.name !== 'string' || !suite.name.trim()) errors.push('suite.name is required');
+  if (!Array.isArray(suite.cases) || suite.cases.length === 0) errors.push('cases must be a nonempty array');
   const ids = new Set();
-  for (const item of (Array.isArray(suite?.cases) ? suite.cases : [])) {
-    if (!item?.id || typeof item.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(item.id)) errors.push('case.id must be kebab-case');
+  for (const item of (Array.isArray(suite.cases) ? suite.cases : [])) {
+    if (!isPlainObject(item)) { errors.push('each case must be an object'); continue; }
+    if (!item.id || typeof item.id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(item.id)) errors.push('case.id must be kebab-case');
     if (ids.has(item.id)) errors.push(`duplicate case ID: ${item.id}`);
     ids.add(item.id);
+    if (item.tags !== undefined && (!Array.isArray(item.tags) || !item.tags.every(t => typeof t === 'string' && t))) errors.push(`case ${item.id}: tags must be a string array`);
     if (!Array.isArray(item.assertions) || !item.assertions.length) errors.push(`case ${item.id}: assertions required`);
     for (const a of (Array.isArray(item.assertions) ? item.assertions : [])) {
-      if (!ASSERTION_TYPES.includes(a?.type)) { errors.push(`case ${item.id}: unknown assertion type ${a?.type}`); continue; }
+      if (!isPlainObject(a) || !ASSERTION_TYPES.includes(a.type)) { errors.push(`case ${item.id}: unknown assertion type ${a?.type}`); continue; }
       if (a.weight !== undefined && (!Number.isFinite(a.weight) || a.weight <= 0)) errors.push(`case ${item.id}: assertion weight must be >0`);
       if (['equals', 'normalized_equals', 'contains', 'not_contains'].includes(a.type) && typeof a.value !== 'string') errors.push(`case ${item.id}: ${a.type} needs string value`);
       if (a.type === 'regex' && unsafeRegex(a.value)) errors.push(`case ${item.id}: regex missing, too long (>200) or unsafe`);
@@ -40,8 +93,23 @@ export function validateSuite(suite) {
       if (['max_steps', 'max_latency_ms'].includes(a.type) && (!Number.isFinite(a.value) || a.value < 0)) errors.push(`case ${item.id}: ${a.type} needs numeric value >=0`);
     }
   }
-  const t = suite?.gate || {};
+  const t = isPlainObject(suite.gate) ? suite.gate : {};
   for (const key of ['minPassRate', 'minCoverage']) if (t[key] !== undefined && (!Number.isFinite(t[key]) || t[key] < 0 || t[key] > 1)) errors.push(`gate.${key} must be between 0 and 1`);
+  if (t.maxFailures !== undefined && (!Number.isInteger(t.maxFailures) || t.maxFailures < 0)) errors.push('gate.maxFailures must be an integer >= 0');
+  if (t.tags !== undefined) {
+    if (!isPlainObject(t.tags)) errors.push('gate.tags must be an object');
+    else for (const [tag, rule] of Object.entries(t.tags)) {
+      if (!isPlainObject(rule)) errors.push(`gate.tags.${tag} must be an object`);
+      else if (rule.minPassRate !== undefined && (!Number.isFinite(rule.minPassRate) || rule.minPassRate < 0 || rule.minPassRate > 1)) errors.push(`gate.tags.${tag}.minPassRate must be between 0 and 1`);
+    }
+  }
+  if (suite.waivers !== undefined) {
+    if (!Array.isArray(suite.waivers)) errors.push('waivers must be an array');
+    else for (const w of suite.waivers) {
+      if (!isPlainObject(w) || typeof w.caseId !== 'string' || typeof w.expiresAt !== 'string' || typeof w.reason !== 'string' || !w.reason.trim()) errors.push('each waiver needs caseId, expiresAt, and reason');
+      else if (!Number.isFinite(Date.parse(w.expiresAt))) errors.push(`waiver ${w.caseId}: expiresAt must be an ISO date`);
+    }
+  }
   return errors;
 }
 
@@ -65,7 +133,7 @@ export function evaluateAssertion(assertion, observation) {
         if (unsafeRegex(assertion.value)) return mk('error', 'UNSAFE_REGEX', 'Regex rejected by safety constraints');
         try { return ok(new RegExp(assertion.value, 'u').test(actual.slice(0, 100000)), 'Regex match'); }
         catch { return mk('error', 'BAD_REGEX', 'Regex failed to compile'); }
-      default: { // json_has_keys
+      default: {
         let parsed;
         try { parsed = JSON.parse(actual); } catch { return ok(false, 'Output is not valid JSON'); }
         const isObj = parsed && typeof parsed === 'object' && !Array.isArray(parsed);
@@ -76,11 +144,16 @@ export function evaluateAssertion(assertion, observation) {
   if (TOOLS.includes(assertion.type) || assertion.type === 'max_steps') {
     if (!Array.isArray(observation.toolCalls) || !observation.toolCalls.every(x => typeof x === 'string')) return unknown('TRACE_MISSING', 'toolCalls missing');
     const actual = observation.toolCalls;
-    if (assertion.type === 'required_tools') return ok(assertion.tools.every(t => actual.includes(t)), 'Required tool use');
-    if (assertion.type === 'forbidden_tools') return ok(assertion.tools.every(t => !actual.includes(t)), 'Forbidden tool use');
+    if (assertion.type === 'required_tools') return ok(assertion.tools.every(t => actual.some(a => toolMatches(a, t))), 'Required tool use');
+    if (assertion.type === 'forbidden_tools') return ok(assertion.tools.every(t => !actual.some(a => toolMatches(a, t))), 'Forbidden tool use');
     if (assertion.type === 'max_steps') return ok(actual.length <= assertion.value, 'Maximum tool steps');
     let cursor = -1;
-    for (const tool of assertion.tools) { cursor = actual.indexOf(tool, cursor + 1); if (cursor < 0) return ok(false, 'Expected tool order'); }
+    for (const tool of assertion.tools) {
+      let found = -1;
+      for (let i = cursor + 1; i < actual.length; i++) if (toolMatches(actual[i], tool)) { found = i; break; }
+      if (found < 0) return ok(false, 'Expected tool order');
+      cursor = found;
+    }
     return ok(true, 'Expected tool order');
   }
   if (assertion.type === 'max_latency_ms') {
@@ -95,17 +168,24 @@ function caseStatus(statuses) {
   return 'pass';
 }
 
-export function evaluateSuite(suite, observations, provenance = {}) {
+function waiverState(suite, caseId, now) {
+  const list = Array.isArray(suite.waivers) ? suite.waivers.filter(w => w && w.caseId === caseId) : [];
+  if (!list.length) return 'none';
+  const active = list.some(w => Date.parse(w.expiresAt) > now);
+  return active ? 'active' : 'expired';
+}
+
+export function evaluateSuite(suite, observations, provenance = {}, { now = Date.now() } = {}) {
   const errors = validateSuite(suite);
   if (errors.length) throw new Error(errors.join('; '));
-  if (!observations || typeof observations !== 'object' || !observations.cases || typeof observations.cases !== 'object') throw new Error('observations.cases map is required');
+  if (!observations || typeof observations !== 'object' || !observations.cases || typeof observations.cases !== 'object' || Array.isArray(observations.cases)) throw new Error('observations.cases map is required');
   const all = [];
   let totalWeight = 0, scoredWeight = 0, passingWeight = 0;
   for (const item of suite.cases) {
     const obs = Object.hasOwn(observations.cases, item.id) ? observations.cases[item.id] : undefined;
-    if (item.skip === true) { all.push({ id: item.id, title: item.title ?? item.id, status: 'skipped', critical: item.critical === true, sourceType: null, assertions: [] }); continue; }
+    if (item.skip === true) { all.push({ id: item.id, title: item.title ?? item.id, status: 'skipped', critical: item.critical === true, sourceType: null, tags: item.tags ?? [], assertions: [] }); continue; }
     const sourceType = SOURCE_TYPES.includes(obs?.sourceType) ? obs.sourceType : (obs ? 'unspecified' : null);
-    const details = item.assertions.map(a => {
+    const details = (Array.isArray(item.assertions) ? item.assertions : []).map(a => {
       let r = evaluateAssertion(a, obs);
       if (r.status === 'pass' && WEAK_SOURCES.has(sourceType)) r = { status: 'inconclusive', reason: 'WEAK_SOURCE', detail: `${sourceType} cannot prove a pass` };
       return { type: a.type, status: r.status, reason: r.reason, detail: r.detail, weight: a.weight ?? 1 };
@@ -115,7 +195,7 @@ export function evaluateSuite(suite, observations, provenance = {}) {
       if (d.status === 'pass' || d.status === 'fail') scoredWeight += d.weight;
       if (d.status === 'pass') passingWeight += d.weight;
     }
-    all.push({ id: item.id, title: item.title ?? item.id, status: caseStatus(details.map(d => d.status)), critical: item.critical === true, sourceType, assertions: details });
+    all.push({ id: item.id, title: item.title ?? item.id, status: caseStatus(details.map(d => d.status)), critical: item.critical === true, sourceType, tags: item.tags ?? [], assertions: details, waiver: waiverState(suite, item.id, now) });
   }
   const count = s => all.filter(x => x.status === s).length;
   const scoredCases = count('pass') + count('fail');
@@ -123,11 +203,34 @@ export function evaluateSuite(suite, observations, provenance = {}) {
   const passRate = scoredWeight ? passingWeight / scoredWeight : null;
   const gate = suite.gate ?? {};
   const minPass = gate.minPassRate ?? 1, minCover = gate.minCoverage ?? 1;
-  const critFail = all.some(x => x.critical && x.status === 'fail');
-  const critUnknown = all.some(x => x.critical && !['pass', 'fail', 'skipped'].includes(x.status));
+  const waivedFail = c => c.status === 'fail' && c.waiver === 'active';
+  const critFail = all.some(x => x.critical && x.status === 'fail' && x.waiver !== 'active');
+  const critUnknown = all.some(x => x.critical && !['pass', 'fail'].includes(x.status));
+  const critSkipped = all.some(x => x.critical && x.status === 'skipped');
+  const expiredWaiver = all.some(x => x.waiver === 'expired');
+  const activeFails = all.filter(x => x.status === 'fail' && !waivedFail(x)).length;
   const notPassing = all.some(x => ['error', 'not_supported', 'inconclusive'].includes(x.status));
-  const releaseGate = (critFail || count('fail') > 0 || (passRate !== null && passRate < minPass)) ? 'NO_GO'
-    : (critUnknown || coverage < minCover || passRate === null || notPassing) ? 'REVIEW' : 'GO_CANDIDATE';
+  const reasons = [];
+  if (critFail) reasons.push('critical case failed');
+  if (gate.maxFailures !== undefined && activeFails > gate.maxFailures) reasons.push(`failures ${activeFails} exceed maxFailures ${gate.maxFailures}`);
+  if (passRate !== null && passRate < minPass) reasons.push(`passRate ${passRate} < minPassRate ${minPass}`);
+  if (expiredWaiver) reasons.push('waiver expired');
+  if (gate.tags) {
+    for (const [tag, rule] of Object.entries(gate.tags)) {
+      const tagged = all.filter(c => (c.tags ?? []).includes(tag) && (c.status === 'pass' || c.status === 'fail'));
+      const tagPass = tagged.length ? tagged.filter(c => c.status === 'pass').length / tagged.length : null;
+      if (rule.minPassRate !== undefined && (tagPass === null || tagPass < rule.minPassRate)) reasons.push(`tag ${tag} passRate below ${rule.minPassRate}`);
+    }
+  }
+  const reviewReasons = [];
+  if (critUnknown || critSkipped) reviewReasons.push(critSkipped ? 'critical case skipped' : 'critical evidence missing');
+  if (coverage < minCover) reviewReasons.push(`coverage ${coverage} < minCoverage ${minCover}`);
+  if (passRate === null) reviewReasons.push('passRate not measured');
+  if (notPassing) reviewReasons.push('inconclusive, error, or unsupported cases remain');
+  if (all.some(x => x.sourceType === 'unspecified')) reviewReasons.push('unlabelled evidence source cannot prove a pass');
+  const releaseGate = (critFail || reasons.length) ? 'NO_GO'
+    : (reviewReasons.length) ? 'REVIEW' : 'GO_CANDIDATE';
+  const gateReason = releaseGate === 'GO_CANDIDATE' ? 'recorded evidence met the suite thresholds' : (reasons[0] || reviewReasons[0] || releaseGate);
   return {
     schemaVersion: 2, kind: 'offline-replay-evaluation', scoringVersion: SCORING_VERSION, suite: suite.name,
     recordedAt: observations.recordedAt ?? null, provenance,
@@ -139,37 +242,73 @@ export function evaluateSuite(suite, observations, provenance = {}) {
       coverage, passRate,
       caseLevel: { scored: scoredCases, passRateCI95: wilson(count('pass'), scoredCases) }
     },
-    thresholds: { minPassRate: minPass, minCoverage: minCover }, releaseGate, cases: all
+    thresholds: { minPassRate: minPass, minCoverage: minCover, maxFailures: gate.maxFailures ?? null },
+    releaseGate, gateReason, cases: all
   };
 }
+
+export function reportDigestPayload(report) {
+  return { metrics: report.metrics, cases: report.cases, releaseGate: report.releaseGate };
+}
+
+export function verifyReport(report) {
+  const problems = [];
+  if (!isPlainObject(report) || !Array.isArray(report.cases) || !isPlainObject(report.metrics)) {
+    return { ok: false, problems: ['report is missing cases or metrics'] };
+  }
+  const expected = digest(reportDigestPayload(report));
+  if (report.reportDigest !== expected) problems.push('reportDigest mismatch');
+  const count = s => report.cases.filter(x => x && x.status === s).length;
+  if (report.metrics.caseCount !== report.cases.length) problems.push('metrics.caseCount does not match cases');
+  if (report.metrics.passed !== count('pass')) problems.push('metrics.passed does not match cases');
+  if (report.metrics.failed !== count('fail')) problems.push('metrics.failed does not match cases');
+  if (report.metrics.skipped !== count('skipped')) problems.push('metrics.skipped does not match cases');
+  const crit = report.cases.filter(x => x && x.critical && x.status === 'fail').length;
+  if (report.metrics.criticalFailures !== crit) problems.push('metrics.criticalFailures does not match cases');
+  return { ok: problems.length === 0, problems };
+}
+
+const LOST = new Set(['error', 'inconclusive', 'not_supported', 'skipped', 'missing']);
 
 // Paired comparison on matched case IDs. Verdicts follow the Regression Firewall: PASS / FAIL / INCONCLUSIVE.
 export function compareReports(baseline, candidate, { minPairs = 5 } = {}) {
   if (!baseline?.cases || !candidate?.cases) throw new Error('Two evaluation reports are required');
-  const b = new Map(baseline.cases.map(x => [x.id, x.status]));
-  const c = new Map(candidate.cases.map(x => [x.id, x.status]));
-  const changes = candidate.cases.map(x => ({
-    id: x.id, before: b.get(x.id) ?? 'not_present', after: x.status,
-    change: b.get(x.id) === 'pass' && x.status === 'fail' ? 'regression' : b.get(x.id) === 'fail' && x.status === 'pass' ? 'improvement' : b.has(x.id) ? 'unchanged_or_unscored' : 'new_case'
-  }));
-  for (const id of b.keys()) if (!c.has(id)) changes.push({ id, before: b.get(id), after: 'missing', change: 'removed_case' });
-  const regressions = changes.filter(x => x.change === 'regression'), improvements = changes.filter(x => x.change === 'improvement');
+  const b = new Map(baseline.cases.map(x => [x.id, x]));
+  const c = new Map(candidate.cases.map(x => [x.id, x]));
+  const changes = candidate.cases.map(x => {
+    const before = b.get(x.id)?.status ?? 'not_present';
+    const after = x.status;
+    let change = 'unchanged_or_unscored';
+    if (!b.has(x.id)) change = 'new_case';
+    else if (before === 'pass' && after === 'fail') change = 'regression';
+    else if (before === 'fail' && after === 'pass') change = 'improvement';
+    else if (before === 'pass' && LOST.has(after)) change = 'lost_evidence';
+    return { id: x.id, before, after, change };
+  });
+  for (const id of b.keys()) if (!c.has(id)) changes.push({ id, before: b.get(id).status, after: 'missing', change: b.get(id).status === 'pass' ? 'lost_evidence' : 'removed_case' });
+  const regressions = changes.filter(x => x.change === 'regression' || x.change === 'lost_evidence');
+  const improvements = changes.filter(x => x.change === 'improvement');
   const matched = changes.filter(x => b.has(x.id) && c.has(x.id));
   const scoredPairs = matched.filter(x => ['pass', 'fail'].includes(x.before) && ['pass', 'fail'].includes(x.after)).length;
-  const mismatched = changes.some(x => ['new_case', 'removed_case'].includes(x.change));
   const confounders = [];
-  if (mismatched) confounders.push('case sets differ');
+  if (changes.some(x => ['new_case', 'removed_case'].includes(x.change))) confounders.push('case sets differ');
   if (baseline.suite !== candidate.suite) confounders.push('suite names differ');
+  if ((baseline.schemaVersion ?? null) !== (candidate.schemaVersion ?? null)) confounders.push('schemaVersion differs');
+  if ((baseline.scoringVersion ?? null) !== (candidate.scoringVersion ?? null)) confounders.push('scoringVersion differs');
+  if ((baseline.provenance?.suiteDigest ?? null) !== (candidate.provenance?.suiteDigest ?? null) && (baseline.provenance?.suiteDigest || candidate.provenance?.suiteDigest)) confounders.push('suite digest differs');
+  const crit = r => (r.cases ?? []).filter(x => x.critical).map(x => x.id).sort().join(',');
+  if (crit(baseline) !== crit(candidate)) confounders.push('critical-case set differs');
   if (scoredPairs < minPairs) confounders.push(`only ${scoredPairs} scored pairs (<${minPairs})`);
+  const lost = changes.filter(x => x.change === 'lost_evidence');
   const verdict = regressions.length ? 'FAIL' : confounders.length ? 'INCONCLUSIVE' : 'PASS';
+  const discordant = changes.filter(x => x.change === 'regression' || x.change === 'improvement').length;
   return {
     schemaVersion: 2, baseline: baseline.suite, candidate: candidate.suite, verdict, confounders,
-    pairs: { matched: matched.length, scored: scoredPairs, signTestP: signTestP(regressions.length, improvements.length) },
-    regressions, improvements, changes
+    pairs: { matched: matched.length, scored: scoredPairs, signTestP: discordant >= minPairs ? signTestP(changes.filter(x => x.change === 'regression').length, improvements.length) : null },
+    regressions, improvements, lostEvidence: lost, changes
   };
 }
 
-// Exact two-sided sign test on discordant pairs (null: regression and improvement equally likely).
 function signTestP(r, i) {
   const n = r + i;
   if (!n) return null;
@@ -180,8 +319,16 @@ function signTestP(r, i) {
 }
 
 const pct = v => v === null || v === undefined ? 'not measured' : `${(v * 100).toFixed(1)}%`;
+export function mdEscape(s) {
+  return String(s ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/`/g, '\\`').replace(/</g, '&lt;').replace(/\r?\n/g, ' ');
+}
 export function makeMarkdown(r) {
   const ci = r.metrics.caseLevel?.passRateCI95;
-  const rows = r.cases.map(c => `| ${c.id} | ${c.status} | ${c.critical ? 'yes' : 'no'} | ${c.sourceType ?? 'none'} |`).join('\n');
-  return `# EvalSutra evaluation report\n\nSuite: **${r.suite}**  \nMode: **offline replay**  \nScoring: **${r.scoringVersion ?? 'scoring-v1'}**  \nGate: **${r.releaseGate}**  \nPass rate (scored assertions only): **${pct(r.metrics.passRate)}**  \nEvidence coverage: **${pct(r.metrics.coverage)}**  \n${ci ? `Case-level pass rate 95% Wilson CI: **${pct(ci[0])} – ${pct(ci[1])}** (n=${r.metrics.caseLevel.scored})  \n` : ''}\n> ${r.warning}\n\n| Case | Result | Critical | Evidence source |\n|---|---|---|---|\n${rows}\n\nA GO_CANDIDATE is not a release authorization. Human review remains required.\n`;
+  const rows = r.cases.map(c => `| ${mdEscape(c.id)} | ${mdEscape(c.status)} | ${c.critical ? 'yes' : 'no'} | ${mdEscape(c.sourceType ?? 'none')} |`).join('\n');
+  return `# EvalSutra evaluation report\n\nSuite: **${mdEscape(r.suite)}**  \nMode: **offline replay**  \nScoring: **${mdEscape(r.scoringVersion ?? 'scoring-v1')}**  \nGate: **${mdEscape(r.releaseGate)}**  \nReason: **${mdEscape(r.gateReason ?? '')}**  \nPass rate (scored assertions only): **${pct(r.metrics.passRate)}**  \nEvidence coverage: **${pct(r.metrics.coverage)}**  \n${ci ? `Case-level pass rate 95% Wilson CI: **${pct(ci[0])} – ${pct(ci[1])}** (n=${r.metrics.caseLevel.scored})  \n` : ''}\n> ${mdEscape(r.warning)}\n\n| Case | Result | Critical | Evidence source |\n|---|---|---|---|\n${rows}\n\nA GO_CANDIDATE is not a release authorization. Human review remains required.\n`;
+}
+
+export function makeCompareMarkdown(c) {
+  const rows = (c.changes ?? []).map(x => `| ${mdEscape(x.id)} | ${mdEscape(x.before)} | ${mdEscape(x.after)} | ${mdEscape(x.change)} |`).join('\n');
+  return `# EvalSutra comparison\n\nVerdict: **${mdEscape(c.verdict)}**  \nBaseline: **${mdEscape(c.baseline)}**  \nCandidate: **${mdEscape(c.candidate)}**\n\n| Case | Before | After | Change |\n|---|---|---|---|\n${rows}\n`;
 }

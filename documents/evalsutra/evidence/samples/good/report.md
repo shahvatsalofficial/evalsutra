@@ -2,8 +2,9 @@
 
 Suite: **demo-agent-acceptance**  
 Mode: **offline replay**  
-Scoring: **scoring-v2**  
+Scoring: **scoring-v3**  
 Gate: **GO_CANDIDATE**  
+Reason: **recorded evidence met the suite thresholds**  
 Pass rate (scored assertions only): **100.0%**  
 Evidence coverage: **100.0%**  
 Case-level pass rate 95% Wilson CI: **61.0% – 100.0%** (n=6)  

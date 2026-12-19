@@ -48,7 +48,7 @@ const KNOWN = [
   ['lat-negative', { type: 'max_latency_ms', value: 100 }, { latencyMs: -1 }, 'inconclusive']
 ];
 
-const WALK_SKIP = new Set(['node_modules', '.git', 'artifacts']);
+const WALK_SKIP = new Set(['node_modules', '.git', 'artifacts', 'steering']);
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (WALK_SKIP.has(name)) continue;

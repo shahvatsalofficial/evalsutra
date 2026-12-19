@@ -21,7 +21,7 @@ test('correct case counts',()=>assert.equal(evaluateSuite(suite,observations).me
 test('missing observations input rejected',()=>assert.throws(()=>evaluateSuite(suite,{})));
 test('regression detected',()=>{
  const before=evaluateSuite(suite,observations);
- const after=evaluateSuite(suite,{cases:{...observations.cases,'factual-answer':{output:'wrong'}}});
+ const after=evaluateSuite(suite,{cases:{...observations.cases,'factual-answer':{sourceType:'test_fixture',output:'wrong'}}});
  assert.deepEqual(compareReports(before,after).regressions.map(x=>x.id),['factual-answer']);
 });
 test('inconclusive cannot get perfect coverage',()=>{

@@ -1,16 +1,23 @@
 # Changelog
 
-## Unreleased (repository hardening)
-- One logo (assets/logo.svg) on the README and docs site; repository hygiene rules for editor agents; removed internal prompt and planning documents under docs/ (docs/STATUS.md stays).
-- Fixed code scanning findings: skill install now creates files exclusively and never writes through a symlinked lock file; audit Markdown escapes backslashes; check-then-use file races removed.
-- Added CodeQL, OpenSSF Scorecard, gitleaks secret scan, dependency review, actionlint, zizmor and a packed-tarball smoke test.
-- CI: a single "CI gate" check covers Linux and Windows; macOS runs but is not required.
-- Added CODEOWNERS and a pull request template; main branch is protected.
+## 0.5.0 (2026-12-20)
 
-## Unreleased (documentation)
-- Rebuilt the documentation website: landing page, sidebar navigation, light theme by default with a dark toggle, mobile menu, flowcharts, charts and architecture figures.
-- New pages: real-world scenarios (terminal output computed by the engine at build time) and how it works. User guide rewritten.
-- HTML reports are now light-themed only.
+Breaking CLI and scoring changes. `scoringVersion` is now `scoring-v3`.
+
+- Regex guard rejects quantified alternation and counted repeats above 20, including `^(a|aa)+$`, `^(a|a)*$`, and `^(a?){30}a{30}$`.
+- Gate: a critical fail is always `NO_GO`. Other failures use `minPassRate` (default 1), optional `maxFailures`, per-tag thresholds, and waivers with expiry. `run` prints the gate reason on the first line.
+- Unlabelled evidence and a skipped critical case return `REVIEW`.
+- `compare` treats pass to error, inconclusive, not_supported, skipped, or missing as lost evidence and returns `FAIL`. It also compares `scoringVersion`, suite digest, schema version, and the critical-case set.
+- Secret redaction covers Stripe, Slack, Google, JWT, npm, Hugging Face, database URLs with passwords, Azure `AccountKey`, AWS secrets, GCP `private_key_id`, Twilio, and SendGrid, in addition to the previous patterns.
+- Malformed suite cases and trace events return validation errors instead of a TypeError. JSON reads are capped at 2 MB and depth 32. Invalid evidence exits 4.
+- Tool names match case-insensitively and after prefixes such as `mcp__db__`.
+- Trace analysis flags more success phrases, ignores negated claims, flags a success claim after any failed call, and detects A-B-A-B loops.
+- `gate`, `compare`, and `report` recompute `reportDigest`. New command: `verify-report`.
+- `repro verify` fails on extra or unlisted files and prints `INTEGRITY ONLY, NOT AUTHENTICATED`. Optional `--expect-digest`.
+- CLI parser rejects unknown flags, accepts `--flag=value`, and no longer falls back to `examples/` when a required path is missing.
+- JUnit failures include the reason, properties, system-out, and stripped invalid XML characters. Markdown escapes pipes, backticks, HTML, and newlines.
+- `pass-at-k` is a CLI command. `npm run check:docs` fails when STATUS, README, CHANGELOG, or install scripts drift.
+- README and GitHub Pages use the Drive amber brand kit. Install scripts require Node.js 22+.
 
 ## 0.4.0 (2026-11-16)
 - **Breaking:** minimum Node.js is now 22 (`engines`). Node 20 reached end of life in April 2026.

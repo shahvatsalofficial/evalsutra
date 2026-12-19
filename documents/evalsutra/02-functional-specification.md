@@ -53,7 +53,7 @@ Observation `sourceType` is one of `actual_run`, `imported_trace`, `human_label`
 - **Pass rate** = passing weight ÷ scored weight, where scored means pass or fail. It is `null` when nothing was scored.
 - **Coverage** = scored weight ÷ total weight. Reported separately from quality.
 - **Case-level 95% Wilson interval** on passed ÷ scored cases. Not computed when no case was scored.
-- No single composite 0 to 100 number. Formulas are versioned (`scoring-v2`).
+- No single composite 0 to 100 number. Formulas are versioned (`scoring-v3`).
 
 ## Release gate
 

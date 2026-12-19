@@ -6,7 +6,8 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 
 | Workflow | Runs on | What it does | Required to merge |
 |---|---|---|---|
-| `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, audit, docs freshness | yes, through the single check `CI gate` |
+| `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
+| `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, 390/1440 CSS contract | no |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
 | `quality.yml` | push to main, pull request | syntax check; install the packed tarball in a clean folder and run it; actionlint; zizmor | yes |
 | `security.yml` | push to main, pull request, weekly | gitleaks over the full history; dependency review (pull requests only) | yes |

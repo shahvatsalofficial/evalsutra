@@ -43,13 +43,15 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `doctor` | environment facts as JSON; states `liveAgentExecution: false` |
 | `init [--dir d]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
 | `validate --suite s` | check a suite; exit 4 on errors |
-| `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files |
-| `compare --baseline a.json --candidate b.json [--out f]` | paired comparison |
-| `report --in report.json --format md\|html\|junit` | re-render a report to stdout |
-| `gate --report r.json [--policy p.json]` | apply a stricter policy |
+| `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback |
+| `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
+| `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |
+| `gate --report r.json [--policy p.json]` | apply a stricter policy; rechecks reportDigest |
+| `verify-report --in report.json` | recompute digest and derived metrics; exit 4 on mismatch |
+| `pass-at-k --n n --c c --k k` | unbiased pass@k |
 | `trace analyze --input t.json [--forbid a,b] [--allow a,b]` | tool trace findings |
 | `repro export --suite s --observations o --report r --out d` | build capsule |
-| `repro verify dir` | check capsule hashes |
+| `repro verify dir [--expect-digest hex]` | check capsule hashes and extra files; integrity only, not authenticated |
 | `audit [--out d]` | self-audit; writes `audit-report.json/.md/.html` |
 | `install --ide x --project p [--skills a,b] [--dry-run]` | copy skills (x: claude, cursor, codex, gemini, copilot) |
 | `uninstall --ide x --project p [--dry-run]` | remove unmodified EvalSutra files |
@@ -104,7 +106,7 @@ Rules: `schemaVersion` must be 1; `name` non-empty; `id` matches `^[a-z0-9][a-z0
 | Field | Meaning |
 |---|---|
 | `kind` | `offline-replay-evaluation` |
-| `scoringVersion` | `scoring-v2` |
+| `scoringVersion` | `scoring-v3` |
 | `warning` | states that no agent was executed |
 | `provenance` | source, `suiteDigest`, `observationsDigest`, tool and Node versions, platform |
 | `metrics` | counts, `coverage`, `passRate`, `criticalFailures`, `caseLevel.passRateCI95` |

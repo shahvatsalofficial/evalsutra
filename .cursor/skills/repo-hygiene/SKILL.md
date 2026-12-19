@@ -20,9 +20,9 @@ Keep a file only when a user, a test, the CLI, the docs site, or the README stil
 
 ## Public surface
 
-README, `assets/logo.svg`, and `documents/evalsutra/html/` are the face of the repo.
+README, `assets/logo.svg`, `assets/brand/`, and `documents/evalsutra/html/` are the face of the repo.
 
-- One logo: `assets/logo.svg`. The docs build copies it to `documents/evalsutra/html/assets/logo.svg`. Do not invent a second mark.
+- Brand kit comes from the owner Drive folder for EvalSutra AI. `assets/logo.svg` is the mark. README uses `assets/brand/svg/logo-horizontal-light.svg` and `logo-horizontal-dark.svg`. The docs build copies the mark, favicon, and social preview onto the site. Do not invent a second mark.
 - README leads with that logo, a one-line promise, badges, and the shortest path to a real command. No keyword dumps. No "starter" or "master prompt" language.
 - Do not commit internal agent prompts, plugin shopping lists, or a second architecture doc. Product truth lives in `documents/evalsutra/` and `docs/STATUS.md`.
 - Do not add a skill under `.agents/skills/` unless it is one of the 18 product skills. A hygiene or editor skill goes in `.cursor/skills/`, `.kiro/steering/`, or `.agent/rules/`.
