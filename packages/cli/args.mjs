@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
-const BOOL = new Set(['help', 'json', 'dry-run', 'bad']);
+const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence']);
 
 export function parseArgv(argv) {
   const flags = Object.create(null);
@@ -53,7 +53,7 @@ export const COMMAND_FLAGS = {
   init: ['dir', 'help'],
   validate: ['suite', 'help', 'json'],
   run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json'],
-  compare: ['baseline', 'candidate', 'out', 'report', 'help', 'json'],
+  compare: ['baseline', 'candidate', 'out', 'report', 'allow-lost-evidence', 'help', 'json'],
   report: ['in', 'format', 'help'],
   gate: ['report', 'policy', 'help', 'json'],
   install: ['ide', 'project', 'skills', 'dry-run', 'help'],

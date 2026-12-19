@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { readJson, validateSuite, evaluateSuite, compareReports, makeMarkdown, makeCompareMarkdown, verifyReport, reportDigestPayload, SCORING_VERSION } from '../core/evaluate.mjs';
-import { digest } from '../core/security.mjs';
+import { digest, redact } from '../core/security.mjs';
 import { analyzeTrace } from '../core/trace.mjs';
 import { exportCapsule, verifyCapsule } from '../core/capsule.mjs';
 import { toHtml, toJunit, toCompareHtml } from '../reporters/index.mjs';
@@ -21,7 +21,7 @@ const HELP = {
   init: 'init [--dir path]  Write a starter suite and observations (never overwrites).',
   validate: 'validate --suite path',
   run: 'run --suite path --observations path --out dir [--runner replay] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Only the replay runner exists. --suite and --observations are required.',
-  compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html]',
+  compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html] [--allow-lost-evidence]',
   report: 'report --in report.json --format md|html|junit',
   gate: 'gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest.',
   install: 'install --ide claude|cursor|codex|gemini|copilot --project path [--skills a,b] [--dry-run]',
@@ -52,8 +52,8 @@ if (command === 'demo' && flags.help !== true && !raw.includes('--help')) {
 
 const flag = n => flags[n] === true || (flags[n] !== undefined && flags[n] !== false);
 const arg = (n, d) => (flags[n] !== undefined && flags[n] !== true ? String(flags[n]) : d);
-const out = v => console.log(JSON.stringify(v, null, 2));
-const fail = (msg, code = 1) => { console.error(msg); process.exitCode = code; };
+const out = v => console.log(redact(JSON.stringify(v, null, 2)));
+const fail = (msg, code = 1) => { console.error(redact(String(msg))); process.exitCode = code; };
 
 function compat() {
   const hosts = Object.entries(IDE_DIRS).map(([host, dir]) => ({
@@ -106,12 +106,12 @@ try {
           const files = ['report.json', 'report.md', 'report.html', 'junit.xml'].map(f => join(dir, f));
           if (!flag('dry-run')) {
             mkdirSync(dir, { recursive: true });
-            writeFileSync(files[0], JSON.stringify(report, null, 2) + '\n');
-            writeFileSync(files[1], makeMarkdown(report));
-            writeFileSync(files[2], toHtml(report));
-            writeFileSync(files[3], toJunit(report));
+            writeFileSync(files[0], redact(JSON.stringify(report, null, 2) + '\n'));
+            writeFileSync(files[1], redact(makeMarkdown(report)));
+            writeFileSync(files[2], redact(toHtml(report)));
+            writeFileSync(files[3], redact(toJunit(report)));
           }
-          console.log(report.gateReason);
+          console.log(`${report.releaseGate}: ${report.gateReason}`);
           out({ gate: report.releaseGate, reason: report.gateReason, coverage: report.metrics.coverage, passRate: report.metrics.passRate, reportDigest: report.reportDigest, dryRun: flag('dry-run'), files });
           if (report.releaseGate === 'NO_GO') process.exitCode = 2; else if (report.releaseGate === 'REVIEW') process.exitCode = 3;
         }
@@ -119,21 +119,21 @@ try {
     } else if (command === 'compare') {
       const baseline = loadReport(requireFlag(flags, 'baseline'));
       const candidate = loadReport(requireFlag(flags, 'candidate'));
-      const result = compareReports(baseline, candidate);
+      const result = compareReports(baseline, candidate, { allowLostEvidence: flag('allow-lost-evidence') });
       const output = resolve(arg('out', 'artifacts/compare.json'));
-      mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
+      mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, redact(JSON.stringify(result, null, 2) + '\n'));
       const fmt = arg('report');
-      if (fmt === 'md') process.stdout.write(makeCompareMarkdown(result));
-      else if (fmt === 'html') process.stdout.write(toCompareHtml(result));
+      if (fmt === 'md') process.stdout.write(redact(makeCompareMarkdown(result)));
+      else if (fmt === 'html') process.stdout.write(redact(toCompareHtml(result)));
       else if (fmt) throw new Error('--report must be md or html');
-      else out({ verdict: result.verdict, regressions: result.regressions.length, improvements: result.improvements.length, lostEvidence: result.lostEvidence.length, confounders: result.confounders, output });
+      else out({ verdict: result.verdict, regressions: result.regressions.length, improvements: result.improvements.length, lostEvidence: result.lostEvidence.length, confounders: result.confounders, signTest: result.pairs.signTestP === null ? 'n too small' : result.pairs.signTestP, output });
       if (result.verdict === 'FAIL') process.exitCode = 2; else if (result.verdict === 'INCONCLUSIVE') process.exitCode = 3;
     } else if (command === 'report') {
       const r = loadReport(requireFlag(flags, 'in'));
       const fmt = arg('format', 'md');
       const fns = { md: makeMarkdown, html: toHtml, junit: toJunit };
       if (!fns[fmt]) throw new Error('--format must be md, html or junit');
-      process.stdout.write(fns[fmt](r));
+      process.stdout.write(redact(fns[fmt](r)));
     } else if (command === 'gate') {
       const r = loadReport(requireFlag(flags, 'report'));
       const p = arg('policy') ? readJson(resolve(arg('policy'))) : {};

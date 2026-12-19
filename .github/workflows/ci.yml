@@ -36,6 +36,7 @@ jobs:
         with:
           name: audit-${{ matrix.os }}
           path: artifacts/audit
+          if-no-files-found: error
 
   # Not part of the required gate: hosted macOS runners have repeatedly stayed queued until cancelled.
   tests-macos:
@@ -65,6 +66,7 @@ jobs:
         with:
           name: audit-${{ matrix.os }}
           path: artifacts/audit
+          if-no-files-found: error
 
   gate:
     name: CI gate

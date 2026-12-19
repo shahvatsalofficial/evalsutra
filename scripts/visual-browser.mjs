@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+// Headless visual contract: 390 and 1440, light and dark, axe, link check, screenshots.
+import { createServer } from 'node:http';
+import { readFileSync, existsSync, mkdirSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { join, resolve, dirname, extname, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const HTML = join(ROOT, 'documents/evalsutra/html');
+const OUT = join(ROOT, 'artifacts', 'visual');
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' };
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+function startServer() {
+  const site = join(ROOT, 'documents/evalsutra');
+  const server = createServer((req, res) => {
+    const url = decodeURIComponent((req.url || '/').split('?')[0]);
+    const rel = url === '/' ? '/html/index.html' : url;
+    const file = normalize(join(site, rel));
+    if (!file.startsWith(site) || !existsSync(file) || statSync(file).isDirectory()) {
+      res.writeHead(404); res.end('missing'); return;
+    }
+    res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
+    res.end(readFileSync(file));
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+function localLinks() {
+  const errors = [];
+  for (const file of walk(HTML).filter(f => f.endsWith('.html'))) {
+    const html = readFileSync(file, 'utf8');
+    for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      const href = m[1];
+      if (/^(https?:|mailto:|#|data:)/i.test(href)) continue;
+      const target = resolve(dirname(file), href.split('#')[0]);
+      if (!existsSync(target)) errors.push(`${file}: missing ${href}`);
+    }
+  }
+  return errors;
+}
+
+const playwright = await import('playwright').catch(() => null);
+if (!playwright) {
+  console.error('playwright is required for the headless visual contract');
+  process.exit(1);
+}
+
+mkdirSync(OUT, { recursive: true });
+const errors = localLinks();
+const server = await startServer();
+const { port } = server.address();
+const browser = await playwright.chromium.launch({ headless: true });
+const axePath = join(ROOT, 'node_modules/axe-core/axe.min.js');
+const axeSrc = existsSync(axePath) ? readFileSync(axePath, 'utf8') : null;
+if (!axeSrc) errors.push('axe-core is required for the accessibility check');
+
+try {
+  for (const theme of ['light', 'dark']) {
+    for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
+      await page.goto(`http://127.0.0.1:${port}/html/index.html`, { waitUntil: 'load' });
+      await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+      const shot = join(OUT, `home-${theme}-${width}.png`);
+      await page.screenshot({ path: shot, fullPage: true });
+      if (axeSrc) {
+        await page.addScriptTag({ content: axeSrc });
+        const result = await page.evaluate(async () => window.axe.run());
+        const bad = (result.violations || []).filter(v => v.impact === 'serious' || v.impact === 'critical');
+        if (bad.length) errors.push(`${theme} ${width}: axe ${bad.map(v => v.id).join(',')}`);
+      }
+      await page.close();
+    }
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+
+writeFileSync(join(OUT, 'visual-browser.json'), JSON.stringify({ viewports: [390, 1440], themes: ['light', 'dark'], errors, ok: errors.length === 0 }, null, 2) + '\n');
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log('visual browser ok: 390/1440 light/dark screenshots, axe, link check');

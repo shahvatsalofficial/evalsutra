@@ -18,6 +18,8 @@ Breaking CLI and scoring changes. `scoringVersion` is now `scoring-v3`.
 - JUnit failures include the reason, properties, system-out, and stripped invalid XML characters. Markdown escapes pipes, backticks, HTML, and newlines.
 - `pass-at-k` is a CLI command. `npm run check:docs` fails when STATUS, README, CHANGELOG, or install scripts drift.
 - README and GitHub Pages use the Drive amber brand kit. Install scripts require Node.js 22+.
+- `compare --allow-lost-evidence` can relax lost-evidence FAIL. CLI output redacts known secret formats. Trace corpus of 200 synthetic traces is measured by `npm run check:trace-corpus`.
+- Visual contract CI takes headless screenshots at 390 px and 1440 px in light and dark, runs axe, and checks local links.
 
 ## 0.4.0 (2026-11-16)
 - **Breaking:** minimum Node.js is now 22 (`engines`). Node 20 reached end of life in April 2026.

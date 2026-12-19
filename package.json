@@ -18,6 +18,8 @@
     "demo": "node packages/cli/evalsutra.mjs run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo",
     "validate": "node packages/cli/evalsutra.mjs validate --suite suites/demo.json",
     "check:docs": "node scripts/check-docs.mjs",
-    "check:visual": "node scripts/visual-check.mjs"
+    "check:visual": "node scripts/visual-check.mjs",
+    "check:visual-browser": "node scripts/visual-browser.mjs",
+    "check:trace-corpus": "node scripts/trace-corpus.mjs"
   }
 }

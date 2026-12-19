@@ -22,6 +22,7 @@ if (!status.includes(`${tests} tests`) && !status.includes(`${tests} pass`)) err
 const readme = read('README.md');
 if (!readme.includes(`v${pkg.version}`)) errors.push(`README.md missing v${pkg.version}`);
 if (!readme.includes('assets/brand/svg/logo-horizontal-light.svg')) errors.push('README.md missing Drive brand logo');
+if (read('documents/evalsutra/04-technical-reference.md').includes('treated as acceptable')) errors.push('technical reference still says unspecified sourceType is acceptable');
 
 if (!read('scripts/install.sh').includes('Node.js 22+')) errors.push('scripts/install.sh still names a Node version other than 22+');
 if (read('scripts/install.sh').includes('Node.js 20')) errors.push('scripts/install.sh still says Node.js 20');

@@ -1,0 +1,9 @@
+{
+  "traces": 200,
+  "passExpected": 150,
+  "failExpected": 50,
+  "falsePositives": 0,
+  "falseNegatives": 0,
+  "falsePositiveRate": 0,
+  "note": "Synthetic labelled traces. Heuristic detector, not a proof of task success."
+}

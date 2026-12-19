@@ -38,10 +38,10 @@ npx evalsutra run \
 
 Real output (exit code 2):
 
-The first line is the gate reason. Then JSON follows. Exit code 2.
+The first line is the gate and the reason. Then JSON follows. Exit code 2.
 
 ```text
-critical case failed
+NO_GO: critical case failed
 {
   "gate": "NO_GO",
   "reason": "critical case failed",

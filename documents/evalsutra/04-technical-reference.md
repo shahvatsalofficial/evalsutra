@@ -90,7 +90,7 @@ Rules: `schemaVersion` must be 1; `name` non-empty; `id` matches `^[a-z0-9][a-z0
 }
 ```
 
-`sourceType` is optional. If absent it is recorded as `unspecified` and treated as acceptable. Own-property lookup is used, so a case id like `constructor` cannot read inherited members. [E7]
+`sourceType` is optional. If absent it is recorded as `unspecified` and treated as weak evidence: a would-be pass becomes `inconclusive`, and the gate returns `REVIEW`. Own-property lookup is used, so a case id like `constructor` cannot read inherited members. [E7]
 
 ## Trace format
 
@@ -142,7 +142,11 @@ A non-zero exit fails the job. Exit 3 (`REVIEW`) is also non-zero, so missing ev
 
 ## Security helpers
 
-Redaction patterns: private key blocks, GitHub tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_`), `sk-` style API keys, AWS access key ids, `Bearer` tokens. Redaction is pattern based and **cannot find unknown secret formats**.
+Redaction patterns: private key blocks, GitHub tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_`), Stripe `sk_live_` / `sk_test_`, Slack `xox`, Google `AIza`, JWT shape, npm `npm_`, Hugging Face `hf_`, database URLs with passwords, Azure `AccountKey`, AWS access key ids and `aws_secret_access_key`, GCP `private_key_id`, Twilio `SK` + 32 hex, SendGrid `SG.`, `sk-` style API keys, `Bearer` tokens. Reports, Markdown, HTML, JUnit, compare output, and capsules run through this redactor. Redaction is pattern based and **cannot find unknown secret formats**.
+
+## Regex subset
+
+Supported `regex` assertions are JavaScript `RegExp` with the `u` flag, length at most 200, input capped at 100,000 characters. The guard rejects empty patterns, backreferences, lookaround and other `(?` groups, nested quantifiers, quantified alternation such as `^(a|aa)+$`, and counted repeats above 20. Rejected patterns return status `error` with reason `UNSAFE_REGEX` and are not executed. This is a conservative heuristic, not a linear-time engine and not a proof against every catastrophic pattern.
 
 ## Known limits
 

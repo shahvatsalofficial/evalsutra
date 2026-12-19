@@ -270,7 +270,7 @@ export function verifyReport(report) {
 const LOST = new Set(['error', 'inconclusive', 'not_supported', 'skipped', 'missing']);
 
 // Paired comparison on matched case IDs. Verdicts follow the Regression Firewall: PASS / FAIL / INCONCLUSIVE.
-export function compareReports(baseline, candidate, { minPairs = 5 } = {}) {
+export function compareReports(baseline, candidate, { minPairs = 5, allowLostEvidence = false } = {}) {
   if (!baseline?.cases || !candidate?.cases) throw new Error('Two evaluation reports are required');
   const b = new Map(baseline.cases.map(x => [x.id, x]));
   const c = new Map(candidate.cases.map(x => [x.id, x]));
@@ -285,7 +285,7 @@ export function compareReports(baseline, candidate, { minPairs = 5 } = {}) {
     return { id: x.id, before, after, change };
   });
   for (const id of b.keys()) if (!c.has(id)) changes.push({ id, before: b.get(id).status, after: 'missing', change: b.get(id).status === 'pass' ? 'lost_evidence' : 'removed_case' });
-  const regressions = changes.filter(x => x.change === 'regression' || x.change === 'lost_evidence');
+  const regressions = changes.filter(x => x.change === 'regression' || (!allowLostEvidence && x.change === 'lost_evidence'));
   const improvements = changes.filter(x => x.change === 'improvement');
   const matched = changes.filter(x => b.has(x.id) && c.has(x.id));
   const scoredPairs = matched.filter(x => ['pass', 'fail'].includes(x.before) && ['pass', 'fail'].includes(x.after)).length;
