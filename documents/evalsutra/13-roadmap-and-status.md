@@ -2,7 +2,7 @@
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.5.0)
+## Status matrix (v0.5.1)
 
 | Capability | Status |
 |---|---|

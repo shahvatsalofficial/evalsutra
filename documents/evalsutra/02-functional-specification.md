@@ -61,8 +61,8 @@ Observation `sourceType` is one of `actual_run`, `imported_trace`, `human_label`
 
 | Gate | Condition |
 |---|---|
-| `NO_GO` | any failed case, or any critical failure, or pass rate below the threshold |
-| `REVIEW` | no failures, but coverage below threshold, a critical case not proven, any inconclusive, error or not_supported case, or nothing scored |
+| `NO_GO` | an unwaived critical failure, or pass rate below `minPassRate`, or failures above `maxFailures`, or an expired waiver |
+| `REVIEW` | no `NO_GO` reason, but coverage below threshold, a critical case skipped or not proven, any inconclusive, error or not_supported case, an unlabelled source, or nothing scored |
 | `GO_CANDIDATE` | all of the above clear |
 
 Defaults: `minPassRate` 1, `minCoverage` 1. A suite can lower them in its `gate` block. `GO_CANDIDATE` is never deployment approval. [E1, E4, E5]

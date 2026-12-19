@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 (2026-12-20)
+
+- Regex guard rejects nested quantified groups and nested quantified alternation, including `^((a+))+$` and `^((a|aa))+$`.
+- An active waiver leaves the case `fail` in the counts, but that fail no longer lowers `passRate` or `criticalFailures`. `run` and `gate` agree on a waived critical fail.
+- Malformed traces exit 4.
+- Docs site canonical URLs use `/html/`. `llms.txt` lists FAQ and the other public pages. Functional specification matches the waiver and `minPassRate` gate.
+
 ## 0.5.0 (2026-12-20)
 
 Breaking CLI and scoring changes. `scoringVersion` is now `scoring-v3`.

@@ -145,7 +145,7 @@ Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-s
 
 ## Status
 
-**Implemented and tested (v0.5.0):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, documentation set.
+**Implemented and tested (v0.5.1):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, documentation set.
 
 **Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`, JSON Schema files.
 

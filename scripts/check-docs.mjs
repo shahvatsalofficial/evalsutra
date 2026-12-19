@@ -32,6 +32,9 @@ if ((changelog.match(/^## Unreleased/gm) || []).length > 1) errors.push('CHANGEL
 if (!changelog.includes(`## ${pkg.version}`)) errors.push(`CHANGELOG.md missing ## ${pkg.version}`);
 
 if (!read('llms.txt').includes(pkg.version) && !read('llms.txt').includes('evalsutra')) errors.push('llms.txt missing product identity');
+if (!read('llms.txt').includes('11-faq-and-glossary.md')) errors.push('llms.txt missing FAQ');
+if (read('documents/evalsutra/html/11-faq-and-glossary.html').includes('evalsutra/11-faq-and-glossary.html')) errors.push('FAQ canonical URL missing /html/');
+if (read('ROADMAP.md').includes('18 automated tests')) errors.push('ROADMAP.md still says 18 automated tests');
 
 if (errors.length) {
   console.error(errors.join('\n'));
