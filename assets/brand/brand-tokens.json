@@ -1,0 +1,44 @@
+{
+  "name": "EvalSutra AI",
+  "version": "1.0",
+  "family": "amber",
+  "colors": {
+    "ochre": "#8A5300",
+    "amber": "#B56C00",
+    "cream": "#FFE6A3",
+    "glow": "#FFC94D",
+    "ink": "#1D1608",
+    "paper": "#FDF9EF",
+    "deep": "#150F05",
+    "fog": "#F8F0DD",
+    "border-light": "#EADFC4",
+    "border-dark": "#3A2C12",
+    "panel-dark": "#201607"
+  },
+  "themes": {
+    "light": {
+      "bg": "#FDF9EF",
+      "text": "#1D1608",
+      "accent": "#8A5300",
+      "panel": "#FFFFFF",
+      "border": "#EADFC4",
+      "button-text": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#150F05",
+      "text": "#F8F0DD",
+      "accent": "#FFC94D",
+      "panel": "#201607",
+      "border": "#3A2C12",
+      "button-text": "#150F05"
+    },
+    "mix": {
+      "reading-bg": "#FDF9EF",
+      "reading-text": "#1D1608",
+      "header-bg": "#150F05",
+      "header-text": "#F8F0DD",
+      "accent-light": "#8A5300",
+      "accent-dark": "#FFC94D"
+    }
+  }
+}

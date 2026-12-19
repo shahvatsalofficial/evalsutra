@@ -8,7 +8,11 @@
 
 **Can I trust `GO_CANDIDATE`?** It means your rules were met by the evidence you supplied. It is not approval, safety proof or certification.
 
-**Why is my result `REVIEW` instead of pass?** Some evidence is missing or weak. The reason code in the report says which field.
+**Why is my result `REVIEW` instead of pass?** Some evidence is missing or weak, a critical case was skipped, or a source type was not labelled. The reason code in the report says which field.
+
+**Why did `run` refuse to start?** `--suite` and `--observations` are required. EvalSutra no longer falls back to the example files.
+
+**Why did `compare` fail when nothing went from pass to fail?** A case that was pass and is now error, inconclusive, skipped, or missing is lost evidence. That is a `FAIL`.
 
 **Why can a model judge not pass a case?** A judge gives an opinion that can be wrong or biased. Evidence from a judge can reveal a problem but never prove success.
 

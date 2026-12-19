@@ -26,7 +26,7 @@ This page states what EvalSutra does, in behaviour a tester can check. Each rule
 | `normalized_equals` | equal after trim, whitespace collapse, lowercase, Unicode NFKC | inconclusive |
 | `contains` | output includes the text | inconclusive |
 | `not_contains` | output does not include the text (use for canary leaks) | inconclusive |
-| `regex` | pattern matches; patterns over 200 characters or with nested quantifiers are rejected | inconclusive; unsafe or invalid pattern gives `error` |
+| `regex` | pattern matches; patterns over 200 characters, nested quantifiers, quantified alternation, lookaround, or counted repeats above 20 are rejected | inconclusive; unsafe or invalid pattern gives `error` |
 | `json_has_keys` | output is a JSON object with all keys | inconclusive; invalid JSON is `fail` |
 | `required_tools` | every named tool was called | inconclusive (no trace) |
 | `forbidden_tools` | none of the named tools was called | inconclusive (no trace) |
@@ -53,7 +53,7 @@ Observation `sourceType` is one of `actual_run`, `imported_trace`, `human_label`
 - **Pass rate** = passing weight ÷ scored weight, where scored means pass or fail. It is `null` when nothing was scored.
 - **Coverage** = scored weight ÷ total weight. Reported separately from quality.
 - **Case-level 95% Wilson interval** on passed ÷ scored cases. Not computed when no case was scored.
-- No single composite 0 to 100 number. Formulas are versioned (`scoring-v2`).
+- No single composite 0 to 100 number. Formulas are versioned (`scoring-v3`).
 
 ## Release gate
 

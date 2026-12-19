@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from '../packages/core/evaluate.mjs';
+import { measureTraceCorpus } from './trace-corpus.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EV = join(ROOT, 'documents/evalsutra/evidence');
@@ -41,6 +42,8 @@ const trace = ev('trace', 'analyze', '--input', 'examples/traces/bad-trace.json'
 const audit = ev('audit', '--out', join(S, 'audit'));
 copyFileSync(join(ROOT, 'suites/demo.json'), join(S, 'demo-suite.json'));
 writeFileSync(join(S, 'trace-analysis.json'), trace.stdout);
+const corpus = measureTraceCorpus();
+writeFileSync(join(S, 'trace-corpus.json'), JSON.stringify(corpus, null, 2) + '\n');
 writeFileSync(join(S, 'gate-bad-run.json'), gate.stdout);
 
 const row = (name, r, expect) => `| \`${name}\` | ${r.status} | ${expect} | ${r.status === expect ? 'yes' : '**NO**'} |`;
@@ -76,6 +79,7 @@ ${exitTable}
 - Regression comparison: [compare-good-vs-bad.json](samples/compare-good-vs-bad.json)
 - Release gate on the bad run: [gate-bad-run.json](samples/gate-bad-run.json)
 - Trace analysis: [trace-analysis.json](samples/trace-analysis.json)
+- Trace corpus (200 synthetic traces): [trace-corpus.json](samples/trace-corpus.json) — false positives ${corpus.falsePositives}/${corpus.passExpected}, false negatives ${corpus.falseNegatives}/${corpus.failExpected}
 - Self-audit: [audit-report.md](samples/audit/audit-report.md), [audit-report.html](samples/audit/audit-report.html), [audit-report.json](samples/audit/audit-report.json)
 
 ## Honest limits

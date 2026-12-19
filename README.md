@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" width="88" height="88" alt="EvalSutra AI logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/svg/logo-horizontal-dark.svg">
+    <img src="assets/brand/svg/logo-horizontal-light.svg" width="420" alt="EvalSutra AI">
+  </picture>
 </p>
 
 # EvalSutra AI
@@ -35,12 +38,13 @@ npx evalsutra run \
 
 Real output (exit code 2):
 
+The first line is the gate and the reason. Then JSON follows. Exit code 2.
+
 ```text
+NO_GO: critical case failed
 {
   "gate": "NO_GO",
-  "coverage": 0.9,
-  "passRate": 0.7777777777777778,
-  "reportDigest": "53bdcca24a31f3cd3d72d85cbc244d974f8b22d119a0b63e7e752ffd680a04d1",
+  "reason": "critical case failed",
   ...
 }
 ```
@@ -71,12 +75,13 @@ Re-create everything yourself: `npm test`, `node packages/cli/evalsutra.mjs audi
 
 - **11 deterministic assertions:** `equals`, `normalized_equals`, `contains`, `not_contains`, `regex` (guarded), `json_has_keys`, `required_tools`, `forbidden_tools`, `tool_order`, `max_steps`, `max_latency_ms`.
 - **Honest statuses:** `pass`, `fail`, `inconclusive`, `error`, `skipped`, `not_supported`, each with a reason code.
-- **Evidence hierarchy:** `model_judge` and `unverified_claim` sources cannot prove a pass.
+- **Evidence hierarchy:** `model_judge`, `unverified_claim`, and an unlabelled source cannot prove a pass.
 - **Separate coverage and quality**, Wilson confidence interval, no single opaque score.
-- **Release gate:** `NO_GO`, `REVIEW`, `GO_CANDIDATE`, plus `gate --policy` for stricter rules.
-- **Regression firewall:** `compare` returns `PASS`, `FAIL` or `INCONCLUSIVE` with confounders and a sign test.
-- **Trace analysis:** forbidden tools, loops, secrets in arguments, success claimed after a failed call.
-- **Repro capsule:** redacted inputs plus SHA-256 manifest, `repro verify` detects tampering.
+- **Release gate:** a critical fail is always `NO_GO`. Other failures are judged by `minPassRate` (default 1). Skipped critical cases and missing evidence are `REVIEW`. `gate --policy` can be stricter. `gate`, `compare`, and `report` recompute `reportDigest`.
+- **Regression firewall:** `compare` returns `PASS`, `FAIL` or `INCONCLUSIVE`. Pass to fail is a regression. Pass to error, inconclusive, skipped, or missing is lost evidence and also `FAIL`.
+- **Trace analysis:** forbidden tools, including prefixed names such as `mcp__db__delete_db`, loops, secrets in arguments, success claimed after a failed call.
+- **Repro capsule:** redacted inputs plus SHA-256 manifest. `repro verify` fails on hash mismatch, extra files, and unlisted content. The check is integrity only, not a signature.
+- **CLI:** `--suite` and `--observations` are required for `run`. Unknown flags exit 1. `--flag=value` works.
 - **Self-audit:** `evalsutra audit` writes Markdown, HTML and JSON.
 - **Reports:** JSON, Markdown, accessible HTML (no scripts), JUnit.
 - **18 agent skills** for Claude Code, Cursor, Codex, Gemini CLI and Copilot, with safe `install` / `uninstall`.
@@ -86,6 +91,7 @@ Re-create everything yourself: `npm test`, `node packages/cli/evalsutra.mjs audi
 ```text
 evalsutra demo | doctor | init | validate | run | compare | report | gate
 evalsutra trace analyze | repro export | repro verify | audit
+evalsutra verify-report | pass-at-k
 evalsutra install | uninstall | list-skills | matrix
 ```
 
@@ -139,7 +145,7 @@ Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-s
 
 ## Status
 
-**Implemented and tested (v0.4.0):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, documentation set.
+**Implemented and tested (v0.5.0):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, documentation set.
 
 **Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`, JSON Schema files.
 

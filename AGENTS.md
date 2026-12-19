@@ -8,4 +8,4 @@
 - Document all supported host versions, run environments, and unverified behavior.
 - No external network or API keys are necessary for the core replay evaluator.
 - Before you stop, update `steering/` (local knowledge base). Add one line to `steering/handoff.md`. Do not copy it to ClickUp. `steering/` is gitignored. `artifacts/notes.md` is stale.
-- Delete a file in the same session if it was only a scratch file. Public face is README, `assets/logo.svg`, and `documents/evalsutra/`. Do not commit internal prompts or a second docs tree. Full rule: `.cursor/skills/repo-hygiene/SKILL.md`. Do not add a skill under `.agents/skills/` (audit requires 18).
+- Delete a file in the same session if it was only a scratch file. Public face is README, `assets/logo.svg`, `assets/brand/`, and `documents/evalsutra/`. Do not commit internal prompts or a second docs tree. Full rule: `.cursor/skills/repo-hygiene/SKILL.md`. Do not add a skill under `.agents/skills/` (audit requires 18).

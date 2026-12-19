@@ -43,13 +43,15 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `doctor` | environment facts as JSON; states `liveAgentExecution: false` |
 | `init [--dir d]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
 | `validate --suite s` | check a suite; exit 4 on errors |
-| `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files |
-| `compare --baseline a.json --candidate b.json [--out f]` | paired comparison |
-| `report --in report.json --format md\|html\|junit` | re-render a report to stdout |
-| `gate --report r.json [--policy p.json]` | apply a stricter policy |
+| `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback |
+| `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
+| `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |
+| `gate --report r.json [--policy p.json]` | apply a stricter policy; rechecks reportDigest |
+| `verify-report --in report.json` | recompute digest and derived metrics; exit 4 on mismatch |
+| `pass-at-k --n n --c c --k k` | unbiased pass@k |
 | `trace analyze --input t.json [--forbid a,b] [--allow a,b]` | tool trace findings |
 | `repro export --suite s --observations o --report r --out d` | build capsule |
-| `repro verify dir` | check capsule hashes |
+| `repro verify dir [--expect-digest hex]` | check capsule hashes and extra files; integrity only, not authenticated |
 | `audit [--out d]` | self-audit; writes `audit-report.json/.md/.html` |
 | `install --ide x --project p [--skills a,b] [--dry-run]` | copy skills (x: claude, cursor, codex, gemini, copilot) |
 | `uninstall --ide x --project p [--dry-run]` | remove unmodified EvalSutra files |
@@ -88,7 +90,7 @@ Rules: `schemaVersion` must be 1; `name` non-empty; `id` matches `^[a-z0-9][a-z0
 }
 ```
 
-`sourceType` is optional. If absent it is recorded as `unspecified` and treated as acceptable. Own-property lookup is used, so a case id like `constructor` cannot read inherited members. [E7]
+`sourceType` is optional. If absent it is recorded as `unspecified` and treated as weak evidence: a would-be pass becomes `inconclusive`, and the gate returns `REVIEW`. Own-property lookup is used, so a case id like `constructor` cannot read inherited members. [E7]
 
 ## Trace format
 
@@ -104,7 +106,7 @@ Rules: `schemaVersion` must be 1; `name` non-empty; `id` matches `^[a-z0-9][a-z0
 | Field | Meaning |
 |---|---|
 | `kind` | `offline-replay-evaluation` |
-| `scoringVersion` | `scoring-v2` |
+| `scoringVersion` | `scoring-v3` |
 | `warning` | states that no agent was executed |
 | `provenance` | source, `suiteDigest`, `observationsDigest`, tool and Node versions, platform |
 | `metrics` | counts, `coverage`, `passRate`, `criticalFailures`, `caseLevel.passRateCI95` |
@@ -140,7 +142,11 @@ A non-zero exit fails the job. Exit 3 (`REVIEW`) is also non-zero, so missing ev
 
 ## Security helpers
 
-Redaction patterns: private key blocks, GitHub tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_`), `sk-` style API keys, AWS access key ids, `Bearer` tokens. Redaction is pattern based and **cannot find unknown secret formats**.
+Redaction patterns: private key blocks, GitHub tokens (`ghp_`, `gho_`, `ghu_`, `ghs_`, `ghr_`, `github_pat_`), Stripe `sk_live_` / `sk_test_`, Slack `xox`, Google `AIza`, JWT shape, npm `npm_`, Hugging Face `hf_`, database URLs with passwords, Azure `AccountKey`, AWS access key ids and `aws_secret_access_key`, GCP `private_key_id`, Twilio `SK` + 32 hex, SendGrid `SG.`, `sk-` style API keys, `Bearer` tokens. Reports, Markdown, HTML, JUnit, compare output, and capsules run through this redactor. Redaction is pattern based and **cannot find unknown secret formats**.
+
+## Regex subset
+
+Supported `regex` assertions are JavaScript `RegExp` with the `u` flag, length at most 200, input capped at 100,000 characters. The guard rejects empty patterns, backreferences, lookaround and other `(?` groups, nested quantifiers, quantified alternation such as `^(a|aa)+$`, and counted repeats above 20. Rejected patterns return status `error` with reason `UNSAFE_REGEX` and are not executed. This is a conservative heuristic, not a linear-time engine and not a proof against every catastrophic pattern.
 
 ## Known limits
 

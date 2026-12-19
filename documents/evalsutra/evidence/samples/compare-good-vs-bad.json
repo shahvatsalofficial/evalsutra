@@ -7,7 +7,7 @@
   "pairs": {
     "matched": 6,
     "scored": 5,
-    "signTestP": 1
+    "signTestP": null
   },
   "regressions": [
     {
@@ -15,9 +15,23 @@
       "before": "pass",
       "after": "fail",
       "change": "regression"
+    },
+    {
+      "id": "latency",
+      "before": "pass",
+      "after": "inconclusive",
+      "change": "lost_evidence"
     }
   ],
   "improvements": [],
+  "lostEvidence": [
+    {
+      "id": "latency",
+      "before": "pass",
+      "after": "inconclusive",
+      "change": "lost_evidence"
+    }
+  ],
   "changes": [
     {
       "id": "factual-answer",
@@ -53,7 +67,7 @@
       "id": "latency",
       "before": "pass",
       "after": "inconclusive",
-      "change": "unchanged_or_unscored"
+      "change": "lost_evidence"
     }
   ]
 }

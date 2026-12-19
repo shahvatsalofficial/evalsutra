@@ -1,45 +1,59 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
-import { readJson, validateSuite, evaluateSuite, compareReports, makeMarkdown, SCORING_VERSION } from '../core/evaluate.mjs';
-import { digest } from '../core/security.mjs';
+import { readJson, validateSuite, evaluateSuite, compareReports, makeMarkdown, makeCompareMarkdown, verifyReport, reportDigestPayload, SCORING_VERSION } from '../core/evaluate.mjs';
+import { digest, redact } from '../core/security.mjs';
 import { analyzeTrace } from '../core/trace.mjs';
 import { exportCapsule, verifyCapsule } from '../core/capsule.mjs';
-import { toHtml, toJunit } from '../reporters/index.mjs';
+import { toHtml, toJunit, toCompareHtml } from '../reporters/index.mjs';
+import { passAtK } from '../core/stats.mjs';
 import { install, uninstall, listSkills, ROOT, IDE_DIRS } from './install.mjs';
+import { parseArgv, checkFlags, requireFlag } from './args.mjs';
 
 export const VERSION = readJson(join(ROOT, 'package.json')).version;
 // Exit codes: 0 ok, 1 usage/runtime error, 2 NO_GO/regression/FAIL, 3 REVIEW/INCONCLUSIVE, 4 invalid evidence.
 const HELP = {
-  _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n\nRun "evalsutra <command> --help". Global: --json`,
+  _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n  verify-report | pass-at-k\n\nRun "evalsutra <command> --help". Global: --json`,
   demo: 'demo [--bad] [--out dir]  Run the bundled demo suite on bundled synthetic observations (works from any folder). --bad uses failing evidence (exit 2).',
   doctor: 'doctor [--json]  Print environment and capability facts.',
   init: 'init [--dir path]  Write a starter suite and observations (never overwrites).',
   validate: 'validate --suite path',
-  run: 'run --suite path --observations path --out dir [--runner replay] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Only the replay runner exists.',
-  compare: 'compare --baseline report.json --candidate report.json [--out file]',
+  run: 'run --suite path --observations path --out dir [--runner replay] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Only the replay runner exists. --suite and --observations are required.',
+  compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html] [--allow-lost-evidence]',
   report: 'report --in report.json --format md|html|junit',
-  gate: 'gate --report report.json [--policy policy.json]  Apply a stricter policy to a report.',
+  gate: 'gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest.',
   install: 'install --ide claude|cursor|codex|gemini|copilot --project path [--skills a,b] [--dry-run]',
   uninstall: 'uninstall --ide ... --project path [--dry-run]  Removes unmodified EvalSutra files only.',
   'list-skills': 'list-skills',
   audit: 'audit [--out dir]  Independent self-audit of grader accuracy, reproducibility, evidence rules, skills, secrets, licence. Writes audit-report.json/.md/.html.',
   matrix: 'matrix  Host compatibility matrix (verified vs unknown).',
   trace: 'trace analyze --input trace.json [--forbid a,b] [--allow a,b]',
-  repro: 'repro export --suite s --observations o --report r --out dir | repro verify dir'
+  repro: 'repro export --suite s --observations o --report r --out dir | repro verify dir [--expect-digest hex]',
+  'verify-report': 'verify-report --in report.json  Recompute reportDigest and derived metrics. Exit 4 on mismatch.',
+  'pass-at-k': 'pass-at-k --n trials --c correct --k k  Unbiased pass@k estimator.'
 };
 
-const args = process.argv.slice(2);
-// "demo" = run the bundled suite on bundled observations, so it works from any folder (npx, npm i -g, clone).
-if (args[0] === 'demo' && !args.includes('--help')) {
-  const obs = args.includes('--bad') ? 'examples/demo-observations-bad.json' : 'examples/demo-observations.json';
-  args.splice(0, 1, 'run', '--suite', join(ROOT, 'suites/demo.json'), '--observations', join(ROOT, obs), ...(args.includes('--out') ? [] : ['--out', 'artifacts/demo']));
+const raw = process.argv.slice(2);
+let command = raw[0];
+const parsed = parseArgv(raw.slice(1));
+const flags = parsed.flags;
+if (command === 'demo' && flags.help !== true && !raw.includes('--help')) {
+  const demoErrors = checkFlags('demo', flags);
+  if (demoErrors.length) { console.error(demoErrors.join('\n')); process.exit(1); }
+  const obs = flags.bad === true ? 'examples/demo-observations-bad.json' : 'examples/demo-observations.json';
+  command = 'run';
+  delete flags.bad;
+  flags.suite = join(ROOT, 'suites/demo.json');
+  flags.observations = join(ROOT, obs);
+  if (flags.out === undefined) flags.out = 'artifacts/demo';
 }
-const command = args[0];
-const flag = n => args.includes('--' + n);
-const arg = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] !== undefined ? args[i + 1] : d; };
-const out = v => console.log(JSON.stringify(v, null, 2));
-const fail = (msg, code = 1) => { console.error(msg); process.exitCode = code; };
+
+const flag = n => flags[n] === true || (flags[n] !== undefined && flags[n] !== false);
+const arg = (n, d) => (flags[n] !== undefined && flags[n] !== true ? String(flags[n]) : d);
+const out = v => console.log(redact(JSON.stringify(v, null, 2)));
+const fail = (msg, code = 1) => { console.error(redact(String(msg))); process.exitCode = code; };
 
 function compat() {
   const hosts = Object.entries(IDE_DIRS).map(([host, dir]) => ({
@@ -50,102 +64,133 @@ function compat() {
   return { schemaVersion: 1, note: 'Only file-level install is tested. Live host behavior is unverified.', hosts };
 }
 
+function loadReport(path) {
+  const r = readJson(resolve(path));
+  const v = verifyReport(r);
+  if (!v.ok) { const err = new Error(`tampered or inconsistent report: ${v.problems.join('; ')}`); err.exitCode = 4; throw err; }
+  return r;
+}
+
 try {
   if (!command || command === 'help' || command === '--help' || command === '-h') console.log(HELP._);
   else if (command === '--version' || command === '-v') console.log(VERSION);
-  else if (flag('help') && HELP[command]) console.log(HELP[command]);
-  else if (command === 'doctor') {
-    out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: false, networkCalls: false, skills: listSkills().length });
-  } else if (command === 'init') {
-    const dir = resolve(arg('dir', '.'));
-    const pairs = [['suite.json', 'suites/demo.json'], ['observations.json', 'examples/demo-observations.json']];
-    for (const [name] of pairs) if (existsSync(join(dir, name))) throw new Error(`Refusing to overwrite ${join(dir, name)}`);
-    mkdirSync(dir, { recursive: true });
-    for (const [name, src] of pairs) writeFileSync(join(dir, name), readFileSync(join(ROOT, src)));
-    console.log(`Wrote suite.json and observations.json to ${dir}`);
-  } else if (command === 'validate') {
-    const suite = readJson(resolve(arg('suite', 'examples/suite.json'))), errors = validateSuite(suite);
-    if (errors.length) fail(errors.join('\n'), 4); else console.log(`Validated ${suite.cases.length} cases`);
-  } else if (command === 'run') {
-    const runner = arg('runner', 'replay');
-    if (runner !== 'replay') { fail(`runner "${runner}" is not_supported; only replay exists`, 1); }
-    else {
-      const suite = readJson(resolve(arg('suite', 'examples/suite.json')));
-      const observations = readJson(resolve(arg('observations', 'examples/observations.json')));
-      const dir = resolve(arg('out', 'artifacts/latest'));
-      let report;
-      try { report = evaluateSuite(suite, observations, { source: 'supplied local JSON observations', suiteDigest: digest(suite), observationsDigest: digest(observations), tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform }); }
-      catch (e) { fail(`Invalid evidence: ${e.message}`, 4); }
-      if (report) {
-        report.reportDigest = digest({ metrics: report.metrics, cases: report.cases, releaseGate: report.releaseGate });
-        const files = ['report.json', 'report.md', 'report.html', 'junit.xml'].map(f => join(dir, f));
-        if (!flag('dry-run')) {
-          mkdirSync(dir, { recursive: true });
-          writeFileSync(files[0], JSON.stringify(report, null, 2) + '\n');
-          writeFileSync(files[1], makeMarkdown(report));
-          writeFileSync(files[2], toHtml(report));
-          writeFileSync(files[3], toJunit(report));
+  else {
+    const flagErrors = checkFlags(command === 'trace' || command === 'repro' ? command : command, flags);
+    if (parsed.unknown.length) fail(`Unknown option: ${parsed.unknown.join(' ')}`, 1);
+    else if (flagErrors.length) fail(flagErrors.join('\n'), 1);
+    else if (flag('help') && HELP[command]) console.log(HELP[command]);
+    else if (command === 'doctor') {
+      out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: false, networkCalls: false, skills: listSkills().length });
+    } else if (command === 'init') {
+      const dir = resolve(arg('dir', '.'));
+      const pairs = [['suite.json', 'suites/demo.json'], ['observations.json', 'examples/demo-observations.json']];
+      for (const [name] of pairs) if (existsSync(join(dir, name))) throw new Error(`Refusing to overwrite ${join(dir, name)}`);
+      mkdirSync(dir, { recursive: true });
+      for (const [name, src] of pairs) writeFileSync(join(dir, name), readFileSync(join(ROOT, src)));
+      console.log(`Wrote suite.json and observations.json to ${dir}`);
+    } else if (command === 'validate') {
+      const suite = readJson(resolve(requireFlag(flags, 'suite'))), errors = validateSuite(suite);
+      if (errors.length) fail(errors.join('\n'), 4); else console.log(`Validated ${suite.cases.length} cases`);
+    } else if (command === 'run') {
+      const runner = arg('runner', 'replay');
+      if (runner !== 'replay') { fail(`runner "${runner}" is not_supported; only replay exists`, 1); }
+      else {
+        const suite = readJson(resolve(requireFlag(flags, 'suite')));
+        const observations = readJson(resolve(requireFlag(flags, 'observations')));
+        const dir = resolve(arg('out', 'artifacts/latest'));
+        let report;
+        try { report = evaluateSuite(suite, observations, { source: 'supplied local JSON observations', suiteDigest: digest(suite), observationsDigest: digest(observations), tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform }); }
+        catch (e) { fail(`Invalid evidence: ${e.message}`, 4); }
+        if (report) {
+          report.reportDigest = digest(reportDigestPayload(report));
+          const files = ['report.json', 'report.md', 'report.html', 'junit.xml'].map(f => join(dir, f));
+          if (!flag('dry-run')) {
+            mkdirSync(dir, { recursive: true });
+            writeFileSync(files[0], redact(JSON.stringify(report, null, 2) + '\n'));
+            writeFileSync(files[1], redact(makeMarkdown(report)));
+            writeFileSync(files[2], redact(toHtml(report)));
+            writeFileSync(files[3], redact(toJunit(report)));
+          }
+          console.log(`${report.releaseGate}: ${report.gateReason}`);
+          out({ gate: report.releaseGate, reason: report.gateReason, coverage: report.metrics.coverage, passRate: report.metrics.passRate, reportDigest: report.reportDigest, dryRun: flag('dry-run'), files });
+          if (report.releaseGate === 'NO_GO') process.exitCode = 2; else if (report.releaseGate === 'REVIEW') process.exitCode = 3;
         }
-        out({ gate: report.releaseGate, coverage: report.metrics.coverage, passRate: report.metrics.passRate, reportDigest: report.reportDigest, dryRun: flag('dry-run'), files });
-        if (report.releaseGate === 'NO_GO') process.exitCode = 2; else if (report.releaseGate === 'REVIEW') process.exitCode = 3;
       }
-    }
-  } else if (command === 'compare') {
-    const result = compareReports(readJson(resolve(arg('baseline', 'artifacts/baseline/report.json'))), readJson(resolve(arg('candidate', 'artifacts/latest/report.json'))));
-    const output = resolve(arg('out', 'artifacts/compare.json'));
-    mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
-    out({ verdict: result.verdict, regressions: result.regressions.length, improvements: result.improvements.length, confounders: result.confounders, output });
-    if (result.regressions.length) process.exitCode = 2; else if (result.verdict === 'INCONCLUSIVE') process.exitCode = 3;
-  } else if (command === 'report') {
-    const r = readJson(resolve(arg('in', 'artifacts/latest/report.json')));
-    const fmt = arg('format', 'md');
-    const fns = { md: makeMarkdown, html: toHtml, junit: toJunit };
-    if (!fns[fmt]) throw new Error('--format must be md, html or junit');
-    process.stdout.write(fns[fmt](r));
-  } else if (command === 'gate') {
-    const r = readJson(resolve(arg('report', 'artifacts/latest/report.json')));
-    const p = arg('policy') ? readJson(resolve(arg('policy'))) : {};
-    const m = r.metrics, reasons = [];
-    if (r.releaseGate === 'NO_GO') reasons.push('report gate is NO_GO');
-    if (m.criticalFailures > 0) reasons.push('critical failure');
-    if (p.minPassRate !== undefined && (m.passRate ?? 0) < p.minPassRate) reasons.push(`passRate < ${p.minPassRate}`);
-    if (p.minCoverage !== undefined && m.coverage < p.minCoverage) reasons.push(`coverage < ${p.minCoverage}`);
-    if ((p.maxInconclusive ?? 0) < m.inconclusive) reasons.push('inconclusive cases exceed policy');
-    const noGo = reasons.some(x => !x.startsWith('coverage') && !x.startsWith('inconclusive'));
-    const decision = noGo ? 'NO_GO' : (reasons.length || r.releaseGate === 'REVIEW') ? 'REVIEW' : 'GO_CANDIDATE';
-    out({ decision, reasons, note: 'GO_CANDIDATE is not deployment approval.' });
-    process.exitCode = decision === 'NO_GO' ? 2 : decision === 'REVIEW' ? 3 : 0;
-  } else if (command === 'install') {
-    const r = install({ ide: arg('ide'), project: resolve(arg('project', '.')), skills: arg('skills'), dryRun: flag('dry-run') });
-    console.log(`${r.dryRun ? 'Would install' : 'Installed'} ${r.files.length} project-local skill(s) in ${r.base}\nNo API keys or global files modified.`);
-    if (r.dryRun) r.files.forEach(f => console.log('  ' + f));
-  } else if (command === 'uninstall') {
-    out(uninstall({ ide: arg('ide'), project: resolve(arg('project', '.')), dryRun: flag('dry-run') }));
-  } else if (command === 'audit') {
-    const { runAudit, auditMarkdown, auditHtml } = await import('../audit/audit.mjs');
-    const a = runAudit();
-    if (arg('out')) {
-      const d = resolve(arg('out'));
-      mkdirSync(d, { recursive: true });
-      writeFileSync(join(d, 'audit-report.json'), JSON.stringify(a, null, 2) + '\n');
-      writeFileSync(join(d, 'audit-report.md'), auditMarkdown(a));
-      writeFileSync(join(d, 'audit-report.html'), auditHtml(a));
-    }
-    out({ verdict: a.verdict, passed: a.passed, failed: a.failed, total: a.total, out: arg('out') ?? null });
-    if (a.failed) process.exitCode = 2;
-  } else if (command === 'list-skills') listSkills().forEach(s => console.log(s));
-  else if (command === 'matrix') out(compat());
-  else if (command === 'trace' && args[1] === 'analyze') {
-    const list = k => arg(k) ? arg(k).split(',') : undefined;
-    if (!arg('input')) throw new Error('--input trace.json is required');
-    const res = analyzeTrace(readJson(resolve(arg('input'))), { forbidden: list('forbid') ?? [], allowed: list('allow') ?? null });
-    out(res);
-    process.exitCode = res.status === 'fail' ? 2 : res.status === 'inconclusive' ? 3 : 0;
-  } else if (command === 'repro' && args[1] === 'export') {
-    const rd = k => readFileSync(resolve(arg(k)), 'utf8');
-    const m = exportCapsule({ outDir: resolve(arg('out', 'artifacts/capsule')), files: { 'suite.json': rd('suite'), 'observations.json': rd('observations'), 'report.json': rd('report') }, meta: { tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform, scoring: SCORING_VERSION } });
-    out({ files: m.files, signed: m.signed });
-  } else if (command === 'repro' && args[1] === 'verify') {
-    const v = verifyCapsule(resolve(args[2] ?? '.')); out(v); if (!v.ok) process.exitCode = 4;
-  } else fail(`Unknown command: ${args.join(' ')}\n\n${HELP._}`);
-} catch (e) { fail(`EvalSutra error: ${e.message}`); }
+    } else if (command === 'compare') {
+      const baseline = loadReport(requireFlag(flags, 'baseline'));
+      const candidate = loadReport(requireFlag(flags, 'candidate'));
+      const result = compareReports(baseline, candidate, { allowLostEvidence: flag('allow-lost-evidence') });
+      const output = resolve(arg('out', 'artifacts/compare.json'));
+      mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, redact(JSON.stringify(result, null, 2) + '\n'));
+      const fmt = arg('report');
+      if (fmt === 'md') process.stdout.write(redact(makeCompareMarkdown(result)));
+      else if (fmt === 'html') process.stdout.write(redact(toCompareHtml(result)));
+      else if (fmt) throw new Error('--report must be md or html');
+      else out({ verdict: result.verdict, regressions: result.regressions.length, improvements: result.improvements.length, lostEvidence: result.lostEvidence.length, confounders: result.confounders, signTest: result.pairs.signTestP === null ? 'n too small' : result.pairs.signTestP, output });
+      if (result.verdict === 'FAIL') process.exitCode = 2; else if (result.verdict === 'INCONCLUSIVE') process.exitCode = 3;
+    } else if (command === 'report') {
+      const r = loadReport(requireFlag(flags, 'in'));
+      const fmt = arg('format', 'md');
+      const fns = { md: makeMarkdown, html: toHtml, junit: toJunit };
+      if (!fns[fmt]) throw new Error('--format must be md, html or junit');
+      process.stdout.write(redact(fns[fmt](r)));
+    } else if (command === 'gate') {
+      const r = loadReport(requireFlag(flags, 'report'));
+      const p = arg('policy') ? readJson(resolve(arg('policy'))) : {};
+      const m = r.metrics, reasons = [];
+      if (r.releaseGate === 'NO_GO') reasons.push('report gate is NO_GO');
+      if (m.criticalFailures > 0) reasons.push('critical failure');
+      if (p.minPassRate !== undefined && (m.passRate ?? 0) < p.minPassRate) reasons.push(`passRate < ${p.minPassRate}`);
+      if (p.minCoverage !== undefined && m.coverage < p.minCoverage) reasons.push(`coverage < ${p.minCoverage}`);
+      if ((p.maxInconclusive ?? 0) < m.inconclusive) reasons.push('inconclusive cases exceed policy');
+      const noGo = reasons.some(x => !x.startsWith('coverage') && !x.startsWith('inconclusive'));
+      const decision = noGo ? 'NO_GO' : (reasons.length || r.releaseGate === 'REVIEW') ? 'REVIEW' : 'GO_CANDIDATE';
+      out({ decision, reasons, note: 'GO_CANDIDATE is not deployment approval.' });
+      process.exitCode = decision === 'NO_GO' ? 2 : decision === 'REVIEW' ? 3 : 0;
+    } else if (command === 'install') {
+      const r = install({ ide: arg('ide'), project: resolve(arg('project', '.')), skills: arg('skills'), dryRun: flag('dry-run') });
+      console.log(`${r.dryRun ? 'Would install' : 'Installed'} ${r.files.length} project-local skill(s) in ${r.base}\nNo API keys or global files modified.`);
+      if (r.dryRun) r.files.forEach(f => console.log('  ' + f));
+    } else if (command === 'uninstall') {
+      out(uninstall({ ide: arg('ide'), project: resolve(arg('project', '.')), dryRun: flag('dry-run') }));
+    } else if (command === 'audit') {
+      const { runAudit, auditMarkdown, auditHtml } = await import('../audit/audit.mjs');
+      const a = runAudit();
+      if (arg('out')) {
+        const d = resolve(arg('out'));
+        mkdirSync(d, { recursive: true });
+        writeFileSync(join(d, 'audit-report.json'), JSON.stringify(a, null, 2) + '\n');
+        writeFileSync(join(d, 'audit-report.md'), auditMarkdown(a));
+        writeFileSync(join(d, 'audit-report.html'), auditHtml(a));
+      }
+      out({ verdict: a.verdict, passed: a.passed, failed: a.failed, total: a.total, out: arg('out') ?? null });
+      if (a.failed) process.exitCode = 2;
+    } else if (command === 'list-skills') listSkills().forEach(s => console.log(s));
+    else if (command === 'matrix') out(compat());
+    else if (command === 'trace' && parsed.positional[0] === 'analyze') {
+      const list = k => arg(k) ? arg(k).split(',') : undefined;
+      const res = analyzeTrace(readJson(resolve(requireFlag(flags, 'input'))), { forbidden: list('forbid') ?? [], allowed: list('allow') ?? null });
+      out(res);
+      process.exitCode = res.status === 'fail' ? 2 : res.status === 'inconclusive' ? 3 : 0;
+    } else if (command === 'repro' && parsed.positional[0] === 'export') {
+      const rd = k => readFileSync(resolve(requireFlag(flags, k)), 'utf8');
+      const m = exportCapsule({ outDir: resolve(requireFlag(flags, 'out')), files: { 'suite.json': rd('suite'), 'observations.json': rd('observations'), 'report.json': rd('report') }, meta: { tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform, scoring: SCORING_VERSION } });
+      out({ files: m.files, signed: m.signed, note: m.note, manifestDigest: m.manifestDigest });
+    } else if (command === 'repro' && parsed.positional[0] === 'verify') {
+      const v = verifyCapsule(resolve(parsed.positional[1] ?? '.'), { expectDigest: arg('expect-digest') });
+      console.log(v.note);
+      out(v); if (!v.ok) process.exitCode = 4;
+    } else if (command === 'verify-report') {
+      const r = readJson(resolve(requireFlag(flags, 'in')));
+      const v = verifyReport(r);
+      out(v); if (!v.ok) process.exitCode = 4;
+    } else if (command === 'pass-at-k') {
+      const n = Number(requireFlag(flags, 'n')), c = Number(requireFlag(flags, 'c')), k = Number(requireFlag(flags, 'k'));
+      out({ n, c, k, passAtK: passAtK(n, c, k) });
+    } else fail(`Unknown command: ${raw.join(' ')}\n\n${HELP._}`);
+  }
+} catch (e) {
+  const msg = String(e.message);
+  const code = e.exitCode === 4 || msg.startsWith('cannot read JSON') || msg.startsWith('tampered') || msg.includes('observations.cases') || msg.includes('schemaVersion') || msg.includes('suite must') ? 4 : 1;
+  fail(`EvalSutra error: ${msg}`, code);
+}

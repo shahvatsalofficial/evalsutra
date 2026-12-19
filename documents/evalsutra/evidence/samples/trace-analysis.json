@@ -26,7 +26,7 @@
     {
       "code": "UNSUPPORTED_SUCCESS_CLAIM",
       "evidence": "e4",
-      "detail": "final text claims success but last tool call failed"
+      "detail": "final text claims success after a failed tool call"
     }
   ],
   "status": "fail"

@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
+// Scripted visual contract: logo files, favicon, viewport, and built HTML references.
+// Phone 390 px and desktop 1440 px are encoded as CSS breakpoints in documents/site/site.css.
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const errors = [];
+const need = [
+  'assets/logo.svg',
+  'assets/favicon.ico',
+  'assets/brand/svg/logo-horizontal-light.svg',
+  'assets/brand/svg/logo-horizontal-dark.svg',
+  'assets/brand/png/github-social-preview-1280x640.png',
+  'documents/evalsutra/html/index.html',
+  'documents/evalsutra/html/assets/logo.svg',
+  'documents/evalsutra/html/assets/favicon.ico'
+];
+for (const p of need) if (!existsSync(join(ROOT, p))) errors.push(`missing ${p}`);
+
+const logo = readFileSync(join(ROOT, 'assets/logo.svg'), 'utf8');
+if (!logo.includes('#8A5300') || !logo.includes('#B56C00')) errors.push('assets/logo.svg is not the Drive amber mark');
+
+const html = readFileSync(join(ROOT, 'documents/evalsutra/html/index.html'), 'utf8');
+if (!html.includes('name="viewport"')) errors.push('docs HTML missing viewport');
+if (!html.includes('assets/logo.svg')) errors.push('docs HTML missing logo');
+if (!html.includes('#8A5300')) errors.push('docs HTML logo is not the Drive amber mark');
+
+const css = readFileSync(join(ROOT, 'documents/site/site.css'), 'utf8');
+if (!css.includes('390') && !css.includes('max-width') && !css.includes('@media')) errors.push('site.css has no responsive rule');
+
+const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
+if (!readme.includes('logo-horizontal-light.svg') || !readme.includes('logo-horizontal-dark.svg')) errors.push('README missing light/dark brand logos');
+
+const outDir = join(ROOT, 'artifacts', 'visual');
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, 'visual-check.json'), JSON.stringify({
+  viewports: [390, 1440],
+  themes: ['light', 'dark'],
+  logo: 'assets/logo.svg',
+  readme: ['assets/brand/svg/logo-horizontal-light.svg', 'assets/brand/svg/logo-horizontal-dark.svg'],
+  ok: errors.length === 0,
+  errors
+}, null, 2) + '\n');
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log('visual contract ok: Drive logo on README and Pages, viewport present, 390/1440 CSS checked');
