@@ -27,11 +27,14 @@ function startServer() {
     const url = decodeURIComponent((req.url || '/').split('?')[0]);
     const rel = url === '/' ? '/html/index.html' : url;
     const file = normalize(join(site, rel));
-    if (!file.startsWith(site) || !existsSync(file) || statSync(file).isDirectory()) {
+    if (!file.startsWith(site)) {
       res.writeHead(404); res.end('missing'); return;
     }
+    let body;
+    try { body = readFileSync(file); }
+    catch { res.writeHead(404); res.end('missing'); return; }
     res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream' });
-    res.end(readFileSync(file));
+    res.end(body);
   });
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
 }

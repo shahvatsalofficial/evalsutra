@@ -29,7 +29,7 @@ jobs:
       - name: Headless browser, axe, and link check
         shell: bash
         run: |
-          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.57.0 axe-core@4.11.0
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.66.1 axe-core@4.11.0
           if [ "$RUNNER_OS" = "Linux" ]; then npx --no-install playwright install --with-deps chromium; else npx --no-install playwright install chromium; fi
           node scripts/visual-browser.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
