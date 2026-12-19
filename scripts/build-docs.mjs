@@ -2,7 +2,7 @@
 // Builds the documentation website (documents/evalsutra/html) from the Markdown sources. Offline, no dependencies.
 // Scenario output and chart numbers are computed from the shipped code at build time, so they cannot drift.
 // Usage: node scripts/build-docs.mjs [--check]   (--check fails if committed HTML is stale)
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, appendFileSync, copyFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

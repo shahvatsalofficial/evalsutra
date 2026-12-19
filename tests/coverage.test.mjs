@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { validateSuite, evaluateSuite, evaluateAssertion, compareReports, verifyReport, makeCompareMarkdown, unsafeRegex, toolMatches, readJson } from '../packages/core/evaluate.mjs';

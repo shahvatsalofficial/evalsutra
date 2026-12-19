@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { wilson } from './stats.mjs';
 import { digest } from './security.mjs';
 
@@ -31,10 +31,9 @@ function jsonDepth(value, depth = 0) {
 
 export function readJson(path) {
   try {
-    const st = statSync(path);
-    if (!st.isFile()) throw new Error('not a file');
-    if (st.size > MAX_JSON_BYTES) throw new Error(`file larger than ${MAX_JSON_BYTES} bytes`);
-    const parsed = JSON.parse(readFileSync(path, 'utf8'));
+    const buf = readFileSync(path);
+    if (buf.length > MAX_JSON_BYTES) throw new Error(`file larger than ${MAX_JSON_BYTES} bytes`);
+    const parsed = JSON.parse(buf.toString('utf8'));
     if (jsonDepth(parsed) > MAX_JSON_DEPTH) throw new Error(`JSON deeper than ${MAX_JSON_DEPTH}`);
     return parsed;
   } catch (e) { throw new Error(`cannot read JSON ${path}: ${e.message}`); }

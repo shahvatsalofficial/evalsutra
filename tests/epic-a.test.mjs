@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { evaluateAssertion, evaluateSuite, validateSuite, compareReports, unsafeRegex, verifyReport, readJson, makeMarkdown } from '../packages/core/evaluate.mjs';
@@ -30,7 +30,7 @@ test('A1 review ReDoS patterns are rejected', () => {
 
 test('A1 rejected regex finishes immediately', () => {
   const t0 = Date.now();
-  const r = evaluateAssertion({ type: 'regex', value: '^(a|aa)+$' }, { output: 'a'.repeat(40) + '!' });
+  const r = evaluateAssertion({ type: 'regex', value: REDOS[0] }, { output: 'a'.repeat(40) + '!' });
   assert.equal(r.status, 'error');
   assert.ok(Date.now() - t0 < 100);
 });
