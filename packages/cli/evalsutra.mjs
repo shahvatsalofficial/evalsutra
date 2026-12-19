@@ -191,6 +191,6 @@ try {
   }
 } catch (e) {
   const msg = String(e.message);
-  const code = e.exitCode === 4 || msg.startsWith('cannot read JSON') || msg.startsWith('tampered') || msg.includes('observations.cases') || msg.includes('schemaVersion') || msg.includes('suite must') ? 4 : 1;
+  const code = e.exitCode === 4 || msg.startsWith('cannot read JSON') || msg.startsWith('tampered') || msg.includes('observations.cases') || msg.includes('schemaVersion') || msg.includes('suite must') || msg.includes('trace.events') ? 4 : 1;
   fail(`EvalSutra error: ${msg}`, code);
 }

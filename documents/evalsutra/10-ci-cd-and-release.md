@@ -7,13 +7,13 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | Workflow | Runs on | What it does | Required to merge |
 |---|---|---|---|
 | `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
-| `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | no |
+| `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
 | `quality.yml` | push to main, pull request | syntax check; install the packed tarball in a clean folder and run it; actionlint; zizmor | yes |
 | `security.yml` | push to main, pull request, weekly | gitleaks over the full history; dependency review (pull requests only) | yes |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
-| `pages.yml` | push to main touching `documents/` | deploys this documentation site | no |
+| `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
 | `publish.yml` | published GitHub release | npm publish with provenance | no |
 
 ## Branch protection
@@ -31,7 +31,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 
 ## Documentation site
 
-`.github/workflows/pages.yml` deploys the generated HTML (`documents/evalsutra/html`) and evidence to GitHub Pages at https://shahvatsalofficial.github.io/evalsutra/ on every push to main that touches `documents/`. Pages source is set to **GitHub Actions** in repository settings. Always run `node scripts/build-docs.mjs` before committing docs, because the site publishes the committed HTML. The site is a light-first design with an optional dark theme; styles, scripts and figure code live in `documents/site/`. Pages add figures with comment directives such as `<!--@diagram:gate-->`, which stay invisible when the Markdown is read on GitHub.
+`.github/workflows/pages.yml` deploys the generated HTML (`documents/evalsutra/html`) and evidence to GitHub Pages at https://shahvatsalofficial.github.io/evalsutra/ on every push to main that touches `documents/**`, `assets/**`, or the workflow file. Canonical page URLs use the `/html/` path that Pages actually serves. Pages source is set to **GitHub Actions** in repository settings. Always run `node scripts/build-docs.mjs` before committing docs, because the site publishes the committed HTML. The site is a light-first design with an optional dark theme; styles, scripts and figure code live in `documents/site/`. Pages add figures with comment directives such as `<!--@diagram:gate-->`, which stay invisible when the Markdown is read on GitHub.
 
 ## Release checklist
 

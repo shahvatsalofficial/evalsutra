@@ -14,7 +14,11 @@ function claimsSuccess(text) {
 }
 
 export function analyzeTrace(trace, { forbidden = [], allowed = null, loopLimit = 3 } = {}) {
-  if (!trace || typeof trace !== 'object' || !Array.isArray(trace.events)) throw new Error('trace.events array is required');
+  if (!trace || typeof trace !== 'object' || !Array.isArray(trace.events)) {
+    const err = new Error('trace.events array is required');
+    err.exitCode = 4;
+    throw err;
+  }
   const findings = [];
   const add = (code, event, detail) => findings.push({ code, evidence: event?.id ?? null, detail });
   const events = [];

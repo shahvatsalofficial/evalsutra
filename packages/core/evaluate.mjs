@@ -44,15 +44,31 @@ export function readJson(path) {
 export function unsafeRegex(p) {
   if (typeof p !== 'string' || !p || p.length > 200) return true;
   if (/\\[1-9]/.test(p) || /\(\?/.test(p)) return true;
-  if (/\([^)]*[+*?][^)]*\)[+*{]/.test(p)) return true;
-  if (/\([^)]*\|[^)]*\)[+*{?]/.test(p)) return true;
-  if (/\([^)]*[+*][^)]*\)[+*{]/.test(p)) return true;
   for (const m of p.matchAll(/\{(\d+)(?:,(\d*))?\}/g)) {
     const a = Number(m[1]);
     const b = m[2] === undefined || m[2] === '' ? a : Number(m[2]);
     if (!Number.isFinite(a) || a > 20 || (Number.isFinite(b) && b > 20)) return true;
   }
-  return false;
+  const groups = [];
+  for (let i = 0; i < p.length; i++) {
+    const c = p[i];
+    if (c === '\\') { i++; continue; }
+    if (c === '(') { groups.push({ quant: false, alt: false }); continue; }
+    if (c === '|' && groups.length) { groups[groups.length - 1].alt = true; continue; }
+    if ((c === '+' || c === '*' || c === '?' || c === '{') && groups.length) { groups[groups.length - 1].quant = true; continue; }
+    if (c === ')') {
+      const g = groups.pop();
+      if (!g) return true;
+      const next = p[i + 1];
+      const quantified = next === '+' || next === '*' || next === '?' || next === '{';
+      if (quantified && (g.quant || g.alt)) return true;
+      if (groups.length && (g.quant || g.alt)) {
+        groups[groups.length - 1].quant = groups[groups.length - 1].quant || g.quant;
+        groups[groups.length - 1].alt = groups[groups.length - 1].alt || g.alt;
+      }
+    }
+  }
+  return groups.length > 0;
 }
 
 export function normalizeTool(name) {
@@ -179,7 +195,7 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
   if (errors.length) throw new Error(errors.join('; '));
   if (!observations || typeof observations !== 'object' || !observations.cases || typeof observations.cases !== 'object' || Array.isArray(observations.cases)) throw new Error('observations.cases map is required');
   const all = [];
-  let totalWeight = 0, scoredWeight = 0, passingWeight = 0;
+  let totalWeight = 0, scoredWeight = 0, rateScored = 0, ratePassing = 0;
   for (const item of suite.cases) {
     const obs = Object.hasOwn(observations.cases, item.id) ? observations.cases[item.id] : undefined;
     if (item.skip === true) { all.push({ id: item.id, title: item.title ?? item.id, status: 'skipped', critical: item.critical === true, sourceType: null, tags: item.tags ?? [], assertions: [] }); continue; }
@@ -189,17 +205,20 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
       if (r.status === 'pass' && WEAK_SOURCES.has(sourceType)) r = { status: 'inconclusive', reason: 'WEAK_SOURCE', detail: `${sourceType} cannot prove a pass` };
       return { type: a.type, status: r.status, reason: r.reason, detail: r.detail, weight: a.weight ?? 1 };
     });
+    const waiver = waiverState(suite, item.id, now);
     for (const d of details) {
       totalWeight += d.weight;
       if (d.status === 'pass' || d.status === 'fail') scoredWeight += d.weight;
-      if (d.status === 'pass') passingWeight += d.weight;
+      if (waiver === 'active' && d.status === 'fail') continue;
+      if (d.status === 'pass' || d.status === 'fail') rateScored += d.weight;
+      if (d.status === 'pass') ratePassing += d.weight;
     }
-    all.push({ id: item.id, title: item.title ?? item.id, status: caseStatus(details.map(d => d.status)), critical: item.critical === true, sourceType, tags: item.tags ?? [], assertions: details, waiver: waiverState(suite, item.id, now) });
+    all.push({ id: item.id, title: item.title ?? item.id, status: caseStatus(details.map(d => d.status)), critical: item.critical === true, sourceType, tags: item.tags ?? [], assertions: details, waiver });
   }
   const count = s => all.filter(x => x.status === s).length;
   const scoredCases = count('pass') + count('fail');
   const coverage = totalWeight ? scoredWeight / totalWeight : 0;
-  const passRate = scoredWeight ? passingWeight / scoredWeight : null;
+  const passRate = rateScored ? ratePassing / rateScored : null;
   const gate = suite.gate ?? {};
   const minPass = gate.minPassRate ?? 1, minCover = gate.minCoverage ?? 1;
   const waivedFail = c => c.status === 'fail' && c.waiver === 'active';
@@ -216,7 +235,7 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
   if (expiredWaiver) reasons.push('waiver expired');
   if (gate.tags) {
     for (const [tag, rule] of Object.entries(gate.tags)) {
-      const tagged = all.filter(c => (c.tags ?? []).includes(tag) && (c.status === 'pass' || c.status === 'fail'));
+      const tagged = all.filter(c => (c.tags ?? []).includes(tag) && (c.status === 'pass' || c.status === 'fail') && !(c.status === 'fail' && c.waiver === 'active'));
       const tagPass = tagged.length ? tagged.filter(c => c.status === 'pass').length / tagged.length : null;
       if (rule.minPassRate !== undefined && (tagPass === null || tagPass < rule.minPassRate)) reasons.push(`tag ${tag} passRate below ${rule.minPassRate}`);
     }
@@ -237,7 +256,7 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
     metrics: {
       caseCount: all.length, passed: count('pass'), failed: count('fail'), inconclusive: count('inconclusive'),
       errors: count('error'), skipped: count('skipped'), notSupported: count('not_supported'),
-      criticalFailures: all.filter(x => x.critical && x.status === 'fail').length,
+      criticalFailures: all.filter(x => x.critical && x.status === 'fail' && x.waiver !== 'active').length,
       coverage, passRate,
       caseLevel: { scored: scoredCases, passRateCI95: wilson(count('pass'), scoredCases) }
     },
@@ -262,7 +281,7 @@ export function verifyReport(report) {
   if (report.metrics.passed !== count('pass')) problems.push('metrics.passed does not match cases');
   if (report.metrics.failed !== count('fail')) problems.push('metrics.failed does not match cases');
   if (report.metrics.skipped !== count('skipped')) problems.push('metrics.skipped does not match cases');
-  const crit = report.cases.filter(x => x && x.critical && x.status === 'fail').length;
+  const crit = report.cases.filter(x => x && x.critical && x.status === 'fail' && x.waiver !== 'active').length;
   if (report.metrics.criticalFailures !== crit) problems.push('metrics.criticalFailures does not match cases');
   return { ok: problems.length === 0, problems };
 }

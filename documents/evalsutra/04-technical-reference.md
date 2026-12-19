@@ -109,7 +109,7 @@ Rules: `schemaVersion` must be 1; `name` non-empty; `id` matches `^[a-z0-9][a-z0
 | `scoringVersion` | `scoring-v3` |
 | `warning` | states that no agent was executed |
 | `provenance` | source, `suiteDigest`, `observationsDigest`, tool and Node versions, platform |
-| `metrics` | counts, `coverage`, `passRate`, `criticalFailures`, `caseLevel.passRateCI95` |
+| `metrics` | counts, `coverage`, `passRate`, `criticalFailures`, `caseLevel.passRateCI95`. An active waiver keeps the case `fail` in the counts, but that fail is left out of `passRate` and `criticalFailures`. |
 | `thresholds` | gate thresholds actually used |
 | `releaseGate` | `NO_GO`, `REVIEW`, `GO_CANDIDATE` |
 | `reportDigest` | SHA-256 of metrics, cases and gate (excludes timestamps) |

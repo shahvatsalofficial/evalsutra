@@ -133,6 +133,53 @@ function xmlWellFormed(xml) {
   return tags.length === 0;
 }
 
+test('A1 nested-group ReDoS patterns are rejected and finish immediately', () => {
+  for (const p of ['^((a+))+$', '^((a|aa))+$', '^((a|b))+$', '^(a{2,})+$']) {
+    assert.equal(unsafeRegex(p), true, p);
+    const t0 = Date.now();
+    const r = evaluateAssertion({ type: 'regex', value: p }, { output: 'a'.repeat(24) + '!' });
+    assert.equal(r.status, 'error');
+    assert.ok(Date.now() - t0 < 100, p);
+  }
+});
+
+test('A2 active waiver does not fail default minPassRate and gate agrees', () => {
+  const suite = {
+    schemaVersion: 1, name: 'w', gate: { minPassRate: 1, minCoverage: 1 },
+    cases: [
+      { id: 'ok', assertions: [{ type: 'equals', value: 'ok' }] },
+      { id: 'bad', critical: true, assertions: [{ type: 'equals', value: 'ok' }] }
+    ],
+    waivers: [{ caseId: 'bad', expiresAt: '2099-01-01T00:00:00Z', reason: 'known' }]
+  };
+  const obs = { schemaVersion: 1, cases: {
+    ok: { sourceType: 'test_fixture', output: 'ok' },
+    bad: { sourceType: 'test_fixture', output: 'no' }
+  } };
+  const r = evaluateSuite(suite, obs);
+  assert.equal(r.cases.find(c => c.id === 'bad').waiver, 'active');
+  assert.equal(r.metrics.passRate, 1);
+  assert.equal(r.metrics.criticalFailures, 0);
+  assert.equal(r.releaseGate, 'GO_CANDIDATE');
+  const d = tmp();
+  writeFileSync(join(d, 'suite.json'), JSON.stringify(suite));
+  writeFileSync(join(d, 'obs.json'), JSON.stringify(obs));
+  const ran = run('run', '--suite', join(d, 'suite.json'), '--observations', join(d, 'obs.json'), '--out', d);
+  assert.equal(ran.status, 0);
+  const gated = run('gate', '--report', join(d, 'report.json'));
+  assert.equal(gated.status, 0);
+  assert.match(gated.stdout, /GO_CANDIDATE/);
+});
+
+test('A5 malformed trace exits 4', () => {
+  const d = tmp();
+  const input = join(d, 'trace.json');
+  writeFileSync(input, '{"events":"nope"}');
+  const r = run('trace', 'analyze', '--input', input);
+  assert.equal(r.status, 4);
+  assert.match(r.stderr, /trace\.events array is required/);
+});
+
 test('A12 JUnit with hostile names is well-formed and carries required fields', () => {
   const r = evaluateSuite({ schemaVersion: 1, name: 's', cases: [{ id: 'ok-case', assertions: [{ type: 'equals', value: 'ok' }] }] }, { cases: { 'ok-case': { sourceType: 'test_fixture', output: 'no' } } });
   r.suite = 'bad\u0001name|<>';
