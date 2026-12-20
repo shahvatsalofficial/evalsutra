@@ -43,7 +43,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 5. Open a pull request; wait for the required checks; squash merge.
 6. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 7. `release.yml` creates the GitHub Release with the tarball, CycloneDX SBOM, and `SHA256SUMS`.
-8. `publish.yml` publishes to npm when the trusted publisher is configured. Until then the workflow fails with npm 404.
+8. `publish.yml` publishes to npm with trusted publishing and provenance. A GitHub Release created with `GITHUB_TOKEN` does not start that workflow; recreate the release with maintainer credentials if that happens.
 
 A stranger can check a GitHub Release with:
 
@@ -57,7 +57,7 @@ npm audit signatures
 
 ## npm publish (maintainer action)
 
-Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). A manual `npm publish` needs the maintainer's login and two-factor code. The repository also contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. **One-time maintainer setup** on npmjs.com: package `evalsutra`, Settings, Trusted Publisher, GitHub Actions, owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. Until that is configured, the workflow fails and the manual route above is the one that works. The workflow has not yet run successfully.
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
 
 ```bash
 npm test && node packages/cli/evalsutra.mjs audit   # must be green
@@ -74,4 +74,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path. Still open: a successful npm trusted publish, an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and a successful npm trusted publish of `0.5.2` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.

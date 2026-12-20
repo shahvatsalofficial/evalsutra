@@ -160,7 +160,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.5.2):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, documentation set.
+**Implemented and tested (v0.5.3):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, documentation set.
 
 **Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`.
 

@@ -1,7 +1,7 @@
 # EvalSutra self-audit report
 
 **Verdict: PASS** — 29/29 checks passed, 0 failed.  
-Tool: `evalsutra@0.5.2` · Node v24.15.0 · win32
+Tool: `evalsutra@0.5.3` · Node v24.15.0 · win32
 
 > Self-audit of the EvalSutra package files. It audits the tool, not any third-party agent.
 

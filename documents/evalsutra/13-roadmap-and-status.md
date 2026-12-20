@@ -2,7 +2,7 @@
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.5.2)
+## Status matrix (v0.5.3)
 
 | Capability | Status |
 |---|---|
@@ -28,8 +28,8 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
-| npm publication | Done (`evalsutra` on npm); trusted publishing and provenance planned |
-| Signed releases, SBOM, Scorecard | SBOM and checksums on the GitHub Release; Scorecard runs; npm provenance waits on trusted publishing |
+| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2` |
+| Signed releases, SBOM, Scorecard | SBOM, checksums, and GitHub artifact attestation on the GitHub Release; Scorecard runs; npm provenance is on the published tarball |
 
 ## Next milestones
 

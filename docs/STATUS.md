@@ -1,4 +1,4 @@
-# Feature status (v0.5.2)
+# Feature status (v0.5.3)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
 Verified locally on Windows 11, Node 24 (`npm test`: 115 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
@@ -23,6 +23,6 @@ Verified locally on Windows 11, Node 24 (`npm test`: 115 tests, 2 skipped symlin
 | Host skill discovery in live IDEs | Unverified | `evalsutra matrix` says unknown |
 | Live agent runner, sandbox, server, dashboard, SARIF, OTEL, Promptfoo/Inspect/Harbor/MCP Inspector, judge calibration, audit-plugin | Not implemented | planned |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
-| npm trusted publishing | Workflow ready; last publish failed until the npm trusted publisher is configured | |
+| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2` with provenance | GitHub Actions run on the `v0.5.2` release |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.
