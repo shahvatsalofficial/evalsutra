@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "tool": "evalsutra@0.5.3",
+  "tool": "evalsutra@0.5.4",
   "node": "v24.15.0",
   "platform": "win32",
   "scope": "Self-audit of the EvalSutra package files. It audits the tool, not any third-party agent.",
@@ -208,7 +208,7 @@
     {
       "category": "Security",
       "id": "S3",
-      "title": "Secret scan over 187 text files",
+      "title": "Secret scan over 189 text files",
       "expected": "0 files with credential patterns",
       "observed": "0",
       "status": "pass",

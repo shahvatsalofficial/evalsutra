@@ -11,7 +11,7 @@
 *Test Intelligence. Measure Truth. Build Trust.*
 
 [![CI](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-live-4b3fd6.svg)](https://shahvatsalofficial.github.io/evalsutra/)
+[![Docs](https://img.shields.io/badge/docs-live-8A5300.svg)](https://shahvatsalofficial.github.io/evalsutra/)
 [![npm](https://img.shields.io/npm/v/evalsutra.svg)](https://www.npmjs.com/package/evalsutra)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
@@ -160,7 +160,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.5.3):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, documentation set.
+**Implemented and tested (v0.5.4):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, documentation set.
 
 **Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`.
 

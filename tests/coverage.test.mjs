@@ -78,6 +78,17 @@ test('verifyReport rejects incomplete reports and metric drift', () => {
   assert.equal(verifyReport(r).ok, false);
 });
 
+test('compare reports a sign-test p-value when enough pairs change', () => {
+  const mk = (status, id) => ({ id, status, critical: false });
+  const ids = ['a', 'b', 'c', 'd', 'e'];
+  const a = { schemaVersion: 2, scoringVersion: 'scoring-v3', suite: 's', cases: ids.map(id => mk('pass', id)) };
+  const b = { schemaVersion: 2, scoringVersion: 'scoring-v3', suite: 's', cases: ids.map(id => mk('fail', id)) };
+  const cmp = compareReports(a, b, { minPairs: 5 });
+  assert.equal(cmp.verdict, 'FAIL');
+  assert.equal(typeof cmp.pairs.signTestP, 'number');
+  assert.ok(cmp.pairs.signTestP > 0 && cmp.pairs.signTestP <= 1);
+});
+
 test('compare confounders for scoring and critical set', () => {
   const a = { schemaVersion: 2, scoringVersion: 'scoring-v3', suite: 's', cases: [{ id: 'c', status: 'pass', critical: true }] };
   const b = { schemaVersion: 2, scoringVersion: 'scoring-v2', suite: 's', cases: [{ id: 'c', status: 'pass', critical: false }] };

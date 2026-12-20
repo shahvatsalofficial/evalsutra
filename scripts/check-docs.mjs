@@ -28,7 +28,7 @@ if (!read('scripts/install.sh').includes('Node.js 22+')) errors.push('scripts/in
 if (read('scripts/install.sh').includes('Node.js 20')) errors.push('scripts/install.sh still says Node.js 20');
 
 const changelog = read('CHANGELOG.md');
-if ((changelog.match(/^## Unreleased/gm) || []).length > 1) errors.push('CHANGELOG.md has more than one Unreleased heading');
+if ((changelog.match(/^## Unreleased/gm) || []).length !== 1) errors.push('CHANGELOG.md must have exactly one Unreleased heading');
 if (!changelog.includes(`## ${pkg.version}`)) errors.push(`CHANGELOG.md missing ## ${pkg.version}`);
 
 if (!read('llms.txt').includes(pkg.version) && !read('llms.txt').includes('evalsutra')) errors.push('llms.txt missing product identity');

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+## 0.5.4 (2026-12-21)
+
+- Pages and HTML reports use the Drive amber brand kit: paper `#FDF9EF`, ink `#1D1608`, ochre `#8A5300`, amber `#B56C00`, glow `#FFC94D`. The old indigo and teal palette is gone.
+- Closed the ten seeded good-first issues: FAQ, schema docs, validate tests, pack smoke, path test, check-docs guards, handbook setup, and a single CHANGELOG Unreleased heading.
+
 ## 0.5.3 (2026-12-21)
 
 - Public docs now record that npm trusted publishing succeeded for `evalsutra@0.5.2` with provenance. STATUS, roadmap, CI/CD, FAQ, GOVERNANCE, and agent release notes match that fact.

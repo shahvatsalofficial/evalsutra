@@ -44,6 +44,19 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `init [--dir d]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
 | `validate --suite s` | check a suite against runtime rules and `schemas/suite.schema.json`; exit 4 on errors |
 | `validate --kind K --in path` | check observations, trace, report, capsule, or policy against the matching schema |
+
+## JSON Schema files
+
+| File | Kind |
+|---|---|
+| `schemas/suite.schema.json` | suite |
+| `schemas/observations.schema.json` | observations |
+| `schemas/trace.schema.json` | trace |
+| `schemas/report.schema.json` | report |
+| `schemas/capsule.schema.json` | capsule |
+| `schemas/policy.schema.json` | policy |
+
+Example: `evalsutra validate --kind observations --in examples/demo-observations.json` prints `Validated observations`.
 | `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback |
 | `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
 | `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |

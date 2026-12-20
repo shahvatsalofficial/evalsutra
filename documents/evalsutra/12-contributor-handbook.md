@@ -8,7 +8,7 @@ cd evalsutra
 npm test
 ```
 
-Node 22+. No `npm install` is needed because there are no dependencies.
+Node.js 22+ is required. There is no `npm install` step: the package has zero dependencies.
 
 ## Layout
 

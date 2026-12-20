@@ -51,4 +51,27 @@ test('validate CLI uses the suite schema and rejects a schema miss', () => {
   assert.equal(r.status, 4);
   const obs = run('validate', '--kind', 'observations', '--in', 'examples/demo-observations.json');
   assert.equal(obs.status, 0);
+  assert.match(obs.stdout, /Validated observations/);
+});
+
+test('validate --kind policy exits 0', () => {
+  const r = run('validate', '--kind', 'policy', '--in', 'policies/default.json');
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Validated policy/);
+});
+
+test('validate --kind trace rejects events as an object', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'es-tr-'));
+  const bad = join(dir, 'trace.json');
+  writeFileSync(bad, JSON.stringify({ events: { type: 'final', text: 'done' } }));
+  const r = run('validate', '--kind', 'trace', '--in', bad);
+  assert.equal(r.status, 4);
+});
+
+test('suite with an extra top-level property fails validate with exit 4', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'es-extra-'));
+  const bad = join(dir, 'suite.json');
+  writeFileSync(bad, JSON.stringify({ schemaVersion: 1, name: 'x', extra: true, cases: [{ id: 'a', assertions: [{ type: 'equals', value: 'ok' }] }] }));
+  const r = run('validate', '--suite', bad);
+  assert.equal(r.status, 4);
 });

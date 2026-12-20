@@ -30,6 +30,8 @@
 
 **Where are the JSON Schemas?** In `schemas/`. `evalsutra validate --suite suites/demo.json` checks the suite. `evalsutra validate --kind observations --in examples/demo-observations.json` prints `Validated observations`.
 
+**How do I validate recorded observations?** Run `evalsutra validate --kind observations --in examples/demo-observations.json`. A valid file prints `Validated observations` and exits 0.
+
 **How do I verify a GitHub Release?** Download the tarball, `SHA256SUMS`, and the CycloneDX file from the release. Then `sha256sum -c SHA256SUMS` and `gh attestation verify evalsutra-X.Y.Z.tgz --repo shahvatsalofficial/evalsutra`. After the version is on npm, `npm audit signatures` is the third check.
 
 **How do I report a bug or vulnerability?** Bugs: GitHub issues. Vulnerabilities: private vulnerability reporting, see [Security and legal](07-security-and-legal.md).
