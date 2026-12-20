@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3 (2026-12-21)
+
+- Public docs now record that npm trusted publishing succeeded for `evalsutra@0.5.2` with provenance. STATUS, roadmap, CI/CD, FAQ, GOVERNANCE, and agent release notes match that fact.
+
 ## 0.5.2 (2026-12-20)
 
 - JSON Schema files for suite, observations, trace, report, capsule, and policy. `evalsutra validate` checks them.

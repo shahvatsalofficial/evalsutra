@@ -18,7 +18,7 @@ This project uses the Developer Certificate of Origin. Every commit must include
 
 ## Security and releases
 
-Security reports follow [SECURITY.md](SECURITY.md). A GitHub Release is cut only after required checks on `main` are green. npm publish uses trusted publishing when that one-time npm setup is in place. `GO_CANDIDATE` is not a release approval.
+Security reports follow [SECURITY.md](SECURITY.md). A GitHub Release is cut only after required checks on `main` are green. npm publish uses trusted publishing with provenance. `GO_CANDIDATE` is not a release approval.
 
 ## Credit
 

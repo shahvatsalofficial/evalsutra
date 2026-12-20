@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use EvalSutra AI, please cite it as below."
 title: "EvalSutra AI: The Agent Evaluation & Reliability Intelligence Platform"
 type: software
-version: 0.5.2
-date-released: 2026-12-20
+version: 0.5.3
+date-released: 2026-12-21
 license: Apache-2.0
 repository-code: "https://github.com/shahvatsalofficial/evalsutra"
 url: "https://shahvatsalofficial.github.io/evalsutra/"
