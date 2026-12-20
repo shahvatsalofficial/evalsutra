@@ -2,8 +2,18 @@
 // Copyright 2026 Vatsal Shah
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { unsafeRegex } from '../packages/core/evaluate.mjs';
 import { analyzeTrace } from '../packages/core/trace.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const runRelease = (args = [], env = {}) => spawnSync(process.execPath, [join(ROOT, 'scripts/check-release.mjs'), ...args], {
+  encoding: 'utf8',
+  env: { ...process.env, ...env }
+});
 
 test('regex guard treats quantified alternation and nested quantifiers as unsafe', () => {
   assert.equal(unsafeRegex('^(a|b)+$'), true);
@@ -36,4 +46,15 @@ test('missing tool ok status is RESULT_UNKNOWN; explicit ok is not', () => {
   const known = analyzeTrace({ events: [{ id: 1, type: 'tool_call', name: 'read', ok: true }, { id: 2, type: 'final', text: 'ok' }] });
   assert.equal(unknown.findings.some(f => f.code === 'RESULT_UNKNOWN'), true);
   assert.equal(known.findings.some(f => f.code === 'RESULT_UNKNOWN'), false);
+});
+
+test('check-release ignores pull-request ref names and still rejects a wrong version tag', () => {
+  const pr = runRelease([], { GITHUB_REF_NAME: '7/merge', RELEASE_TAG: '' });
+  assert.equal(pr.status, 0, pr.stderr);
+  const version = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version;
+  const ok = runRelease([`v${version}`]);
+  assert.equal(ok.status, 0, ok.stderr);
+  const bad = runRelease(['v0.0.0']);
+  assert.equal(bad.status, 1);
+  assert.match(bad.stderr, /tag 0\.0\.0 != package\.json/);
 });

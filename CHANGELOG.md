@@ -8,6 +8,7 @@
 - Coverage floor (lines 90%, branches 80%) and in-repo mutation score on `evaluate.mjs` and `trace.mjs`. Fuzz tests for regex and hostile input. CLI path tests for spaces, Unicode, and long folders.
 - Publish workflow checks tag equals version, smoke-tests the tarball, writes a CycloneDX SBOM and SHA-256 sums, and attests the tarball. GitHub Release artifacts are built from the tag.
 - README and Pages show the Drive horizontal logos. npm `bin` path no longer uses a `./` prefix.
+- Release tag checks ignore pull-request ref names. Workflow tag values go through environment variables. Dark-theme brand logos keep an accessible name.
 
 ## 0.5.1 (2026-12-20)
 

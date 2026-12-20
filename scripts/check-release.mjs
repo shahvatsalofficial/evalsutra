@@ -9,7 +9,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const plugin = JSON.parse(readFileSync(join(ROOT, '.claude-plugin/plugin.json'), 'utf8'));
 const citation = readFileSync(join(ROOT, 'CITATION.cff'), 'utf8');
-const tag = (process.argv[2] ?? process.env.GITHUB_REF_NAME ?? '').replace(/^v/, '');
+function versionFromTag(raw) {
+  const t = String(raw ?? '').trim().replace(/^v/, '');
+  return /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(t) ? t : '';
+}
+const tag = versionFromTag(process.argv[2] ?? process.env.RELEASE_TAG ?? process.env.GITHUB_REF_NAME ?? '');
 const errors = [];
 if (plugin.version !== pkg.version) errors.push(`plugin.json ${plugin.version} != package.json ${pkg.version}`);
 if (!citation.includes(`version: ${pkg.version}`)) errors.push(`CITATION.cff missing version ${pkg.version}`);

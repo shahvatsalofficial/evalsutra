@@ -28,6 +28,8 @@ const html = readFileSync(join(ROOT, 'documents/evalsutra/html/index.html'), 'ut
 if (!html.includes('name="viewport"')) errors.push('docs HTML missing viewport');
 if (!html.includes('assets/logo.svg')) errors.push('docs HTML missing logo');
 if (!html.includes('logo-horizontal-light.svg') || !html.includes('logo-horizontal-dark.svg')) errors.push('docs HTML missing Drive horizontal logos');
+if (!html.includes('aria-label="EvalSutra AI home"')) errors.push('docs HTML brand link missing accessible name');
+if (html.includes('logo-horizontal-dark.svg') && html.includes('logo-dark" src=') && /logo-dark"[^>]*alt=""/.test(html)) errors.push('dark logo image missing alt text');
 const horiz = readFileSync(join(ROOT, 'assets/brand/svg/logo-horizontal-light.svg'), 'utf8');
 if (!horiz.includes('#8A5300') || !horiz.includes('#B56C00')) errors.push('horizontal logo is not the Drive amber mark');
 
