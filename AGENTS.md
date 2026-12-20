@@ -2,6 +2,8 @@
 - Author: Vatsal Shah. Keep everything inside this root folder.
 - Do not report simulated or imported observations as live agent execution.
 - Required before changes: run `npm test`, read `docs/STATUS.md`, preserve offline reproducibility.
+- Release process: bump `package.json`, `.claude-plugin/plugin.json`, and `CITATION.cff` together; update CHANGELOG, README, STATUS, FAQ, llms.txt; run `node scripts/build-docs.mjs` and `node scripts/build-evidence.mjs`; open one PR; wait for required checks; squash merge; tag `vX.Y.Z`. `release.yml` attaches SBOM and checksums. `publish.yml` publishes to npm only after the trusted publisher exists.
+- Cursor, Claude, Gemini, Antigravity, and Kiro read this file plus `steering/handoff.md`. Do not commit `steering/`.
 - Prefer deterministic assertions and honest evidence coverage. Keep unknown observations inconclusive.
 - Never install dependencies globally or use external accounts without explicit authorization.
 - Do not access real secrets or execute untrusted agents in the user's workspace by default.

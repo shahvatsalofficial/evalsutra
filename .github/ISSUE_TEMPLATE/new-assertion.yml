@@ -1,0 +1,23 @@
+name: New assertion
+description: Propose a deterministic assertion type
+title: "[Assertion] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Proposed assertion name
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: Pass, fail, and missing-evidence rules
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why existing assertions cannot express this
+    validations:
+      required: true

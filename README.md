@@ -16,6 +16,8 @@
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](THIRD_PARTY_NOTICES.md)
+[![Coverage floor](https://img.shields.io/badge/coverage-lines%20%E2%89%A590%25%20branches%20%E2%89%A580%25-success.svg)](documents/evalsutra/evidence/coverage.json)
+[![Mutation floor](https://img.shields.io/badge/mutation-score%20%E2%89%A560%25-success.svg)](documents/evalsutra/evidence/mutation.json)
 
 Created by **Vatsal Shah**. Apache-2.0. Free for commercial use.
 
@@ -129,6 +131,19 @@ Choose `claude`, `cursor`, `codex`, `gemini` or `copilot`. It writes only inside
 
 Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-skills-catalog.md).
 
+## Repository map
+
+- `packages/` — CLI, evaluator, reporters, self-audit
+- `schemas/` — JSON Schema files for suite, observations, trace, report, capsule, policy
+- `suites/`, `examples/`, `policies/` — demo data
+- `skills/` and `.agents/skills/` — the same 18 skills; `.agents/skills` is canonical
+- `.cursor/`, `.kiro/`, `.agent/`, `.claude-plugin/`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` — host discovery files that must stay at the root
+- `documents/evalsutra/` — public docs and generated HTML
+- `tests/`, `scripts/` — tests and release helpers
+- `.github/` — workflows, issue forms, CODEOWNERS
+
+Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex, Kiro and Copilot look for those names at the repository root.
+
 ## Documentation
 
 **Live site: https://shahvatsalofficial.github.io/evalsutra/** . Source: [`documents/evalsutra/`](documents/evalsutra/) as Markdown with matching styled HTML in `html/`, deployed by GitHub Actions on every change.
@@ -145,9 +160,9 @@ Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-s
 
 ## Status
 
-**Implemented and tested (v0.5.1):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, documentation set.
+**Implemented and tested (v0.5.2):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, documentation set.
 
-**Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`, JSON Schema files.
+**Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`.
 
 **Unverified:** skill discovery inside live Cursor, Codex, Gemini CLI and Copilot; Linux and macOS results other than the public CI history.
 

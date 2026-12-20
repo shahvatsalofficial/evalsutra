@@ -2,7 +2,7 @@
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.5.1)
+## Status matrix (v0.5.2)
 
 | Capability | Status |
 |---|---|
@@ -20,24 +20,22 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | Live agent runner | Planned |
 | Sandbox and consented command execution | Planned |
 | SARIF output | Planned |
-| JSON Schema files for suite, observation, report | Planned |
+| JSON Schema files for suite, observation, report | Done |
 | OpenTelemetry GenAI import and export | Planned |
 | Promptfoo, Inspect AI, Harbor, MCP Inspector adapters | Planned |
 | Calibrated LLM judge with human gold labels | Planned |
 | `audit-plugin` static scanner | Planned |
-| Property-based and fuzz tests | Planned |
+| Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
 | npm publication | Done (`evalsutra` on npm); trusted publishing and provenance planned |
-| Signed releases, SBOM, Scorecard | Planned |
+| Signed releases, SBOM, Scorecard | SBOM and checksums on the GitHub Release; Scorecard runs; npm provenance waits on trusted publishing |
 
 ## Next milestones
 
-1. **0.4**: JSON Schema files validated in CI, SARIF export, `import-traces` for OpenTelemetry JSON.
-2. **0.5**: property-based tests for parsers and scorer, signed capsule option.
-3. **0.6**: sandboxed local runner behind explicit consent, budgets and timeouts.
-4. **0.7**: MCP Inspector and Harbor adapters as optional packages.
-5. **1.0**: only when live-host compatibility is tested and the report schema is stable.
+1. **0.6**: sandboxed local runner behind explicit consent, budgets and timeouts.
+2. **0.7**: MCP Inspector and Harbor adapters as optional packages.
+3. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
 

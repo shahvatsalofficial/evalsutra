@@ -14,10 +14,11 @@ Node 22+. No `npm install` is needed because there are no dependencies.
 
 ```text
 packages/cli        command line, installer
-packages/core       evaluator, stats, security, trace, capsule
+packages/core       evaluator, stats, security, trace, capsule, JSON Schema check
 packages/reporters  HTML, JUnit, shared design system
 packages/audit      self-audit
 .agents/skills      canonical skills   (copy to skills/)
+schemas             JSON Schema files
 suites examples policies   demo data and gate policy
 tests               node:test files
 scripts             build-docs, build-evidence, installers

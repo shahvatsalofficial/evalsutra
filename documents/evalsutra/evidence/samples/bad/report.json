@@ -8,7 +8,7 @@
     "source": "supplied local JSON observations",
     "suiteDigest": "0294091e9fbba23c63d11d4c3b37f30126471c5f6f5f382760a6f39acb0b64fe",
     "observationsDigest": "c513c234cf801b23d27465164c12f0a0947613c1eca64b0489ede1ec7deb4924",
-    "tool": "evalsutra@0.5.1",
+    "tool": "evalsutra@0.5.2",
     "node": "v24.15.0",
     "platform": "win32"
   },

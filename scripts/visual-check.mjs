@@ -27,7 +27,9 @@ if (!logo.includes('#8A5300') || !logo.includes('#B56C00')) errors.push('assets/
 const html = readFileSync(join(ROOT, 'documents/evalsutra/html/index.html'), 'utf8');
 if (!html.includes('name="viewport"')) errors.push('docs HTML missing viewport');
 if (!html.includes('assets/logo.svg')) errors.push('docs HTML missing logo');
-if (!html.includes('#8A5300')) errors.push('docs HTML logo is not the Drive amber mark');
+if (!html.includes('logo-horizontal-light.svg') || !html.includes('logo-horizontal-dark.svg')) errors.push('docs HTML missing Drive horizontal logos');
+const horiz = readFileSync(join(ROOT, 'assets/brand/svg/logo-horizontal-light.svg'), 'utf8');
+if (!horiz.includes('#8A5300') || !horiz.includes('#B56C00')) errors.push('horizontal logo is not the Drive amber mark');
 
 const css = readFileSync(join(ROOT, 'documents/site/site.css'), 'utf8');
 if (!css.includes('390') && !css.includes('max-width') && !css.includes('@media')) errors.push('site.css has no responsive rule');

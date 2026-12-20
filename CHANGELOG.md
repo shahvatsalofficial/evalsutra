@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2 (2026-12-20)
+
+- JSON Schema files for suite, observations, trace, report, capsule, and policy. `evalsutra validate` checks them.
+- Empty `adapters/`, `integrations/`, `templates/`, and `workflows/` folders removed. Roadmap still lists those features as planned.
+- CONTRIBUTING, GOVERNANCE, issue forms, labels, and ten seeded good-first-issue notes.
+- Coverage floor (lines 90%, branches 80%) and in-repo mutation score on `evaluate.mjs` and `trace.mjs`. Fuzz tests for regex and hostile input. CLI path tests for spaces, Unicode, and long folders.
+- Publish workflow checks tag equals version, smoke-tests the tarball, writes a CycloneDX SBOM and SHA-256 sums, and attests the tarball. GitHub Release artifacts are built from the tag.
+- README and Pages show the Drive horizontal logos. npm `bin` path no longer uses a `./` prefix.
+
 ## 0.5.1 (2026-12-20)
 
 - Regex guard rejects nested quantified groups and nested quantified alternation, including `^((a+))+$` and `^((a|aa))+$`.

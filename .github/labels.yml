@@ -1,0 +1,19 @@
+# Labels used by issue forms and the seeded first issues.
+- name: bug
+  color: d73a4a
+  description: Something is broken
+- name: documentation
+  color: 0075ca
+  description: Docs, README, or Pages
+- name: enhancement
+  color: a2eeef
+  description: New capability
+- name: good first issue
+  color: 7057ff
+  description: Small, well-scoped first contribution
+- name: grader
+  color: fbca04
+  description: False positive or false negative
+- name: help wanted
+  color: 008672
+  description: Extra hands welcome

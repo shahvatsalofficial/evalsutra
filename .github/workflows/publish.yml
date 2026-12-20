@@ -8,10 +8,12 @@ on:
 permissions:
   contents: read
   id-token: write
+  attestations: write
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    environment: npm-publish
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,6 +23,25 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+      - name: Tag must equal package.json version
+        run: node scripts/check-release.mjs "${{ github.event.release.tag_name }}"
       - run: npm test
       - run: node packages/cli/evalsutra.mjs audit
+      - name: Pack, clean install, demo, audit
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/clean" && cd "$RUNNER_TEMP/clean"
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund --ignore-scripts "$RUNNER_TEMP"/evalsutra-*.tgz
+          npx --no-install evalsutra demo
+          npx --no-install evalsutra audit
+      - name: SBOM and checksums
+        run: |
+          mkdir -p "$RUNNER_TEMP/release"
+          cp "$RUNNER_TEMP"/evalsutra-*.tgz "$RUNNER_TEMP/release/"
+          node scripts/sbom.mjs "$RUNNER_TEMP/release"
+          node scripts/checksums.mjs "$RUNNER_TEMP/release"
+      - uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
+        with:
+          subject-path: ${{ runner.temp }}/release/evalsutra-*.tgz
       - run: npm publish --provenance --access public

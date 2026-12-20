@@ -1,0 +1,11 @@
+{
+  "lines": 99.36,
+  "branches": 84.46,
+  "functions": 96.7,
+  "floors": {
+    "lines": 90,
+    "branches": 80,
+    "functions": 80
+  },
+  "exitCode": 0
+}

@@ -2,7 +2,7 @@
 
 > Evidence-first, offline, keyless evaluation of AI agents. CLI plus 18 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Zero dependencies, Apache-2.0, created by Vatsal Shah.
 
-EvalSutra 0.5.1 grades recorded agent observations (output, tool calls, latency) with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself (29 checks, Markdown + HTML reports). It does not run agents or call models.
+EvalSutra 0.5.2 grades recorded agent observations (output, tool calls, latency) with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself (29 checks, Markdown + HTML reports). It does not run agents or call models.
 
 ## Docs
 - [Live documentation site](https://shahvatsalofficial.github.io/evalsutra/): same pages as below, rendered

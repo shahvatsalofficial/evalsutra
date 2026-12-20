@@ -7,6 +7,7 @@ import { readJson, validateSuite, evaluateSuite, compareReports, makeMarkdown, m
 import { digest, redact } from '../core/security.mjs';
 import { analyzeTrace } from '../core/trace.mjs';
 import { exportCapsule, verifyCapsule } from '../core/capsule.mjs';
+import { validateKind, SCHEMA_KINDS } from '../core/schema.mjs';
 import { toHtml, toJunit, toCompareHtml } from '../reporters/index.mjs';
 import { passAtK } from '../core/stats.mjs';
 import { install, uninstall, listSkills, ROOT, IDE_DIRS } from './install.mjs';
@@ -19,7 +20,7 @@ const HELP = {
   demo: 'demo [--bad] [--out dir]  Run the bundled demo suite on bundled synthetic observations (works from any folder). --bad uses failing evidence (exit 2).',
   doctor: 'doctor [--json]  Print environment and capability facts.',
   init: 'init [--dir path]  Write a starter suite and observations (never overwrites).',
-  validate: 'validate --suite path',
+  validate: 'validate --suite path | validate --kind suite|observations|trace|report|capsule|policy --in path',
   run: 'run --suite path --observations path --out dir [--runner replay] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Only the replay runner exists. --suite and --observations are required.',
   compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html] [--allow-lost-evidence]',
   report: 'report --in report.json --format md|html|junit',
@@ -89,8 +90,14 @@ try {
       for (const [name, src] of pairs) writeFileSync(join(dir, name), readFileSync(join(ROOT, src)));
       console.log(`Wrote suite.json and observations.json to ${dir}`);
     } else if (command === 'validate') {
-      const suite = readJson(resolve(requireFlag(flags, 'suite'))), errors = validateSuite(suite);
-      if (errors.length) fail(errors.join('\n'), 4); else console.log(`Validated ${suite.cases.length} cases`);
+      const kind = arg('kind', flags.suite !== undefined ? 'suite' : '');
+      if (!SCHEMA_KINDS.includes(kind)) throw new Error(`--kind must be one of ${SCHEMA_KINDS.join(', ')}`);
+      const path = kind === 'suite' && flags.suite !== undefined ? requireFlag(flags, 'suite') : requireFlag(flags, 'in');
+      const data = readJson(resolve(path));
+      const errors = [...(kind === 'suite' ? validateSuite(data) : []), ...validateKind(kind, data)];
+      if (errors.length) fail(errors.join('\n'), 4);
+      else if (kind === 'suite') console.log(`Validated ${data.cases.length} cases`);
+      else console.log(`Validated ${kind}`);
     } else if (command === 'run') {
       const runner = arg('runner', 'replay');
       if (runner !== 'replay') { fail(`runner "${runner}" is not_supported; only replay exists`, 1); }

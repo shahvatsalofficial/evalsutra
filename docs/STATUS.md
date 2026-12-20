@@ -1,11 +1,12 @@
-# Feature status (v0.5.1)
+# Feature status (v0.5.2)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 102 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 114 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
 | Offline replay, schema checks | Implemented | tests, `npm run demo` |
+| JSON Schema files for suite, observations, trace, report, capsule, policy | Implemented | `schemas/`, `tests/schema.test.mjs`, `evalsutra validate` |
 | Assertions: equals, normalized_equals, contains, not_contains, regex (ReDoS guard), json_has_keys | Implemented | unit tests |
 | Tool required/forbidden/order with prefix and case folding, max_steps, max_latency_ms | Implemented | unit tests |
 | Statuses pass/fail/inconclusive/error/skipped/not_supported + reason codes | Implemented | unit tests |
@@ -18,8 +19,10 @@ Verified locally on Windows 11, Node 24 (`npm test`: 102 tests, 2 skipped symlin
 | Reports JSON, Markdown (escaped), HTML (escaped), JUnit with failure reasons | Implemented | tests |
 | Installer for 18 skills: dry-run, no-clobber, uninstall with change detection, symlink guard | Implemented | CLI tests |
 | 18 agent skills | Instructions only; host AI executes; CLI support listed per skill | SKILL.md |
+| Coverage floor and mutation score | Implemented | `npm run check:coverage`, `npm run check:mutation` |
 | Host skill discovery in live IDEs | Unverified | `evalsutra matrix` says unknown |
-| Live agent runner, sandbox, server, dashboard, SARIF, OTEL, Promptfoo/Inspect/Harbor/MCP Inspector, judge calibration, audit-plugin, JSON Schema files | Not implemented | planned |
+| Live agent runner, sandbox, server, dashboard, SARIF, OTEL, Promptfoo/Inspect/Harbor/MCP Inspector, judge calibration, audit-plugin | Not implemented | planned |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
+| npm trusted publishing | Workflow ready; last publish failed until the npm trusted publisher is configured | |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.

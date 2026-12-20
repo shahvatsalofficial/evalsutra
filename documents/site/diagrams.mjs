@@ -106,7 +106,7 @@ export function ladder() {
 }
 /** Brand mark from the owner Drive kit: amber tile, E bracket, evidence bars. */
 const TILE = id => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A5300"/><stop offset="1" stop-color="#B56C00"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#${id})"/><rect x="4.5" y="4.5" width="55" height="55" rx="11" fill="none" stroke="#FFE6A3" stroke-opacity="0.5" stroke-width="1.2" stroke-dasharray="2.6 3.4" stroke-linecap="round"/><path d="M24 15H14V49H24M14 32H26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30.5 32H34.2" fill="none" stroke="#FFE6A3" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1.2 3"/><path d="M38 41V36M44.5 41V30M51 41V23" fill="none" stroke="#FFE6A3" stroke-width="4" stroke-linecap="round"/>`;
-export const logo = (size = 30) => `<svg class="logo" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${TILE('lg' + (++uid))}</svg>`;
+export const logo = (size = 30, base = '') => `<span class="logo-wrap"><img class="logo-h logo-light" src="${base}assets/logo-horizontal-light.svg" height="${size}" alt="EvalSutra AI"><img class="logo-h logo-dark" src="${base}assets/logo-horizontal-dark.svg" height="${size}" alt=""></span>`;
 
 /** Terminal mock-up (always dark). Lines starting with $ are commands. */
 export function terminal(lines, title = 'terminal') {
