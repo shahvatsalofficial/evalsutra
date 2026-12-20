@@ -1,6 +1,6 @@
 {
   "name": "evalsutra",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "EvalSutra AI: evidence-first, keyless, offline agent evaluation CLI plus 18 portable agent skills for Claude Code, Cursor, Codex, Gemini CLI and Copilot.",
   "keywords": ["ai-agents", "evaluation", "agent-skills", "claude-code", "cursor", "codex", "gemini-cli", "copilot", "llm-evals", "cli"],
   "license": "Apache-2.0",

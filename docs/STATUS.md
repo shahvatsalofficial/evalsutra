@@ -1,7 +1,7 @@
-# Feature status (v0.5.3)
+# Feature status (v0.5.4)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 115 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 126 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|

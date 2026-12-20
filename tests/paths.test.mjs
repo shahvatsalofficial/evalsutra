@@ -17,6 +17,8 @@ function runIn(cwd, ...a) {
 test('CLI runs from a path with spaces, Unicode, and nested folders', () => {
   const base = mkdtempSync(join(tmpdir(), 'es path '));
   const dir = join(base, '評 価 folder', 'nested dir');
+  assert.match(dir, / /);
+  assert.match(dir, /評/);
   mkdirSync(dir, { recursive: true });
   copyFileSync(join(root, 'suites/demo.json'), join(dir, 'suite.json'));
   copyFileSync(join(root, 'examples/demo-observations.json'), join(dir, 'observations.json'));

@@ -34,6 +34,12 @@ jobs:
           npx --no-install evalsutra demo
           npx --no-install evalsutra audit
           npx --no-install evalsutra validate --suite node_modules/evalsutra/suites/demo.json
+          test -f node_modules/evalsutra/schemas/suite.schema.json
+          test -f node_modules/evalsutra/schemas/observations.schema.json
+          test -f node_modules/evalsutra/schemas/trace.schema.json
+          test -f node_modules/evalsutra/schemas/report.schema.json
+          test -f node_modules/evalsutra/schemas/capsule.schema.json
+          test -f node_modules/evalsutra/schemas/policy.schema.json
           set +e; npx --no-install evalsutra demo --bad; code=$?; set -e
           test "$code" -eq 2
   coverage:

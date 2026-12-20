@@ -35,6 +35,11 @@ if (!horiz.includes('#8A5300') || !horiz.includes('#B56C00')) errors.push('horiz
 
 const css = readFileSync(join(ROOT, 'documents/site/site.css'), 'utf8');
 if (!css.includes('390') && !css.includes('max-width') && !css.includes('@media')) errors.push('site.css has no responsive rule');
+if (!css.includes('#8A5300') || !css.includes('#B56C00') || !css.includes('#FDF9EF') || !css.includes('#150F05') || !css.includes('#FFC94D')) errors.push('site.css is not the Drive amber brand kit');
+if (css.includes('#4b3fd6') || css.includes('#0d9488') || css.includes('#a29bff') || css.includes('#2dd4bf')) errors.push('site.css still uses the old indigo/teal palette');
+const reportCss = readFileSync(join(ROOT, 'packages/reporters/theme.mjs'), 'utf8');
+if (!reportCss.includes('#8A5300') || !reportCss.includes('#FDF9EF')) errors.push('report theme is not the Drive amber brand kit');
+if (reportCss.includes('#4b3fd6') || reportCss.includes('#7b5cff')) errors.push('report theme still uses the old indigo palette');
 
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
 if (!readme.includes('logo-horizontal-light.svg') || !readme.includes('logo-horizontal-dark.svg')) errors.push('README missing light/dark brand logos');
