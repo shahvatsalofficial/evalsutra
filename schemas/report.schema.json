@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shahvatsalofficial.github.io/evalsutra/schemas/report.schema.json",
+  "title": "EvalSutra report",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "scoringVersion", "suite", "metrics", "releaseGate", "cases"],
+  "properties": {
+    "schemaVersion": { "const": 2 },
+    "kind": { "const": "offline-replay-evaluation" },
+    "scoringVersion": { "type": "string", "minLength": 1 },
+    "suite": { "type": "string" },
+    "recordedAt": {},
+    "provenance": { "type": "object" },
+    "warning": { "type": "string" },
+    "metrics": { "$ref": "#/$defs/metrics" },
+    "thresholds": { "type": "object" },
+    "releaseGate": { "enum": ["NO_GO", "REVIEW", "GO_CANDIDATE"] },
+    "gateReason": { "type": "string" },
+    "cases": { "type": "array", "items": { "$ref": "#/$defs/case" } },
+    "reportDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "$defs": {
+    "metrics": {
+      "type": "object",
+      "required": ["caseCount", "passed", "failed", "skipped", "criticalFailures", "coverage"],
+      "properties": {
+        "caseCount": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "inconclusive": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "skipped": { "type": "integer", "minimum": 0 },
+        "notSupported": { "type": "integer", "minimum": 0 },
+        "criticalFailures": { "type": "integer", "minimum": 0 },
+        "coverage": { "type": "number", "minimum": 0, "maximum": 1 },
+        "passRate": { "type": ["number", "null"] },
+        "caseLevel": { "type": "object" }
+      }
+    },
+    "case": {
+      "type": "object",
+      "required": ["id", "status"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "enum": ["pass", "fail", "inconclusive", "error", "skipped", "not_supported"] },
+        "critical": { "type": "boolean" },
+        "sourceType": {},
+        "tags": { "type": "array" },
+        "assertions": { "type": "array" },
+        "waiver": { "type": "string" }
+      }
+    }
+  }
+}

@@ -42,7 +42,8 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `demo [--bad] [--out d]` | run the bundled demo suite on bundled synthetic data from any folder; `--bad` gives exit 2 |
 | `doctor` | environment facts as JSON; states `liveAgentExecution: false` |
 | `init [--dir d]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
-| `validate --suite s` | check a suite; exit 4 on errors |
+| `validate --suite s` | check a suite against runtime rules and `schemas/suite.schema.json`; exit 4 on errors |
+| `validate --kind K --in path` | check observations, trace, report, capsule, or policy against the matching schema |
 | `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback |
 | `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
 | `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |

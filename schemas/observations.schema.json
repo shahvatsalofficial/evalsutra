@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shahvatsalofficial.github.io/evalsutra/schemas/observations.schema.json",
+  "title": "EvalSutra observations",
+  "type": "object",
+  "required": ["cases"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "recordedAt": { "type": "string" },
+    "cases": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/observation" }
+    }
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "properties": {
+        "sourceType": { "enum": ["actual_run", "imported_trace", "human_label", "test_fixture", "model_judge", "unverified_claim"] },
+        "output": {},
+        "toolCalls": { "type": "array", "items": { "type": "string" } },
+        "latencyMs": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

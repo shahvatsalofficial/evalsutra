@@ -35,6 +35,9 @@ if (!read('llms.txt').includes(pkg.version) && !read('llms.txt').includes('evals
 if (!read('llms.txt').includes('11-faq-and-glossary.md')) errors.push('llms.txt missing FAQ');
 if (read('documents/evalsutra/html/11-faq-and-glossary.html').includes('evalsutra/11-faq-and-glossary.html')) errors.push('FAQ canonical URL missing /html/');
 if (read('ROADMAP.md').includes('18 automated tests')) errors.push('ROADMAP.md still says 18 automated tests');
+if (!readme.includes('## Repository map')) errors.push('README.md missing Repository map');
+if (!readme.includes('logo-horizontal-light.svg')) errors.push('README.md missing Drive brand logo');
+if (read('documents/evalsutra/html/index.html').includes('logo-horizontal-light.svg') === false) errors.push('Pages HTML missing Drive horizontal logo');
 
 if (errors.length) {
   console.error(errors.join('\n'));

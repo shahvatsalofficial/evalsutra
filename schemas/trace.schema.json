@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shahvatsalofficial.github.io/evalsutra/schemas/trace.schema.json",
+  "title": "EvalSutra trace",
+  "type": "object",
+  "required": ["events"],
+  "properties": {
+    "schemaVersion": { "type": "integer" },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } }
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "id": {},
+        "type": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "args": {},
+        "ok": { "type": "boolean" },
+        "text": { "type": "string" }
+      }
+    }
+  }
+}

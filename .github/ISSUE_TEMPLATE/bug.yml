@@ -1,0 +1,32 @@
+name: Bug report
+description: Something EvalSutra did that the docs say it should not do
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the command, exit code, and the actual output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EvalSutra version and Node version
+      placeholder: evalsutra 0.5.2, Node 24
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Smallest suite and observations that reproduce it
+      description: Synthetic data only. No secrets.
+    validations:
+      required: true

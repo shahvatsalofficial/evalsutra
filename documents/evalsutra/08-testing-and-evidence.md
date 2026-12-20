@@ -7,6 +7,8 @@ npm test                                   # all unit, CLI, contract and audit t
 node packages/cli/evalsutra.mjs audit      # 29-check self-audit
 node scripts/build-docs.mjs --check        # documentation HTML is up to date
 node scripts/build-evidence.mjs            # regenerate the committed proof
+npm run check:coverage                     # lines >= 90, branches >= 80
+npm run check:mutation                     # mutation score floor 60% on evaluate.mjs and trace.mjs
 ```
 
 Uses the built-in `node:test` runner. No test framework is installed.

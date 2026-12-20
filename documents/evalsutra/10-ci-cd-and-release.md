@@ -9,12 +9,13 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
 | `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
-| `quality.yml` | push to main, pull request | syntax check; install the packed tarball in a clean folder and run it; actionlint; zizmor | yes |
+| `quality.yml` | push to main, pull request | syntax check; community and root checks; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
 | `security.yml` | push to main, pull request, weekly | gitleaks over the full history; dependency review (pull requests only) | yes |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
-| `publish.yml` | published GitHub release | npm publish with provenance | no |
+| `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
+| `publish.yml` | published GitHub release | tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
 
 ## Branch protection
 
@@ -41,8 +42,18 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 4. Update `CHANGELOG.md`, `package.json` version, `.claude-plugin/plugin.json` version, `CITATION.cff`.
 5. Open a pull request; wait for the required checks; squash merge.
 6. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-7. `gh release create vX.Y.Z --notes-file ...`.
-8. Optional npm publish (maintainer's account, see below).
+7. `release.yml` creates the GitHub Release with the tarball, CycloneDX SBOM, and `SHA256SUMS`.
+8. `publish.yml` publishes to npm when the trusted publisher is configured. Until then the workflow fails with npm 404.
+
+A stranger can check a GitHub Release with:
+
+```bash
+sha256sum -c SHA256SUMS
+gh attestation verify evalsutra-X.Y.Z.tgz --repo shahvatsalofficial/evalsutra
+npm audit signatures
+```
+
+`npm audit signatures` works only after that version is on npm.
 
 ## npm publish (maintainer action)
 
@@ -63,4 +74,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, provenance publish workflow (not yet run successfully). Still open: SBOM, signed releases, fuzzing, an OpenSSF Best Practices badge, a second reviewer. None of the open items is claimed as done.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path. Still open: a successful npm trusted publish, an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.

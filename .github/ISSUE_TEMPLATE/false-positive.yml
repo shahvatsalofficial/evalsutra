@@ -1,0 +1,24 @@
+name: False positive or false negative
+description: The grader passed something it should fail, or failed something it should pass
+title: "[Grader] "
+labels: ["grader"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["false positive (passed, should fail)", "false negative (failed, should pass)", "wrong inconclusive"]
+    validations:
+      required: true
+  - type: textarea
+    id: assertion
+    attributes:
+      label: Assertion and observation
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why the recorded evidence supports your verdict
+    validations:
+      required: true

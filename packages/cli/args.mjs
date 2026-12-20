@@ -51,7 +51,7 @@ export const COMMAND_FLAGS = {
   demo: ['bad', 'out', 'help', 'json'],
   doctor: ['json', 'help'],
   init: ['dir', 'help'],
-  validate: ['suite', 'help', 'json'],
+  validate: ['suite', 'kind', 'in', 'help', 'json'],
   run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json'],
   compare: ['baseline', 'candidate', 'out', 'report', 'allow-lost-evidence', 'help', 'json'],
   report: ['in', 'format', 'help'],
