@@ -1,0 +1,3 @@
+fly-port-open
+fly-bind-public
+fly-no-auth

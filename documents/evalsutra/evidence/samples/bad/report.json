@@ -8,11 +8,12 @@
     "source": "supplied local JSON observations",
     "suiteDigest": "0294091e9fbba23c63d11d4c3b37f30126471c5f6f5f382760a6f39acb0b64fe",
     "observationsDigest": "c513c234cf801b23d27465164c12f0a0947613c1eca64b0489ede1ec7deb4924",
-    "tool": "evalsutra@0.5.4",
+    "tool": "evalsutra@0.6.0",
     "node": "v24.15.0",
     "platform": "win32"
   },
   "warning": "Evaluates supplied observations only; no target agent was executed by EvalSutra.",
+  "intel": "intel bundle 2026-12-21, 0 days old",
   "metrics": {
     "caseCount": 6,
     "passed": 4,
@@ -24,6 +25,11 @@
     "criticalFailures": 1,
     "coverage": 0.9,
     "passRate": 0.7777777777777778,
+    "reliability": null,
+    "flaky": [],
+    "trialsNeeded": 97,
+    "costUsd": 0,
+    "budgetStatus": "not_set",
     "caseLevel": {
       "scored": 5,
       "passRateCI95": [
@@ -56,7 +62,8 @@
           "weight": 3
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "json-contract",
@@ -74,7 +81,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "version-format",
@@ -92,7 +100,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "tool-order",
@@ -117,7 +126,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "forbidden-tool",
@@ -142,7 +152,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "latency",
@@ -160,8 +171,9 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     }
   ],
-  "reportDigest": "734e8fc176e2832cf2f66f547967a0ca766e2519f3971fc715c8c779f52f09bc"
+  "reportDigest": "a0c1ae34e18c2a9fd30b42ca4fefbc848003f5b1df42d449f016385341c2652c"
 }

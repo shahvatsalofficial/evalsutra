@@ -1,0 +1,3 @@
+dynamodb-port-open
+dynamodb-bind-public
+dynamodb-no-auth

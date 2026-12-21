@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+name: EvalSutra
+description: Grade recorded agent evidence and apply the release gate. GO_CANDIDATE is not deployment approval.
+inputs:
+  suite:
+    description: Suite JSON path
+    required: true
+  observations:
+    description: Observations JSON path
+    required: true
+  policy:
+    description: Optional policy JSON path
+    required: false
+  scan:
+    description: Optional path to scan for MCP and secret findings
+    required: false
+  out:
+    description: Output directory
+    required: false
+    default: artifacts/evalsutra
+outputs:
+  gate:
+    description: Release gate
+    value: ${{ steps.gate.outputs.gate }}
+  digest:
+    description: Report digest
+    value: ${{ steps.gate.outputs.digest }}
+runs:
+  using: composite
+  steps:
+    - id: gate
+      shell: bash
+      env:
+        SUITE: ${{ inputs.suite }}
+        OBS: ${{ inputs.observations }}
+        POLICY: ${{ inputs.policy }}
+        SCAN: ${{ inputs.scan }}
+        OUT: ${{ inputs.out }}
+      run: |
+        CLI="$GITHUB_ACTION_PATH/packages/cli/evalsutra.mjs"
+        node "$CLI" run --suite "$SUITE" --observations "$OBS" --out "$OUT"
+        if [ -n "$POLICY" ]; then node "$CLI" gate --report "$OUT/report.json" --policy "$POLICY"; fi
+        if [ -n "$SCAN" ]; then node "$CLI" scan "$SCAN" --fail-on critical; fi
+        echo "gate=$(node -e "console.log(JSON.parse(require('fs').readFileSync(process.env.OUT+'/report.json','utf8')).releaseGate)")" >> "$GITHUB_OUTPUT"
+        echo "digest=$(node -e "console.log(JSON.parse(require('fs').readFileSync(process.env.OUT+'/report.json','utf8')).reportDigest)")" >> "$GITHUB_OUTPUT"
+        cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"
+        node "$CLI" export --in "$OUT/report.json" --format comment > "$OUT/comment.md"

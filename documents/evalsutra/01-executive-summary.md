@@ -22,13 +22,13 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 
 ## What it is
 
-- A command-line tool (`evalsutra`) that needs only Node.js 22 or newer. No API key, no account, no network, no dependencies.
+- A command-line tool (`evalsutra`) that needs only Node.js 22 or newer. No API key, no account, no runtime dependencies. Replay is offline. Intel `--network` and the command runner are opt-in.
 - A set of 18 portable specialist **skills** (instruction files) that Claude Code, Cursor, Codex, Gemini CLI and GitHub Copilot can load, so the AI in your editor follows the same evidence rules.
 - Reports in JSON, Markdown, HTML and JUnit, plus an independent-style **self-audit** report that shows the tool's own accuracy.
 
 ## What it is not
 
-- It does **not** run your agent. It evaluates observations you supply. Live execution is on the roadmap, not in this release.
+- Replay is the default. It evaluates observations you supply. An opt-in command runner needs `--consent` and a sandbox check. It still does not call a model.
 - It does **not** certify safety. `GO_CANDIDATE` means "recorded evidence met your thresholds", never "approved for production".
 - It does **not** call any AI model, so it cannot be fooled by a persuasive answer.
 
@@ -38,7 +38,7 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 |---|---|
 | Public source, Apache-2.0 | [GitHub repository](https://github.com/shahvatsalofficial/evalsutra) |
 | Zero runtime dependencies | `package.json`, audit check S5 |
-| No network or process APIs in source | audit check S4 |
+| Default source has no network or process APIs; opt-in files are listed in S4 | audit check S4 |
 | Test suite run on 3 operating systems × 3 Node versions | [GitHub Actions](https://github.com/shahvatsalofficial/evalsutra/actions) |
 | 29-check self-audit with expected vs observed values | [Testing and evidence](08-testing-and-evidence.md), [Audit](09-audit-and-trust.md) |
 | Raw test output and sample reports committed | `documents/evalsutra/evidence/` |
@@ -57,7 +57,7 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 
 ## Current maturity
 
-Version 0.5.1 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule and self-audit are implemented and tested. Live agent execution, sandboxing, a server, a dashboard and third-party integrations are **planned**. See [Roadmap and status](13-roadmap-and-status.md).
+Version 0.6.0 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore keyless signing, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
 
 ## Who should read what
 

@@ -1,0 +1,3 @@
+firestore-port-open
+firestore-bind-public
+firestore-no-auth

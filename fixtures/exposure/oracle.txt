@@ -1,0 +1,3 @@
+oracle-port-open
+oracle-bind-public
+oracle-no-auth

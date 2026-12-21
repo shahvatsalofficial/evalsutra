@@ -1,0 +1,3 @@
+elasticsearch-port-open
+elasticsearch-bind-public
+elasticsearch-no-auth

@@ -8,6 +8,8 @@ Reason: **recorded evidence met the suite thresholds**
 Pass rate (scored assertions only): **100.0%**  
 Evidence coverage: **100.0%**  
 Case-level pass rate 95% Wilson CI: **61.0% – 100.0%** (n=6)  
+Cost per pass: **0.0000**  
+intel bundle 2026-12-21, 0 days old  
 
 > Evaluates supplied observations only; no target agent was executed by EvalSutra.
 

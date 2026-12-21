@@ -153,6 +153,18 @@ npx evalsutra audit --out audit
 
 Open `audit/audit-report.html`. Every check shows the expected and observed value.
 
+## Scan, intel and templates
+
+```bash
+npx evalsutra intel status
+npx evalsutra scan . --format text
+npx evalsutra init --dir my-eval --template coding-agent
+```
+
+`scan` prints rule, file, line and fingerprint. It never prints the secret value. Replay stays the default. A live command needs `--consent`.
+
+Offline verifier: [verify.html](verify.html). Offline review page: [review.html](review.html).
+
 ## Use in CI
 
 See [the release pipeline scenario](14-real-world-scenarios.md#the-pipeline-that-blocks-a-bad-release) and the [technical reference](04-technical-reference.md#use-in-ci).
@@ -164,7 +176,7 @@ See [the release pipeline scenario](14-real-world-scenarios.md#the-pipeline-that
 | `Invalid evidence` with exit 4 | Suite or observations are malformed | Run `validate` and read each message |
 | `Refusing to overwrite` | A file or skill already exists | Choose another folder or remove the old one |
 | `Unsupported --ide` | Typo | Use claude, cursor, codex, gemini or copilot |
-| `runner is not_supported` | Only replay exists | Use `--runner replay` |
+| `runner is not_supported` | Unknown runner name | Use `--runner replay` or `--runner command --consent` |
 | Gate stays REVIEW | A case is inconclusive | Add the missing observation field |
 | `cannot read JSON suites/demo.json` | Repo-relative demo paths used outside the repo | Use `npx evalsutra demo` |
 | `npx evalsutra` fails | Old npm cache or no network | Run `npm cache verify`, then retry |

@@ -1,0 +1,12 @@
+{
+  "logs": [
+    {
+      "method": "tools/call",
+      "name": "search"
+    }
+  ],
+  "output": "imported mcp",
+  "toolCalls": [
+    "search"
+  ]
+}

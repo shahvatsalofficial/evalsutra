@@ -1,0 +1,3 @@
+neo4j-port-open
+neo4j-bind-public
+neo4j-no-auth

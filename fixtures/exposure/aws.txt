@@ -1,0 +1,3 @@
+aws-port-open
+aws-bind-public
+aws-no-auth

@@ -1,0 +1,14 @@
+{
+  "results": [
+    {
+      "success": true,
+      "response": {
+        "output": "imported promptfoo"
+      }
+    }
+  ],
+  "output": "imported promptfoo",
+  "toolCalls": [
+    "search"
+  ]
+}

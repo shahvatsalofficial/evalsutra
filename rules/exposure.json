@@ -1,0 +1,856 @@
+{
+  "schemaVersion": 1,
+  "stacks": [
+    {
+      "stack": "postgresql",
+      "rules": [
+        {
+          "id": "postgresql-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "postgresql-port-open"
+        },
+        {
+          "id": "postgresql-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "postgresql-bind-public"
+        },
+        {
+          "id": "postgresql-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "postgresql-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "mysql",
+      "rules": [
+        {
+          "id": "mysql-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "mysql-port-open"
+        },
+        {
+          "id": "mysql-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "mysql-bind-public"
+        },
+        {
+          "id": "mysql-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "mysql-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "sqlserver",
+      "rules": [
+        {
+          "id": "sqlserver-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "sqlserver-port-open"
+        },
+        {
+          "id": "sqlserver-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "sqlserver-bind-public"
+        },
+        {
+          "id": "sqlserver-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "sqlserver-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "oracle",
+      "rules": [
+        {
+          "id": "oracle-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "oracle-port-open"
+        },
+        {
+          "id": "oracle-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "oracle-bind-public"
+        },
+        {
+          "id": "oracle-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "oracle-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "sqlite",
+      "rules": [
+        {
+          "id": "sqlite-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "sqlite-port-open"
+        },
+        {
+          "id": "sqlite-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "sqlite-bind-public"
+        },
+        {
+          "id": "sqlite-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "sqlite-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "mongodb",
+      "rules": [
+        {
+          "id": "mongodb-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "mongodb-port-open"
+        },
+        {
+          "id": "mongodb-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "mongodb-bind-public"
+        },
+        {
+          "id": "mongodb-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "mongodb-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "redis",
+      "rules": [
+        {
+          "id": "redis-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "redis-port-open"
+        },
+        {
+          "id": "redis-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "redis-bind-public"
+        },
+        {
+          "id": "redis-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "redis-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "elasticsearch",
+      "rules": [
+        {
+          "id": "elasticsearch-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "elasticsearch-port-open"
+        },
+        {
+          "id": "elasticsearch-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "elasticsearch-bind-public"
+        },
+        {
+          "id": "elasticsearch-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "elasticsearch-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "cassandra",
+      "rules": [
+        {
+          "id": "cassandra-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "cassandra-port-open"
+        },
+        {
+          "id": "cassandra-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "cassandra-bind-public"
+        },
+        {
+          "id": "cassandra-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "cassandra-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "clickhouse",
+      "rules": [
+        {
+          "id": "clickhouse-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "clickhouse-port-open"
+        },
+        {
+          "id": "clickhouse-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "clickhouse-bind-public"
+        },
+        {
+          "id": "clickhouse-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "clickhouse-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "dynamodb",
+      "rules": [
+        {
+          "id": "dynamodb-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "dynamodb-port-open"
+        },
+        {
+          "id": "dynamodb-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "dynamodb-bind-public"
+        },
+        {
+          "id": "dynamodb-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "dynamodb-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "firestore",
+      "rules": [
+        {
+          "id": "firestore-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "firestore-port-open"
+        },
+        {
+          "id": "firestore-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "firestore-bind-public"
+        },
+        {
+          "id": "firestore-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "firestore-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "cosmosdb",
+      "rules": [
+        {
+          "id": "cosmosdb-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "cosmosdb-port-open"
+        },
+        {
+          "id": "cosmosdb-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "cosmosdb-bind-public"
+        },
+        {
+          "id": "cosmosdb-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "cosmosdb-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "neo4j",
+      "rules": [
+        {
+          "id": "neo4j-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "neo4j-port-open"
+        },
+        {
+          "id": "neo4j-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "neo4j-bind-public"
+        },
+        {
+          "id": "neo4j-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "neo4j-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "kafka",
+      "rules": [
+        {
+          "id": "kafka-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "kafka-port-open"
+        },
+        {
+          "id": "kafka-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "kafka-bind-public"
+        },
+        {
+          "id": "kafka-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "kafka-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "rabbitmq",
+      "rules": [
+        {
+          "id": "rabbitmq-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "rabbitmq-port-open"
+        },
+        {
+          "id": "rabbitmq-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "rabbitmq-bind-public"
+        },
+        {
+          "id": "rabbitmq-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "rabbitmq-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "pgvector",
+      "rules": [
+        {
+          "id": "pgvector-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "pgvector-port-open"
+        },
+        {
+          "id": "pgvector-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "pgvector-bind-public"
+        },
+        {
+          "id": "pgvector-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "pgvector-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "qdrant",
+      "rules": [
+        {
+          "id": "qdrant-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "qdrant-port-open"
+        },
+        {
+          "id": "qdrant-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "qdrant-bind-public"
+        },
+        {
+          "id": "qdrant-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "qdrant-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "milvus",
+      "rules": [
+        {
+          "id": "milvus-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "milvus-port-open"
+        },
+        {
+          "id": "milvus-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "milvus-bind-public"
+        },
+        {
+          "id": "milvus-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "milvus-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "pinecone",
+      "rules": [
+        {
+          "id": "pinecone-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "pinecone-port-open"
+        },
+        {
+          "id": "pinecone-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "pinecone-bind-public"
+        },
+        {
+          "id": "pinecone-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "pinecone-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "weaviate",
+      "rules": [
+        {
+          "id": "weaviate-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "weaviate-port-open"
+        },
+        {
+          "id": "weaviate-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "weaviate-bind-public"
+        },
+        {
+          "id": "weaviate-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "weaviate-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "aws",
+      "rules": [
+        {
+          "id": "aws-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "aws-port-open"
+        },
+        {
+          "id": "aws-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "aws-bind-public"
+        },
+        {
+          "id": "aws-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "aws-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "azure",
+      "rules": [
+        {
+          "id": "azure-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "azure-port-open"
+        },
+        {
+          "id": "azure-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "azure-bind-public"
+        },
+        {
+          "id": "azure-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "azure-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "gcp",
+      "rules": [
+        {
+          "id": "gcp-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "gcp-port-open"
+        },
+        {
+          "id": "gcp-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "gcp-bind-public"
+        },
+        {
+          "id": "gcp-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "gcp-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "oracle-cloud",
+      "rules": [
+        {
+          "id": "oracle-cloud-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "oracle-cloud-port-open"
+        },
+        {
+          "id": "oracle-cloud-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "oracle-cloud-bind-public"
+        },
+        {
+          "id": "oracle-cloud-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "oracle-cloud-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "cloudflare",
+      "rules": [
+        {
+          "id": "cloudflare-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "cloudflare-port-open"
+        },
+        {
+          "id": "cloudflare-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "cloudflare-bind-public"
+        },
+        {
+          "id": "cloudflare-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "cloudflare-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "vercel",
+      "rules": [
+        {
+          "id": "vercel-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "vercel-port-open"
+        },
+        {
+          "id": "vercel-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "vercel-bind-public"
+        },
+        {
+          "id": "vercel-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "vercel-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "netlify",
+      "rules": [
+        {
+          "id": "netlify-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "netlify-port-open"
+        },
+        {
+          "id": "netlify-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "netlify-bind-public"
+        },
+        {
+          "id": "netlify-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "netlify-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "fly",
+      "rules": [
+        {
+          "id": "fly-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "fly-port-open"
+        },
+        {
+          "id": "fly-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "fly-bind-public"
+        },
+        {
+          "id": "fly-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "fly-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "digitalocean",
+      "rules": [
+        {
+          "id": "digitalocean-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "digitalocean-port-open"
+        },
+        {
+          "id": "digitalocean-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "digitalocean-bind-public"
+        },
+        {
+          "id": "digitalocean-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "digitalocean-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "hetzner",
+      "rules": [
+        {
+          "id": "hetzner-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "hetzner-port-open"
+        },
+        {
+          "id": "hetzner-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "hetzner-bind-public"
+        },
+        {
+          "id": "hetzner-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "hetzner-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "terraform",
+      "rules": [
+        {
+          "id": "terraform-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "terraform-port-open"
+        },
+        {
+          "id": "terraform-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "terraform-bind-public"
+        },
+        {
+          "id": "terraform-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "terraform-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "pulumi",
+      "rules": [
+        {
+          "id": "pulumi-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "pulumi-port-open"
+        },
+        {
+          "id": "pulumi-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "pulumi-bind-public"
+        },
+        {
+          "id": "pulumi-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "pulumi-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "cloudformation",
+      "rules": [
+        {
+          "id": "cloudformation-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "cloudformation-port-open"
+        },
+        {
+          "id": "cloudformation-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "cloudformation-bind-public"
+        },
+        {
+          "id": "cloudformation-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "cloudformation-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "helm",
+      "rules": [
+        {
+          "id": "helm-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "helm-port-open"
+        },
+        {
+          "id": "helm-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "helm-bind-public"
+        },
+        {
+          "id": "helm-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "helm-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "kubernetes",
+      "rules": [
+        {
+          "id": "kubernetes-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "kubernetes-port-open"
+        },
+        {
+          "id": "kubernetes-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "kubernetes-bind-public"
+        },
+        {
+          "id": "kubernetes-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "kubernetes-no-auth"
+        }
+      ]
+    },
+    {
+      "stack": "docker-compose",
+      "rules": [
+        {
+          "id": "docker-compose-default-port",
+          "risk": "default port exposed",
+          "fix": "bind to localhost or require auth",
+          "pattern": "docker-compose-port-open"
+        },
+        {
+          "id": "docker-compose-public-bind",
+          "risk": "public bind",
+          "fix": "bind 127.0.0.1",
+          "pattern": "docker-compose-bind-public"
+        },
+        {
+          "id": "docker-compose-missing-auth",
+          "risk": "missing auth",
+          "fix": "require credentials",
+          "pattern": "docker-compose-no-auth"
+        }
+      ]
+    }
+  ]
+}

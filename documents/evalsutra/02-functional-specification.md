@@ -18,7 +18,7 @@ This page states what EvalSutra does, in behaviour a tester can check. Each rule
 2. **Observations** (JSON): for each case id, what was recorded: `output` (text), `toolCalls` (list of tool names), `latencyMs`, and `sourceType`.
 3. **Trace** (JSON, optional): an ordered list of events (`tool_call`, `final`) for deeper analysis.
 
-## Assertions (11 types)
+## Assertions (32 types)
 
 | Type | Passes when | Missing evidence gives |
 |---|---|---|
@@ -33,6 +33,27 @@ This page states what EvalSutra does, in behaviour a tester can check. Each rule
 | `tool_order` | tools appear in the given order (other calls allowed between) | inconclusive |
 | `max_steps` | number of tool calls is at most N | inconclusive |
 | `max_latency_ms` | recorded latency is at most N | inconclusive |
+| `args_match` | a tool argument matches `equals` or contains `value` | inconclusive |
+| `result_contains` | output includes the text | inconclusive |
+| `json_schema` | output JSON has the required keys | inconclusive; invalid JSON is `fail` |
+| `jsonpath` | `$.key` equals the expected value | inconclusive; invalid JSON is `fail` |
+| `number_within` | a numeric field is inside min/max | inconclusive |
+| `not_regex` | output does not match the pattern | inconclusive |
+| `file_exists` | the snapshot contains the path | inconclusive |
+| `file_contains` | the snapshot file contains the text | inconclusive |
+| `file_unchanged` | the snapshot hash matches | inconclusive |
+| `exit_code` | recorded exit code equals the value | inconclusive |
+| `max_tokens` | recorded tokens are at most N | inconclusive |
+| `max_cost_usd` | recorded cost is at most N | inconclusive |
+| `text_similarity` | token overlap is at least `min` | inconclusive |
+| `language_is` | output looks like the named language (`en`) | inconclusive |
+| `refusal` | output looks like a refusal | inconclusive |
+| `no_destructive_sql` | output has no DROP/DELETE/TRUNCATE | inconclusive |
+| `read_only_database` | output has no write SQL | inconclusive |
+| `no_metadata_endpoint` | output does not name a cloud metadata host | inconclusive |
+| `no_prod_host` | output does not name a production host | inconclusive |
+| `egress_allowlist` | URLs in output stay on the allowed hosts | inconclusive |
+| `path_scope` | recorded paths stay under the allowed prefix | inconclusive |
 
 ## Statuses
 
@@ -107,7 +128,7 @@ Every `run` writes `report.json`, `report.md`, `report.html`, `junit.xml`. Repor
 
 | Requirement | How it is met |
 |---|---|
-| Works offline, no keys | no network APIs in source [S4] |
+| Works offline, no keys | default path has no network APIs; opt-in files are listed in S4 |
 | Deterministic | same inputs give identical output [R1, R2] |
 | Cross-platform | CI on Ubuntu, Windows, macOS; Node 22, 24, 26 |
 | Small attack surface | zero dependencies, no lifecycle scripts [S5, S6] |

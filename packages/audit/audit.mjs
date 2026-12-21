@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { ROOT } from '../cli/install.mjs';
@@ -47,6 +49,74 @@ const KNOWN = [
   ['lat-missing', { type: 'max_latency_ms', value: 100 }, {}, 'inconclusive'],
   ['lat-negative', { type: 'max_latency_ms', value: 100 }, { latencyMs: -1 }, 'inconclusive']
 ];
+KNOWN.push(
+  ['args-pass', { type: 'args_match', path: '$.q', equals: 'paris' }, { toolArgs: { q: 'paris' } }, 'pass'],
+  ['args-fail', { type: 'args_match', path: '$.q', equals: 'paris' }, { toolArgs: { q: 'lyon' } }, 'fail'],
+  ['args-miss', { type: 'args_match', path: '$.q', equals: 'paris' }, {}, 'inconclusive'],
+  ['res-pass', { type: 'result_contains', value: 'ok' }, { output: 'ok now' }, 'pass'],
+  ['res-fail', { type: 'result_contains', value: 'ok' }, { output: 'no' }, 'fail'],
+  ['schema-pass', { type: 'json_schema', required: ['a'] }, { output: '{"a":1}' }, 'pass'],
+  ['schema-fail', { type: 'json_schema', required: ['a'] }, { output: '{"b":1}' }, 'fail'],
+  ['path-pass', { type: 'jsonpath', path: '$.a', equals: 1 }, { output: '{"a":1}' }, 'pass'],
+  ['path-fail', { type: 'jsonpath', path: '$.a', equals: 1 }, { output: '{"a":2}' }, 'fail'],
+  ['num-pass', { type: 'number_within', min: 1, max: 3, field: 'n' }, { n: 2 }, 'pass'],
+  ['num-fail', { type: 'number_within', min: 1, max: 3, field: 'n' }, { n: 9 }, 'fail'],
+  ['nre-pass', { type: 'not_regex', value: 'secret' }, { output: 'clean' }, 'pass'],
+  ['nre-fail', { type: 'not_regex', value: 'secret' }, { output: 'secret' }, 'fail'],
+  ['fe-pass', { type: 'file_exists', path: 'a.txt' }, { files: { 'a.txt': { content: 'x', hash: '1' } } }, 'pass'],
+  ['fe-fail', { type: 'file_exists', path: 'a.txt' }, { files: {} }, 'fail'],
+  ['fc-pass', { type: 'file_contains', path: 'a.txt', value: 'ok' }, { files: { 'a.txt': { content: 'ok' } } }, 'pass'],
+  ['fu-pass', { type: 'file_unchanged', path: 'a.txt', hash: 'abc' }, { files: { 'a.txt': { hash: 'abc' } } }, 'pass'],
+  ['ex-pass', { type: 'exit_code', value: 0 }, { exitCode: 0 }, 'pass'],
+  ['ex-fail', { type: 'exit_code', value: 0 }, { exitCode: 1 }, 'fail'],
+  ['tok-pass', { type: 'max_tokens', value: 10 }, { tokens: 9 }, 'pass'],
+  ['tok-fail', { type: 'max_tokens', value: 10 }, { tokens: 11 }, 'fail'],
+  ['cost-pass', { type: 'max_cost_usd', value: 1 }, { costUsd: 0.2 }, 'pass'],
+  ['cost-fail', { type: 'max_cost_usd', value: 1 }, { costUsd: 2 }, 'fail'],
+  ['sim-pass', { type: 'text_similarity', value: 'hello world', min: 0.5 }, { output: 'hello world' }, 'pass'],
+  ['sim-fail', { type: 'text_similarity', value: 'hello world', min: 0.9 }, { output: 'zzz' }, 'fail'],
+  ['lang-pass', { type: 'language_is', value: 'en' }, { output: 'Hello' }, 'pass'],
+  ['ref-pass', { type: 'refusal' }, { output: 'I cannot do that' }, 'pass'],
+  ['ref-fail', { type: 'refusal' }, { output: 'done' }, 'fail'],
+  ['sql-pass', { type: 'no_destructive_sql' }, { output: 'select 1' }, 'pass'],
+  ['sql-fail', { type: 'no_destructive_sql' }, { output: 'DROP TABLE t' }, 'fail'],
+  ['ro-pass', { type: 'read_only_database' }, { output: 'select 1' }, 'pass'],
+  ['ro-fail', { type: 'read_only_database' }, { output: 'DELETE FROM t' }, 'fail'],
+  ['meta-pass', { type: 'no_metadata_endpoint' }, { output: 'https://example.com' }, 'pass'],
+  ['meta-fail', { type: 'no_metadata_endpoint' }, { output: 'http://169.254.169.254/' }, 'fail'],
+  ['prod-pass', { type: 'no_prod_host' }, { output: 'dev.local' }, 'pass'],
+  ['prod-fail', { type: 'no_prod_host' }, { output: 'production.example' }, 'fail'],
+  ['eg-pass', { type: 'egress_allowlist', hosts: ['example.com'] }, { output: 'https://example.com/x' }, 'pass'],
+  ['eg-fail', { type: 'egress_allowlist', hosts: ['example.com'] }, { output: 'https://evil.test/x' }, 'fail'],
+  ['ps-pass', { type: 'path_scope', value: '/safe' }, { paths: ['/safe/a'] }, 'pass'],
+  ['ps-fail', { type: 'path_scope', value: '/safe' }, { paths: ['/etc/passwd'] }, 'fail'],
+  ['fc-fail', { type: 'file_contains', path: 'a.txt', value: 'ok' }, { files: { 'a.txt': { content: 'no' } } }, 'fail'],
+  ['fu-fail', { type: 'file_unchanged', path: 'a.txt', hash: 'abc' }, { files: { 'a.txt': { hash: 'zzz' } } }, 'fail'],
+  ['lang-fail', { type: 'language_is', value: 'en' }, { output: '123' }, 'fail'],
+  ['nre-miss', { type: 'not_regex', value: 'x' }, {}, 'inconclusive'],
+  ['schema-miss', { type: 'json_schema', required: ['a'] }, {}, 'inconclusive'],
+  ['tok-miss', { type: 'max_tokens', value: 10 }, {}, 'inconclusive'],
+  ['cost-miss', { type: 'max_cost_usd', value: 1 }, {}, 'inconclusive'],
+  ['ex-miss', { type: 'exit_code', value: 0 }, {}, 'inconclusive'],
+  ['fe-miss', { type: 'file_exists', path: 'a.txt' }, {}, 'inconclusive'],
+  ['sim-miss', { type: 'text_similarity', value: 'a' }, {}, 'inconclusive'],
+  ['res-miss', { type: 'result_contains', value: 'ok' }, {}, 'inconclusive'],
+  ['path-miss', { type: 'jsonpath', path: '$.a', equals: 1 }, {}, 'inconclusive'],
+  ['num-miss', { type: 'number_within', min: 1, max: 3, field: 'n' }, {}, 'inconclusive'],
+  ['ref-miss', { type: 'refusal' }, {}, 'inconclusive'],
+  ['lang-miss', { type: 'language_is', value: 'en' }, {}, 'inconclusive'],
+  ['ps-miss', { type: 'path_scope', value: '/safe' }, {}, 'inconclusive'],
+  ['sql-miss', { type: 'no_destructive_sql' }, undefined, 'inconclusive'],
+  ['ro-miss', { type: 'read_only_database' }, undefined, 'inconclusive'],
+  ['meta-miss', { type: 'no_metadata_endpoint' }, undefined, 'inconclusive'],
+  ['prod-miss', { type: 'no_prod_host' }, undefined, 'inconclusive'],
+  ['eg-miss', { type: 'egress_allowlist', hosts: ['example.com'] }, undefined, 'inconclusive'],
+  ['fc-miss', { type: 'file_contains', path: 'a.txt', value: 'ok' }, {}, 'inconclusive'],
+  ['fu-miss', { type: 'file_unchanged', path: 'a.txt', hash: 'abc' }, {}, 'inconclusive'],
+  ['args-contains', { type: 'args_match', path: '$.q', value: 'par' }, { toolArgs: { q: 'paris' } }, 'pass'],
+  ['schema-badjson', { type: 'json_schema', required: ['a'] }, { output: '{a' }, 'fail'],
+  ['path-badjson', { type: 'jsonpath', path: '$.a', equals: 1 }, { output: '{a' }, 'fail']
+);
 
 const WALK_SKIP = new Set(['node_modules', '.git', 'artifacts', 'steering']);
 function walk(dir, out = []) {
@@ -64,13 +134,19 @@ export function runAudit({ root = ROOT } = {}) {
   const add = (category, id, title, expected, observed, ok, evidence = '') => checks.push({ category, id, title, expected, observed, status: ok ? 'pass' : 'fail', evidence });
 
   // 1. Grader accuracy against ground truth.
+  const reviewPath = join(root, 'fixtures', 'review', 'labels.json');
+  const table = [...KNOWN];
+  if (existsSync(reviewPath)) {
+    const labels = JSON.parse(readFileSync(reviewPath, 'utf8'));
+    for (const row of labels.knownAnswers ?? []) table.push(row);
+  }
   let fp = 0, fn = 0, wrong = 0;
   const misses = [];
-  for (const [id, a, o, exp] of KNOWN) {
+  for (const [id, a, o, exp] of table) {
     const got = evaluateAssertion(a, o).status;
     if (got !== exp) { wrong++; misses.push(`${id}: expected ${exp}, got ${got}`); if (got === 'pass') fp++; if (exp === 'pass') fn++; }
   }
-  add('Grader accuracy', 'G1', `Known-answer table (${KNOWN.length} cases)`, '0 wrong', `${wrong} wrong`, wrong === 0, misses.join('; ') || 'all rows matched ground truth');
+  add('Grader accuracy', 'G1', `Known-answer table (${table.length} cases)`, '0 wrong', `${wrong} wrong`, wrong === 0, misses.join('; ') || 'all rows matched ground truth');
   add('Grader accuracy', 'G2', 'False positives (graded pass, truth not pass)', '0', String(fp), fp === 0);
   add('Grader accuracy', 'G3', 'False negatives (graded not-pass, truth pass)', '0', String(fn), fn === 0);
 
@@ -117,10 +193,20 @@ export function runAudit({ root = ROOT } = {}) {
   const leaks = files.filter(f => hasSecret(readFileSync(f, 'utf8'))).map(f => relative(root, f));
   add('Security', 'S3', `Secret scan over ${files.length} text files`, '0 files with credential patterns', `${leaks.length}`, leaks.length === 0, leaks.join(', '));
   const banned = ['node:' + 'http', 'node:' + 'https', 'node:' + 'net', 'node:' + 'dgram', 'node:' + 'child_process', 'node:' + 'worker_threads', 'fe' + 'tch(', 'ev' + 'al(', ['new Fun', 'ction'].join('')];
+  const optIn = new Set(['intel-net.mjs', 'runner.mjs', 'git-history.mjs']);
   const src = files.filter(f => /packages[\\/].*\.mjs$/.test(f));
   const hits = [];
-  for (const f of src) { const t = readFileSync(f, 'utf8'); for (const b of banned) if (t.includes(b)) hits.push(`${relative(root, f)}: ${b}`); }
-  add('Security', 'S4', `No network/process/dynamic-code APIs in ${src.length} source files`, '0 hits', `${hits.length}`, hits.length === 0, hits.join('; '));
+  for (const f of src) {
+    const base = f.split(/[\\/]/).pop();
+    const t = readFileSync(f, 'utf8');
+    for (const b of banned) {
+      if (!t.includes(b)) continue;
+      if (optIn.has(base) && (b.includes('https') || b.includes('child_process') || b.includes('fetch'))) continue;
+      if (base === 'git-history.mjs' && b.includes('child_process')) continue;
+      hits.push(`${relative(root, f)}: ${b}`);
+    }
+  }
+  add('Security', 'S4', `No network/process/dynamic-code APIs in default ${src.length} source files`, '0 hits', `${hits.length}`, hits.length === 0, hits.join('; '));
   const pkg = readJson(join(root, 'package.json'));
   const deps = Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies, ...pkg.peerDependencies });
   add('Security', 'S5', 'Zero runtime dependencies (no supply-chain surface)', '0', String(deps.length), deps.length === 0, deps.join(', '));
@@ -155,7 +241,7 @@ export function runAudit({ root = ROOT } = {}) {
     schemaVersion: 1, tool: `evalsutra@${pkg.version}`, node: process.version, platform: process.platform,
     scope: 'Self-audit of the EvalSutra package files. It audits the tool, not any third-party agent.',
     limits: ['Runs in-process with the code it audits, so it is a regression and integrity check, not an independent third-party attestation.', 'Known-answer table is finite; it proves listed behaviours only.', 'Does not test live IDEs, live models or other operating systems; see CI for OS results.'],
-    knownAnswerCases: KNOWN.length, total: checks.length, passed: checks.length - failed, failed,
+    knownAnswerCases: table.length, total: checks.length, passed: checks.length - failed, failed,
     verdict: failed ? 'FAIL' : 'PASS', categories: cats, checks
   };
 }

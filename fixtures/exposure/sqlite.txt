@@ -1,0 +1,3 @@
+sqlite-port-open
+sqlite-bind-public
+sqlite-no-auth

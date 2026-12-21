@@ -2,11 +2,11 @@
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.5.4)
+## Status matrix (v0.6.0)
 
 | Capability | Status |
 |---|---|
-| Offline replay evaluator, 11 assertion types | Done |
+| Offline replay evaluator, 32 assertion types | Done |
 | Statuses, reason codes, evidence source rules | Done |
 | Weighted score, coverage, Wilson interval, gate | Done |
 | Compare with PASS / FAIL / INCONCLUSIVE and sign test | Done |
@@ -17,24 +17,24 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | 18 skills | Done (instructions only) |
 | Self-audit with MD and HTML report | Done |
 | Documentation set with generated HTML and evidence | Done |
-| Live agent runner | Planned |
-| Sandbox and consented command execution | Planned |
-| SARIF output | Planned |
+| Live agent runner | Done (opt-in `--consent`, temp folder) |
+| Sandbox and consented command execution | Done |
+| SARIF output | Done |
 | JSON Schema files for suite, observation, report | Done |
-| OpenTelemetry GenAI import and export | Planned |
-| Promptfoo, Inspect AI, Harbor, MCP Inspector adapters | Planned |
-| Calibrated LLM judge with human gold labels | Planned |
-| `audit-plugin` static scanner | Planned |
+| OpenTelemetry GenAI import and export | Done (offline fixtures) |
+| Promptfoo, Inspect AI, Harbor, MCP Inspector adapters | Done (offline importers) |
+| Calibrated LLM judge with human gold labels | Done (offline kappa; judge cannot pass alone) |
+| `audit-plugin` static scanner | Done (`scan`) |
 | Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
-| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2` |
+| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, and `0.5.4` |
 | Signed releases, SBOM, Scorecard | SBOM, checksums, and GitHub artifact attestation on the GitHub Release; Scorecard runs; npm provenance is on the published tarball |
 
 ## Next milestones
 
-1. **0.6**: sandboxed local runner behind explicit consent, budgets and timeouts.
-2. **0.7**: MCP Inspector and Harbor adapters as optional packages.
+1. **0.6**: shipped. Sandboxed local runner behind explicit consent, scan, intel, templates.
+2. **0.7**: live-host skill discovery proof, Sigstore if it can stay zero-dependency.
 3. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred

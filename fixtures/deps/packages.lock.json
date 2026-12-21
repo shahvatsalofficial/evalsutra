@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    ".NETCoreApp,Version=v8.0": {
+      "Evil.Evalsutra.Fixture": {
+        "resolved": "1.0.0"
+      }
+    }
+  }
+}

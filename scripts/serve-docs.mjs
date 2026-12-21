@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 // Local preview of the documentation site: node scripts/serve-docs.mjs [port]. Loopback only.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';

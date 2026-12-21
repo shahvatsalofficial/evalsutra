@@ -1,0 +1,3 @@
+gcp-port-open
+gcp-bind-public
+gcp-no-auth

@@ -1,0 +1,3 @@
+clickhouse-port-open
+clickhouse-bind-public
+clickhouse-no-auth

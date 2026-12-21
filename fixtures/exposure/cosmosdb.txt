@@ -1,0 +1,3 @@
+cosmosdb-port-open
+cosmosdb-bind-public
+cosmosdb-no-auth

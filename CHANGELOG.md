@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.6.0 (2026-12-21)
+
+- Epic C and Epic D land in one release: signed offline intel bundle, MCP/skill scan, 150+ secret rules with fingerprints only, dependency and exposure checks, sandbox doctor, security pack, standards map, leak playbooks, opt-in command runner, importers, exporters, reliability metrics, extra assertions, case-from-trace, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, and scenario templates.
+- Replay stays the default. Live command execution needs `--consent` and a sandbox verdict. Intel network update needs `--network`. Secret values are never printed.
+- Honest limits: live IDE skill discovery is still unverified; signatures are Ed25519, not Sigstore keyless; `GO_CANDIDATE` is not deployment approval. OpenSSF Gold is not claimed.
+- Public docs now match 0.6.0: 32 assertion types, 104 known-answer cases, full command list, and the S4 opt-in carve-out. Coverage and mutation jobs run the serial test suite.
+- GitHub Action runs the checked-out CLI from `GITHUB_ACTION_PATH` instead of unpinned `npx`. MCP refuses `..` path segments. Exposure coverage table marks a stack tested only when its fixture hits all three rules.
+
 ## 0.5.4 (2026-12-21)
 
 - Pages and HTML reports use the Drive amber brand kit: paper `#FDF9EF`, ink `#1D1608`, ochre `#8A5300`, amber `#B56C00`, glow `#FFC94D`. The old indigo and teal palette is gone.

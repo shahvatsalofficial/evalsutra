@@ -2,9 +2,9 @@
 
 ## FAQ
 
-**Does EvalSutra run my agent?** No. It grades observations you record. Live execution is planned.
+**Does EvalSutra run my agent?** Replay is the default. `evalsutra run --runner command --consent` can run a command in a temporary folder after a sandbox check. It still does not call a model.
 
-**Does it use AI or send data anywhere?** No. It is deterministic code with no network access.
+**Does it use AI or send data anywhere?** The default path is deterministic and offline. `evalsutra intel update --network` is opt-in. Secret scan never prints values.
 
 **Can I trust `GO_CANDIDATE`?** It means your rules were met by the evidence you supplied. It is not approval, safety proof or certification.
 

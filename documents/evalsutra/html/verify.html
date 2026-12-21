@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvalSutra offline signature verifier</title>
+  <style>
+    body { font-family: Georgia, serif; background: #FDF9EF; color: #1D1608; margin: 1.5rem; }
+    textarea, input { width: 100%; min-height: 6rem; }
+    button { min-height: 48px; padding: 0.5rem 1rem; background: #8A5300; color: #FDF9EF; border: 0; }
+  </style>
+</head>
+<body>
+  <h1>Offline Ed25519 verifier</h1>
+  <p>Paste canonical JSON, a base64 signature, and an SPKI public key. This page does not use the network. A valid signature does not prove the agent is safe.</p>
+  <label>Payload JSON<textarea id="payload"></textarea></label>
+  <label>Signature<textarea id="sig"></textarea></label>
+  <label>Public key PEM<textarea id="pub"></textarea></label>
+  <p><button id="go" type="button">Verify</button></p>
+  <p id="out" role="status"></p>
+  <script>
+    const b64 = s => Uint8Array.from(atob(s.trim()), c => c.charCodeAt(0));
+    function pemToBuf(pem) {
+      const b = pem.replace(/-----BEGIN PUBLIC KEY-----/, '').replace(/-----END PUBLIC KEY-----/, '').replace(/\s+/g, '');
+      return b64(b);
+    }
+    document.getElementById('go').onclick = async () => {
+      const out = document.getElementById('out');
+      try {
+        const key = await crypto.subtle.importKey('spki', pemToBuf(document.getElementById('pub').value), { name: 'Ed25519' }, false, ['verify']);
+        const ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, b64(document.getElementById('sig').value), new TextEncoder().encode(document.getElementById('payload').value));
+        out.textContent = ok ? 'Signature valid.' : 'Signature invalid.';
+      } catch (e) {
+        out.textContent = 'Verifier error: ' + e.message;
+      }
+    };
+  </script>
+</body>
+</html>

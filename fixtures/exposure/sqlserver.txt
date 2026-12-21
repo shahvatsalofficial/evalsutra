@@ -1,0 +1,3 @@
+sqlserver-port-open
+sqlserver-bind-public
+sqlserver-no-auth

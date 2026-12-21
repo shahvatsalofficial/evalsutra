@@ -90,7 +90,7 @@ Seven situations teams meet when they ship AI agents. Each shows the story, the 
   with: { name: evalsutra-report, path: out/eval }
 ```
 
-**What it means.** Exit code 2 (`NO_GO`) or 3 (`REVIEW`) fails the job. The report is uploaded even when the job fails, so reviewers see the exact case. Your pipeline is responsible for running the agent and writing the observations file: EvalSutra does not run agents.
+**What it means.** Exit code 2 (`NO_GO`) or 3 (`REVIEW`) fails the job. The report is uploaded even when the job fails, so reviewers see the exact case. Your pipeline is responsible for running the agent and writing the observations file. Replay is the default. An opt-in command runner needs `--consent`.
 
 ## The report someone edited
 

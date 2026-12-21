@@ -1,0 +1,8 @@
+{
+  "platform": "linux",
+  "container": true,
+  "credentialStores": [],
+  "egress": false,
+  "metadata": false,
+  "githubRunner": false
+}

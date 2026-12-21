@@ -30,7 +30,7 @@ documents/site      website styles, scripts and figures
 
 1. **Evidence first.** Missing data is inconclusive. Never turn unknown into pass.
 2. **No dependencies** without a written reason in `THIRD_PARTY_NOTICES.md`.
-3. **No network, process or dynamic-code APIs** in `packages/`. The audit enforces this.
+3. **Default `packages/` source has no network, process or dynamic-code APIs.** Opt-in files `intel-net.mjs`, `runner.mjs`, and `git-history.mjs` are listed in audit S4.
 4. **Every behaviour change has a test** and, if it is a grader rule, an audit `KNOWN` row.
 5. **Docs say only what is verified.** Planned work is labelled planned.
 6. **Synthetic fixtures only.** No real secrets, personal data or unlicensed content.

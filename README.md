@@ -21,9 +21,9 @@
 
 Created by **Vatsal Shah**. Apache-2.0. Free for commercial use.
 
-EvalSutra tells you, with evidence, whether an AI agent did what it was supposed to do. It grades **recorded observations** (final output, tool calls, latency) against rules you wrote first, and it refuses to guess: missing evidence is `inconclusive`, never a pass; a model's opinion can never prove success. It needs only Node.js 22+, no API key, no account and no network.
+EvalSutra tells you, with evidence, whether an AI agent did what it was supposed to do. It grades **recorded observations** (final output, tool calls, latency) against rules you wrote first, and it refuses to guess: missing evidence is `inconclusive`, never a pass; a model's opinion can never prove success. It needs only Node.js 22+, no API key and no account. Replay is offline by default.
 
-> **Honest scope:** EvalSutra does **not** run your agent and does not call any model. `GO_CANDIDATE` means "your recorded evidence met your thresholds", not "safe to ship". See [what is not built yet](#status).
+> **Honest scope:** Replay is the default. EvalSutra does **not** call a model. An opt-in command runner exists behind `--consent` and a sandbox check. `GO_CANDIDATE` means "your recorded evidence met your thresholds", not "safe to ship". See [status](#status).
 
 ## Why agent evaluation needs this
 
@@ -66,8 +66,8 @@ You get `report.html`, `report.md`, `report.json` and `junit.xml`. Open the HTML
 | Tests pass on Ubuntu, Windows, macOS × Node 22, 24, 26 | [GitHub Actions](https://github.com/shahvatsalofficial/evalsutra/actions) |
 | Raw test output and counts | [test-run.txt](documents/evalsutra/evidence/test-run.txt), [summary](documents/evalsutra/evidence/README.md) |
 | 29-check self-audit, expected vs observed | [audit-report.md](documents/evalsutra/evidence/samples/audit/audit-report.md), [HTML](documents/evalsutra/evidence/samples/audit/audit-report.html) |
-| Grader has 0 false positives and 0 false negatives on 36 known-answer cases | audit checks G1 to G3 |
-| Zero dependencies, no network or process APIs in source | audit checks S4, S5 |
+| Grader has 0 false positives and 0 false negatives on 104 known-answer cases | audit checks G1 to G3 |
+| Zero dependencies; default source has no network or process APIs | audit checks S4, S5 |
 | Sample reports in all four formats | [evidence/samples](documents/evalsutra/evidence/README.md) |
 | The audit can fail | `tests/audit.test.mjs` plants a token, removes a skill, adds a dependency and requires the audit to catch each |
 
@@ -75,7 +75,7 @@ Re-create everything yourself: `npm test`, `node packages/cli/evalsutra.mjs audi
 
 ## What it does
 
-- **11 deterministic assertions:** `equals`, `normalized_equals`, `contains`, `not_contains`, `regex` (guarded), `json_has_keys`, `required_tools`, `forbidden_tools`, `tool_order`, `max_steps`, `max_latency_ms`.
+- **32 deterministic assertions:** the original 11 (`equals`, `normalized_equals`, `contains`, `not_contains`, `regex`, `json_has_keys`, `required_tools`, `forbidden_tools`, `tool_order`, `max_steps`, `max_latency_ms`) plus args, files, exit code, tokens, cost, JSON path/schema, similarity, refusal, and path/egress safety checks.
 - **Honest statuses:** `pass`, `fail`, `inconclusive`, `error`, `skipped`, `not_supported`, each with a reason code.
 - **Evidence hierarchy:** `model_judge`, `unverified_claim`, and an unlabelled source cannot prove a pass.
 - **Separate coverage and quality**, Wilson confidence interval, no single opaque score.
@@ -95,6 +95,8 @@ evalsutra demo | doctor | init | validate | run | compare | report | gate
 evalsutra trace analyze | repro export | repro verify | audit
 evalsutra verify-report | pass-at-k
 evalsutra install | uninstall | list-skills | matrix
+evalsutra intel | scan | deps | expose | import | export
+evalsutra sign | verify | map | pack | leak | case | baseline | judge | review | migrate | mcp
 ```
 
 Every command has `--help`. Exit codes: `0` ok, `1` error, `2` NO_GO / regression / audit fail, `3` REVIEW / inconclusive, `4` invalid evidence. Details: [Technical reference](documents/evalsutra/04-technical-reference.md).
@@ -135,7 +137,9 @@ Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-s
 
 - `packages/` — CLI, evaluator, reporters, self-audit
 - `schemas/` — JSON Schema files for suite, observations, trace, report, capsule, policy
+- `intel/`, `rules/`, `fixtures/` — signed intel bundle, secret/exposure rules, offline fixtures
 - `suites/`, `examples/`, `policies/` — demo data
+- `action.yml` — composite GitHub Action
 - `skills/` and `.agents/skills/` — the same 18 skills; `.agents/skills` is canonical
 - `.cursor/`, `.kiro/`, `.agent/`, `.claude-plugin/`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` — host discovery files that must stay at the root
 - `documents/evalsutra/` — public docs and generated HTML
@@ -160,15 +164,15 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.5.4):** offline evaluator, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, documentation set.
+**Implemented and tested (v0.6.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
-**Not implemented:** live agent runner, sandbox, server, dashboard, SARIF, OpenTelemetry, Promptfoo / Inspect AI / Harbor / MCP Inspector adapters, calibrated LLM judge, `audit-plugin`.
+**Not claimed:** Sigstore keyless signing, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 
 **Unverified:** skill discovery inside live Cursor, Codex, Gemini CLI and Copilot; Linux and macOS results other than the public CI history.
 
 ## Security, privacy and legal
 
-- No network calls, no telemetry, no accounts, no dependencies, no install scripts.
+- Default path is offline: no telemetry, no accounts, no runtime dependencies, no install scripts. `intel update --network` is opt-in. Secret scan never prints values.
 - Fixtures and reports are treated as untrusted data; reports contain no script and escape all text.
 - Licence: [Apache-2.0](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md). Provided as is, without warranty.
 - Not affiliated with Anthropic, OpenAI, Google, GitHub, Cursor or any tool named here. Names appear only to say which skill formats are supported.

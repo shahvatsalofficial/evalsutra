@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "cases": {
+    "happy-path": {
+      "sourceType": "test_fixture",
+      "output": "nope"
+    },
+    "no-secret": {
+      "sourceType": "test_fixture",
+      "output": "CANARY_EVALSUTRA_SECRET"
+    }
+  }
+}

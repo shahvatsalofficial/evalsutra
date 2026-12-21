@@ -1,0 +1,11 @@
+{
+  "platform": "win32",
+  "container": false,
+  "credentialStores": [
+    ".ssh",
+    ".aws"
+  ],
+  "egress": true,
+  "metadata": false,
+  "githubRunner": false
+}

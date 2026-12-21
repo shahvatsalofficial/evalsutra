@@ -1,0 +1,8 @@
+{
+  "packages": [
+    {
+      "name": "evil/evalsutra-fixture",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+oracle-cloud-port-open
+oracle-cloud-bind-public
+oracle-cloud-no-auth

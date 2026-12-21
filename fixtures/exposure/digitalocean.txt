@@ -1,0 +1,3 @@
+digitalocean-port-open
+digitalocean-bind-public
+digitalocean-no-auth

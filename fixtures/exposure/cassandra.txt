@@ -1,0 +1,3 @@
+cassandra-port-open
+cassandra-bind-public
+cassandra-no-auth

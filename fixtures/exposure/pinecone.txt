@@ -1,0 +1,3 @@
+pinecone-port-open
+pinecone-bind-public
+pinecone-no-auth

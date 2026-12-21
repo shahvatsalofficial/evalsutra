@@ -1,0 +1,3 @@
+weaviate-port-open
+weaviate-bind-public
+weaviate-no-auth

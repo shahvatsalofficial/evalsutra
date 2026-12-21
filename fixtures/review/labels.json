@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "note": "Human labels exported by the offline review page. Values are assertions, not secrets.",
+  "knownAnswers": [
+    ["label-eq-pass", { "type": "equals", "value": "labelled-ok" }, { "output": "labelled-ok", "sourceType": "human_label" }, "pass"],
+    ["label-eq-fail", { "type": "equals", "value": "labelled-ok" }, { "output": "labelled-no", "sourceType": "human_label" }, "fail"]
+  ]
+}

@@ -8,10 +8,10 @@
 |---|---|
 | Developer or CI job | runs `evalsutra` with a suite and observations, reads reports and exit code |
 | AI IDE (Claude Code, Cursor, Codex, Gemini CLI, Copilot) | loads installed `SKILL.md` files and uses its own AI to follow them |
-| Target agent | **not touched.** It produces observations elsewhere |
-| Filesystem | the only external system EvalSutra reads and writes |
+| Target agent | **not touched** on the default replay path. It produces observations elsewhere |
+| Filesystem | the main external system EvalSutra reads and writes |
 
-There is no network, database, queue, server or model call.
+Replay has no network, database, queue, server or model call. `intel update --network` and `run --runner command --consent` are opt-in.
 
 ## Containers and components (C4 levels 2 and 3)
 
@@ -26,6 +26,10 @@ There is no network, database, queue, server or model call.
 | Repro capsule | `packages/core/capsule.mjs` | export and verify |
 | Reporters | `packages/reporters/` | HTML, JUnit; `theme.mjs` is the shared design system |
 | Self-audit | `packages/audit/audit.mjs` | 29 checks, MD and HTML audit report |
+| Scan, intel, deps, exposure | `packages/core/scan.mjs`, `secretscan.mjs`, `intel.mjs`, `deps.mjs`, `exposure.mjs` | offline security review; intel network is opt-in in `intel-net.mjs` |
+| Runner and sandbox | `packages/core/runner.mjs`, `sandbox.mjs` | opt-in command execution behind `--consent` |
+| Extra assertions, policy, import/export | `packages/core/assertions.mjs`, `policy.mjs`, `importers.mjs`, `exporters.mjs` | 0.6 evaluation and interchange |
+| Public API and MCP | `packages/index.mjs`, `packages/mcp/server.mjs` | library exports and read-only MCP server |
 | Skills | `.agents/skills/`, `skills/` | 18 instruction files, canonical and plugin copy |
 | Doc and evidence builders | `scripts/build-docs.mjs`, `scripts/build-evidence.mjs` | this documentation and its proof |
 
@@ -50,7 +54,7 @@ There is no network, database, queue, server or model call.
 | ADR-2 | Zero dependencies | no supply-chain risk, tiny audit surface | some code (Markdown converter, Wilson) written in-house |
 | ADR-3 | Missing evidence is inconclusive | prevents score inflation | more REVIEW results until evidence is complete |
 | ADR-4 | Model judges cannot prove a pass | judge output is an opinion | LLM-graded rubrics cannot gate alone |
-| ADR-5 | Replay runner only | live execution needs sandbox and consent design | users must record observations elsewhere |
+| ADR-5 | Replay is the default; command runner is opt-in | live execution needs sandbox and consent | users can still record observations elsewhere |
 | ADR-6 | Regex is length-capped and screened, not RE2 | no native dependency | heuristic; upgrade if untrusted suites become common (marked `shortcut:` in code) |
 | ADR-7 | Capsule is hashed, not signed | signing needs key management | detects accidents, not forgers |
 | ADR-8 | Reports contain no script | safe to open anywhere | no interactive charts yet |
@@ -69,7 +73,7 @@ There is no network, database, queue, server or model call.
 
 ## Extension points
 
-Add an assertion type in `evaluate.mjs` (validate, evaluate, test, audit row). Add a reporter in `packages/reporters/`. Add a skill folder under `.agents/skills/` and run the sync (see [Contributor handbook](12-contributor-handbook.md)). Planned adapters (OpenTelemetry, Promptfoo, Inspect AI, Harbor, MCP Inspector) are described in [Roadmap and status](13-roadmap-and-status.md) and are **not implemented**.
+Add an assertion type in `evaluate.mjs` (validate, evaluate, test, audit row). Add a reporter in `packages/reporters/`. Add a skill folder under `.agents/skills/` and run the sync (see [Contributor handbook](12-contributor-handbook.md)). Offline importers for OpenTelemetry, Promptfoo, Inspect AI, Harbor and MCP Inspector ship as `evalsutra import`. Those frameworks are still **not bundled**.
 
 ## Deployment topology
 

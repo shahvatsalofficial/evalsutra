@@ -1,0 +1,3 @@
+kubernetes-port-open
+kubernetes-bind-public
+kubernetes-no-auth

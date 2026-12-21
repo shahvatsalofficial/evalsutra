@@ -15,6 +15,7 @@ const write = process.argv.includes('--write');
 
 const r = spawnSync(process.execPath, [
   '--test',
+  '--test-concurrency=1',
   '--experimental-test-coverage',
   '--test-coverage-exclude=tests/**',
   '--test-coverage-exclude=scripts/**',

@@ -1,0 +1,3 @@
+postgresql-port-open
+postgresql-bind-public
+postgresql-no-auth

@@ -1,0 +1,3 @@
+redis-port-open
+redis-bind-public
+redis-no-auth
