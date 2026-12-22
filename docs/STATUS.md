@@ -25,6 +25,6 @@ Verified locally on Windows 11, Node 24 (`npm test`: 164 tests, 2 skipped symlin
 | Opt-in command runner, importers, exporters, reliability, policy v2, Action, Ed25519 sign/verify, baselines, judge calibration, cost, API, MCP, review labels, templates | Implemented | Epic D tests |
 | Live IDE skill discovery, Sigstore keyless, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; signatures are Ed25519 |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
-| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, and `0.5.4` with provenance | GitHub Actions runs on those release tags |
+| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, and `0.6.0` with provenance | GitHub Actions runs on those release tags |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.
