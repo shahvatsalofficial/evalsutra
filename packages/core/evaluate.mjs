@@ -193,7 +193,7 @@ function waiverState(suite, caseId, now) {
   return active ? 'active' : 'expired';
 }
 
-export function evaluateSuite(suite, observations, provenance = {}, { now = Date.now() } = {}) {
+export function evaluateSuite(suite, observations, provenance = {}, { now = Date.now(), environment = null } = {}) {
   const errors = validateSuite(suite);
   if (errors.length) throw new Error(errors.join('; '));
   if (!observations || typeof observations !== 'object' || !observations.cases || typeof observations.cases !== 'object' || Array.isArray(observations.cases)) throw new Error('observations.cases map is required');
@@ -266,6 +266,7 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
   return {
     schemaVersion: 2, kind: 'offline-replay-evaluation', scoringVersion: SCORING_VERSION, suite: suite.name,
     recordedAt: observations.recordedAt ?? null, provenance,
+    environment: environment && typeof environment === 'object' ? environment : { node: provenance.node ?? null, platform: provenance.platform ?? null },
     warning: provenance.liveRun ? 'Live runner executed a command in a temporary folder. GO_CANDIDATE is not deployment approval.' : 'Evaluates supplied observations only; no target agent was executed by EvalSutra.',
     intel: loadBundle().footer,
     metrics: {

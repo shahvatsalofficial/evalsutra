@@ -11,6 +11,7 @@
     "suite": { "type": "string" },
     "recordedAt": {},
     "provenance": { "type": "object" },
+    "environment": { "type": "object" },
     "warning": { "type": "string" },
     "metrics": { "$ref": "#/$defs/metrics" },
     "thresholds": { "type": "object" },

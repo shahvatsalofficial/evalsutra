@@ -9,7 +9,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
 | `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
-| `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
+| `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; offline-check; claims; FAQ sync; Node permission demo; hostile fuzz; golden benchmark; no-external HTML; no-egress demo; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
 | `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review (pull requests only) | yes |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |

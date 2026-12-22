@@ -7,7 +7,7 @@ body:
     id: what
     attributes:
       label: What happened
-      description: Include the command, exit code, and the actual output.
+      description: Include the command, exit code, and the actual output. For a redacted diagnostic file run evalsutra support-bundle --in report.json --out artifacts/support. Do not paste secrets or private traces.
     validations:
       required: true
   - type: textarea

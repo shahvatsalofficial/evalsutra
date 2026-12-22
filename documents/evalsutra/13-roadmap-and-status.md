@@ -2,7 +2,7 @@
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.6.0)
+## Status matrix (v0.7.0)
 
 | Capability | Status |
 |---|---|
@@ -34,8 +34,9 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 ## Next milestones
 
 1. **0.6**: shipped. Sandboxed local runner behind explicit consent, scan, intel, templates.
-2. **0.7**: live-host skill discovery proof, Sigstore if it can stay zero-dependency.
-3. **1.0**: only when live-host compatibility is tested and the report schema is stable.
+2. **0.7**: shipped. Offline proof, atomic writes, explain, FAQ source, Mix themes, threat model, brand page.
+3. **0.8**: live-host skill discovery proof, Sigstore if it can stay zero-dependency.
+4. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
 

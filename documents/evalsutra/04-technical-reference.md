@@ -30,7 +30,7 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | Code | Meaning |
 |---|---|
 | 0 | success, `GO_CANDIDATE`, compare `PASS`, audit `PASS` |
-| 1 | usage or runtime error (bad flag, unreadable file, refused overwrite) |
+| 1 | usage or runtime error (bad flag, unreadable file, refused overwrite unless `--force`) |
 | 2 | `NO_GO`, regression, trace failure, audit `FAIL` |
 | 3 | `REVIEW`, compare `INCONCLUSIVE`, trace inconclusive |
 | 4 | invalid evidence: bad suite, bad observations, capsule hash mismatch |
@@ -44,7 +44,7 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `init [--dir d] [--template name] [--security]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
 | `validate --suite s` | check a suite against runtime rules and `schemas/suite.schema.json`; exit 4 on errors |
 | `validate --kind K --in path` | check observations, trace, report, capsule, or policy against the matching schema |
-| `run --suite s --observations o --out d [--runner replay\|command] [--consent] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback. Replay is the default. `command` needs `--consent` |
+| `run --suite s --observations o --out d [--runner replay\|command] [--consent] [--dry-run] [--force]` | evaluate; write 4 report files atomically; refuses overwrite unless `--force`. Replay is the default. `command` needs `--consent` |
 | `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
 | `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |
 | `gate --report r.json [--policy p.json]` | apply a stricter policy; rechecks reportDigest |
@@ -72,6 +72,12 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `judge` / `review` | calibration and human-label export; `model_judge` cannot prove a pass |
 | `migrate --in file` | migrate a schemaVersion 1 document |
 | `mcp` | read-only MCP stdio server |
+| `docs` | print the offline FAQ from `docs/faq.json` |
+| `explain --in report.json` | plain-language gate, reason, and next step |
+| `support-bundle --in file --out dir` | redacted diagnostic bundle; never prints secret values |
+| `verify-install [--dir path]` | hash installed package files; uses `SHA256SUMS` when present |
+| `completion --shell bash\|powershell` | print a shell completion script |
+| `offline-check` | fail if default packages import network or process APIs |
 
 Every command accepts `--help`. An unknown `--runner` returns exit 1 with `not_supported`.
 

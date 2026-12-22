@@ -57,7 +57,7 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 
 ## Current maturity
 
-Version 0.6.0 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore keyless signing, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
+Version 0.7.0 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore keyless signing, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
 
 ## Who should read what
 

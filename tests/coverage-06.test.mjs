@@ -185,8 +185,8 @@ test('0.6 MCP handle covers tools and stdio framing; secretscan helpers; extra a
   const bad = join(root, 'examples/demo-observations-bad.json');
   const goodReport = join(root, 'artifacts/demo');
   mkdirSync(goodReport, { recursive: true });
-  run('run', '--suite', suite, '--observations', obs, '--out', goodReport);
-  run('run', '--suite', suite, '--observations', bad, '--out', join(root, 'artifacts/bad'));
+  run('run', '--suite', suite, '--observations', obs, '--out', goodReport, '--force');
+  run('run', '--suite', suite, '--observations', bad, '--out', join(root, 'artifacts/bad'), '--force');
   assert.ok(handle({ method: 'tools/call', id: 5, params: { name: 'compare', arguments: { baseline: join(goodReport, 'report.json'), candidate: join(root, 'artifacts/bad/report.json') } } }).content[0].text.length > 10);
   assert.ok(handle({ method: 'tools/call', id: 6, params: { name: 'scan', arguments: { path: join(root, 'fixtures/scan/clean-mcp.json') } } }).content[0].text.length > 2);
   assert.match(handle({ method: 'tools/call', id: 7, params: { name: 'explain', arguments: {} } }).content[0].text, /GO_CANDIDATE/);

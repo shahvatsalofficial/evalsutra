@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
-import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { atomicWrite } from '../core/atomic.mjs';
+import { egressStatement } from '../core/offline.mjs';
+import { handleLeftover } from './leftover.mjs';
 import { resolve, join, dirname } from 'node:path';
 import { readJson, validateSuite, evaluateSuite, compareReports, makeMarkdown, makeCompareMarkdown, verifyReport, reportDigestPayload, SCORING_VERSION } from '../core/evaluate.mjs';
 import { digest, redact } from '../core/security.mjs';
@@ -18,12 +21,12 @@ import { scanPath } from '../core/secretscan.mjs';
 export const VERSION = readJson(join(ROOT, 'package.json')).version;
 // Exit codes: 0 ok, 1 usage/runtime error, 2 NO_GO/regression/FAIL, 3 REVIEW/INCONCLUSIVE, 4 invalid evidence.
 const HELP = {
-  _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n  verify-report | pass-at-k | intel | scan | deps | expose | import | export\n  sign | verify | map | pack | leak | case | baseline | judge | review | migrate | mcp\n\nRun "evalsutra <command> --help". Global: --json`,
+  _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n  verify-report | pass-at-k | intel | scan | deps | expose | import | export\n  sign | verify | map | pack | leak | case | baseline | judge | review | migrate | mcp\n  docs | explain | support-bundle | verify-install | completion | offline-check\n\nRun "evalsutra <command> --help". Global: --json`,
   demo: 'demo [--bad] [--out dir]  Run the bundled demo suite on bundled synthetic observations (works from any folder). --bad uses failing evidence (exit 2).',
   doctor: 'doctor [--json] [--sandbox]  Print environment and capability facts. --sandbox prints a sandbox verdict.',
   init: 'init [--dir path] [--security] [--template name]  Write a starter suite and observations (never overwrites).',
   validate: 'validate --suite path | validate --kind suite|observations|trace|report|capsule|policy --in path',
-  run: 'run --suite path --observations path --out dir [--runner replay|command] [--consent] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Replay is the default. --runner command needs --consent. --suite and --observations are required.',
+  run: 'run --suite path --observations path --out dir [--runner replay|command] [--consent] [--dry-run] [--force]\n  Writes report.json/.md/.html and junit.xml atomically. Refuses to overwrite unless --force. Replay is the default. --runner command needs --consent. --suite and --observations are required.',
   compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html] [--allow-lost-evidence]',
   report: 'report --in report.json --format md|html|junit',
   gate: 'gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest.',
@@ -52,7 +55,13 @@ const HELP = {
   judge: 'judge [--in labels.json]  Calibration report. model_judge cannot prove a pass.',
   review: 'review --in labels.json  Export human labels with a digest.',
   migrate: 'migrate --in file [--out file]  Migrate a schemaVersion 1 document.',
-  mcp: 'mcp  Read-only MCP stdio server.'
+  mcp: 'mcp  Read-only MCP stdio server.',
+  docs: 'docs  Print the offline FAQ from docs/faq.json.',
+  explain: 'explain --in report.json [--json]  Plain-language gate, reason, and next step.',
+  'support-bundle': 'support-bundle --in file --out dir [--force]  Redacted diagnostic bundle. Never prints secret values.',
+  'verify-install': 'verify-install [--dir path]  Hash installed package files. Uses SHA256SUMS when present.',
+  completion: 'completion --shell bash|powershell  Print a shell completion script.',
+  'offline-check': 'offline-check  Fail if default packages import network or process APIs.'
 };
 
 const raw = process.argv.slice(2);
@@ -68,6 +77,7 @@ if (command === 'demo' && flags.help !== true && !raw.includes('--help')) {
   flags.suite = join(ROOT, 'suites/demo.json');
   flags.observations = join(ROOT, obs);
   if (flags.out === undefined) flags.out = 'artifacts/demo';
+  flags.force = true;
 }
 
 const flag = n => flags[n] === true || (flags[n] !== undefined && flags[n] !== false);
@@ -93,7 +103,10 @@ function loadReport(path) {
 
 try {
   if (!command || command === 'help' || command === '--help' || command === '-h') console.log(HELP._);
-  else if (command === '--version' || command === '-v') console.log(VERSION);
+  else if (command === '--version' || command === '-v') {
+    console.log(VERSION);
+    if (raw.includes('--verbose') || process.argv.includes('--verbose')) console.log(egressStatement());
+  }
   else {
     const flagErrors = checkFlags(command === 'trace' || command === 'repro' ? command : command, flags);
     if (parsed.unknown.length) fail(`Unknown option: ${parsed.unknown.join(' ')}`, 1);
@@ -101,7 +114,7 @@ try {
     else if (flag('help') && HELP[command]) console.log(HELP[command]);
     else if (command === 'doctor') {
       if (flag('sandbox')) out(doctorSandbox());
-      else out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: 'opt-in', networkCalls: 'opt-in intel update only', skills: listSkills().length });
+      else out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: 'opt-in', networkCalls: 'opt-in intel update only', egress: egressStatement(), skills: listSkills().length });
     } else if (command === 'init') {
       const dir = resolve(arg('dir', '.'));
       if (existsSync(join(dir, 'suite.json')) || existsSync(join(dir, 'observations.json'))) throw new Error(`Refusing to overwrite ${dir}`);
@@ -109,7 +122,7 @@ try {
       else {
         const pairs = [['suite.json', 'suites/demo.json'], ['observations.json', 'examples/demo-observations.json']];
         mkdirSync(dir, { recursive: true });
-        for (const [name, src] of pairs) writeFileSync(join(dir, name), readFileSync(join(ROOT, src)));
+        for (const [name, src] of pairs) atomicWrite(join(dir, name), readFileSync(join(ROOT, src)));
       }
       console.log(`Wrote suite.json and observations.json to ${dir}`);
     } else if (command === 'validate') {
@@ -136,17 +149,18 @@ try {
         const observations = readJson(obsPath);
         const dir = resolve(arg('out', 'artifacts/latest'));
         let report;
-        try { report = evaluateSuite(suite, observations, { source: 'supplied local JSON observations', suiteDigest: digest(suite), observationsDigest: digest(observations), tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform }); }
+        try { report = evaluateSuite(suite, observations, { source: 'supplied local JSON observations', suiteDigest: digest(suite), observationsDigest: digest(observations), tool: `evalsutra@${VERSION}` }, { environment: { node: process.version, platform: process.platform } }); }
         catch (e) { fail(`Invalid evidence: ${e.message}`, 4); }
         if (report) {
           report.reportDigest = digest(reportDigestPayload(report));
           const files = ['report.json', 'report.md', 'report.html', 'junit.xml'].map(f => join(dir, f));
           if (!flag('dry-run')) {
             mkdirSync(dir, { recursive: true });
-            writeFileSync(files[0], redact(JSON.stringify(report, null, 2) + '\n'));
-            writeFileSync(files[1], redact(makeMarkdown(report)));
-            writeFileSync(files[2], redact(toHtml(report)));
-            writeFileSync(files[3], redact(toJunit(report)));
+            const force = flag('force');
+            atomicWrite(files[0], redact(JSON.stringify(report, null, 2) + '\n'), { force });
+            atomicWrite(files[1], redact(makeMarkdown(report)), { force });
+            atomicWrite(files[2], redact(toHtml(report)), { force });
+            atomicWrite(files[3], redact(toJunit(report)), { force });
             const outHits = scanPath(dir).filter(f => f.severity === 'critical');
             if (outHits.length) { const err = new Error(`scan found ${outHits.length} critical secret fingerprints in outputs; values omitted`); err.exitCode = 2; throw err; }
           }
@@ -160,7 +174,7 @@ try {
       const candidate = loadReport(requireFlag(flags, 'candidate'));
       const result = compareReports(baseline, candidate, { allowLostEvidence: flag('allow-lost-evidence') });
       const output = resolve(arg('out', 'artifacts/compare.json'));
-      mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, redact(JSON.stringify(result, null, 2) + '\n'));
+      mkdirSync(dirname(output), { recursive: true }); atomicWrite(output, redact(JSON.stringify(result, null, 2) + '\n'), { force: flag('force') });
       const fmt = arg('report');
       if (fmt === 'md') process.stdout.write(redact(makeCompareMarkdown(result)));
       else if (fmt === 'html') process.stdout.write(redact(toCompareHtml(result)));
@@ -191,9 +205,10 @@ try {
       if (arg('out')) {
         const d = resolve(arg('out'));
         mkdirSync(d, { recursive: true });
-        writeFileSync(join(d, 'audit-report.json'), JSON.stringify(a, null, 2) + '\n');
-        writeFileSync(join(d, 'audit-report.md'), auditMarkdown(a));
-        writeFileSync(join(d, 'audit-report.html'), auditHtml(a));
+        const force = flag('force');
+        atomicWrite(join(d, 'audit-report.json'), JSON.stringify(a, null, 2) + '\n', { force });
+        atomicWrite(join(d, 'audit-report.md'), auditMarkdown(a), { force });
+        atomicWrite(join(d, 'audit-report.html'), auditHtml(a), { force });
       }
       out({ verdict: a.verdict, passed: a.passed, failed: a.failed, total: a.total, out: arg('out') ?? null });
       if (a.failed) process.exitCode = 2;
@@ -206,7 +221,7 @@ try {
       process.exitCode = res.status === 'fail' ? 2 : res.status === 'inconclusive' ? 3 : 0;
     } else if (command === 'repro' && parsed.positional[0] === 'export') {
       const rd = k => readFileSync(resolve(requireFlag(flags, k)), 'utf8');
-      const m = exportCapsule({ outDir: resolve(requireFlag(flags, 'out')), files: { 'suite.json': rd('suite'), 'observations.json': rd('observations'), 'report.json': rd('report') }, meta: { tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform, scoring: SCORING_VERSION } });
+      const m = exportCapsule({ outDir: resolve(requireFlag(flags, 'out')), files: { 'suite.json': rd('suite'), 'observations.json': rd('observations'), 'report.json': rd('report') }, meta: { tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform, scoring: SCORING_VERSION }, force: flag('force') });
       out({ files: m.files, signed: m.signed, note: m.note, manifestDigest: m.manifestDigest });
     } else if (command === 'repro' && parsed.positional[0] === 'verify') {
       const v = verifyCapsule(resolve(parsed.positional[1] ?? '.'), { expectDigest: arg('expect-digest') });
@@ -219,6 +234,8 @@ try {
     } else if (command === 'pass-at-k') {
       const n = Number(requireFlag(flags, 'n')), c = Number(requireFlag(flags, 'c')), k = Number(requireFlag(flags, 'k'));
       out({ n, c, k, passAtK: passAtK(n, c, k) });
+    } else if (handleLeftover(command, { flags, parsed, arg, flag, out, fail, loadReport })) {
+      /* handled */
     } else if (await handleMore(command, { flags, parsed, arg, flag, out, fail, loadReport })) {
       /* handled */
     } else fail(`Unknown command: ${raw.join(' ')}\n\n${HELP._}`);

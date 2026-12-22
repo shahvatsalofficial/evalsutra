@@ -48,7 +48,7 @@ const outDir = join(ROOT, 'artifacts', 'visual');
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'visual-check.json'), JSON.stringify({
   viewports: [390, 1440],
-  themes: ['light', 'dark'],
+  themes: ['light', 'dark', 'mix'],
   logo: 'assets/logo.svg',
   readme: ['assets/brand/svg/logo-horizontal-light.svg', 'assets/brand/svg/logo-horizontal-dark.svg'],
   ok: errors.length === 0,

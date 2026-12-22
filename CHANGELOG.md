@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.7.0 (2026-12-22)
+
+- Leftover Open Contribution work: offline proof (`offline-check`), Node permission demo, hostile fuzz, golden benchmark, `verify-install`, offline kit script, `docs`, `explain`, `support-bundle`, shell completion, atomic report writes that refuse silent overwrite, environment block outside the digest, threat model, brand page, Mix/Auto themes, FAQ from `docs/faq.json`, compare page, security-at-a-glance, stability contract, sitemap/robots/security.txt, claims and FAQ sync checks.
+- CodeQL action pins move to 4.39.7 and attest-build-provenance to 4.2.2.
+- Replay stays the default. `GO_CANDIDATE` is not deployment approval. Live IDE discovery stays unverified. Signatures stay Ed25519. OpenSSF Gold is not claimed.
 - Public docs now record that npm trusted publishing published `evalsutra@0.6.0` with provenance.
 
 ## 0.6.0 (2026-12-21)

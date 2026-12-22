@@ -11,19 +11,40 @@
 *Test Intelligence. Measure Truth. Build Trust.*
 
 [![CI](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-live-8A5300.svg)](https://shahvatsalofficial.github.io/evalsutra/)
 [![npm](https://img.shields.io/npm/v/evalsutra.svg)](https://www.npmjs.com/package/evalsutra)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](THIRD_PARTY_NOTICES.md)
-[![Coverage floor](https://img.shields.io/badge/coverage-lines%20%E2%89%A590%25%20branches%20%E2%89%A580%25-success.svg)](documents/evalsutra/evidence/coverage.json)
-[![Mutation floor](https://img.shields.io/badge/mutation-score%20%E2%89%A560%25-success.svg)](documents/evalsutra/evidence/mutation.json)
 
 Created by **Vatsal Shah**. Apache-2.0. Free for commercial use.
 
-EvalSutra tells you, with evidence, whether an AI agent did what it was supposed to do. It grades **recorded observations** (final output, tool calls, latency) against rules you wrote first, and it refuses to guess: missing evidence is `inconclusive`, never a pass; a model's opinion can never prove success. It needs only Node.js 22+, no API key and no account. Replay is offline by default.
+EvalSutra checks recorded evidence of what an AI agent did against rules you wrote first. Missing proof is never a pass.
+
+**Who it is for:** developers, QA, security, and auditors who need a release gate on agent runs.
+
+**What it does not do:** it does not call a model by default, does not need an API key, and does not approve a ship. `GO_CANDIDATE` is not deployment approval.
+
+Three commands on your own files:
+
+```bash
+npx evalsutra init --dir my-eval
+npx evalsutra run --suite my-eval/suite.json --observations my-eval/observations.json --out artifacts/run
+npx evalsutra explain --in artifacts/run/report.json
+```
 
 > **Honest scope:** Replay is the default. EvalSutra does **not** call a model. An opt-in command runner exists behind `--consent` and a sandbox check. `GO_CANDIDATE` means "your recorded evidence met your thresholds", not "safe to ship". See [status](#status).
+
+FAQ source: [`docs/faq.json`](docs/faq.json). Offline check: `npx evalsutra offline-check`.
+
+## Use X when
+
+| Tool | Use it when | Use EvalSutra when |
+|---|---|---|
+| promptfoo | you want live prompt matrices | you need an offline gate on recorded evidence |
+| DeepEval | you want Python metrics and live model calls | you need keyless replay |
+| Inspect AI | you want a harness that runs models | you already have traces |
+| Ragas | you score RAG with model judges | a judge must never prove a pass |
+| Langfuse / Phoenix | you want hosted traces and dashboards | data must stay local by default |
 
 ## Why agent evaluation needs this
 
@@ -66,7 +87,7 @@ You get `report.html`, `report.md`, `report.json` and `junit.xml`. Open the HTML
 | Tests pass on Ubuntu, Windows, macOS × Node 22, 24, 26 | [GitHub Actions](https://github.com/shahvatsalofficial/evalsutra/actions) |
 | Raw test output and counts | [test-run.txt](documents/evalsutra/evidence/test-run.txt), [summary](documents/evalsutra/evidence/README.md) |
 | 29-check self-audit, expected vs observed | [audit-report.md](documents/evalsutra/evidence/samples/audit/audit-report.md), [HTML](documents/evalsutra/evidence/samples/audit/audit-report.html) |
-| Grader has 0 false positives and 0 false negatives on 104 known-answer cases | audit checks G1 to G3 |
+| Grader has 0 false positives and 0 false negatives on 104 known-answer cases | audit checks G1 to G3, [golden.json](documents/evalsutra/evidence/golden.json) |
 | Zero dependencies; default source has no network or process APIs | audit checks S4, S5 |
 | Sample reports in all four formats | [evidence/samples](documents/evalsutra/evidence/README.md) |
 | The audit can fail | `tests/audit.test.mjs` plants a token, removes a skill, adds a dependency and requires the audit to catch each |
@@ -97,6 +118,7 @@ evalsutra verify-report | pass-at-k
 evalsutra install | uninstall | list-skills | matrix
 evalsutra intel | scan | deps | expose | import | export
 evalsutra sign | verify | map | pack | leak | case | baseline | judge | review | migrate | mcp
+evalsutra docs | explain | support-bundle | verify-install | completion | offline-check
 ```
 
 Every command has `--help`. Exit codes: `0` ok, `1` error, `2` NO_GO / regression / audit fail, `3` REVIEW / inconclusive, `4` invalid evidence. Details: [Technical reference](documents/evalsutra/04-technical-reference.md).
@@ -164,7 +186,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.6.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.7.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
 **Not claimed:** Sigstore keyless signing, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 
@@ -172,7 +194,9 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Security, privacy and legal
 
-- Default path is offline: no telemetry, no accounts, no runtime dependencies, no install scripts. `intel update --network` is opt-in. Secret scan never prints values.
+- Default path is offline: no telemetry, no accounts, no runtime dependencies, no install scripts. Check with `npx evalsutra offline-check`. `intel update --network` is opt-in. Secret scan never prints values.
+- Threat model: [documents/evalsutra/16-threat-model.md](documents/evalsutra/16-threat-model.md). Security at a glance: [documents/evalsutra/19-security-glance.md](documents/evalsutra/19-security-glance.md).
+- `run` writes reports atomically and refuses to overwrite unless `--force`.
 - Fixtures and reports are treated as untrusted data; reports contain no script and escape all text.
 - Licence: [Apache-2.0](LICENSE), [NOTICE](NOTICE), [third-party notices](THIRD_PARTY_NOTICES.md). Provided as is, without warranty.
 - Not affiliated with Anthropic, OpenAI, Google, GitHub, Cursor or any tool named here. Names appear only to say which skill formats are supported.
