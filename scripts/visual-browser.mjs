@@ -71,7 +71,7 @@ if (!axeSrc) errors.push('axe-core is required for the accessibility check');
 try {
   for (const theme of ['light', 'dark', 'mix']) {
     for (const width of [390, 1440]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme === 'dark' ? 'dark' : 'light' });
       await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
       await page.goto(`http://127.0.0.1:${port}/html/index.html`, { waitUntil: 'load' });
       await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);

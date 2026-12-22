@@ -15,7 +15,10 @@ function run(cmd, args) {
 }
 
 if (process.platform === 'linux') {
-  const blocked = run('unshare', ['--net', process.execPath, ...demo]);
+  let blocked = run('unshare', ['--net', process.execPath, ...demo]);
+  if (blocked.status !== 0 && /Operation not permitted/.test(`${blocked.stderr}${blocked.stdout}`)) {
+    blocked = run('sudo', ['unshare', '--net', process.execPath, ...demo]);
+  }
   if (blocked.status !== 0) {
     console.error(blocked.stderr || blocked.stdout || 'unshare --net demo failed');
     process.exit(blocked.status ?? 1);
