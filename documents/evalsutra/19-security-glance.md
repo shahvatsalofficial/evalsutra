@@ -14,7 +14,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | Secret scan | gitleaks | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
 | Scorecard | Runs; score is whatever the public Scorecard reports | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra) |
 | SLSA | GitHub artifact attestation on the release tarball. Not a claimed SLSA level 3 | [release workflow](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/release.yml) |
-| npm provenance | Trusted publishing on published 0.5.2, 0.5.3, 0.5.4, and 0.6.0 | [npm](https://www.npmjs.com/package/evalsutra) |
+| npm provenance | Trusted publishing on published 0.5.2, 0.5.3, 0.5.4, 0.6.0, and 0.7.0 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Support | Latest 0.x only. Node 22+ | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
 | CVE path | GitHub Security Advisory, then CVE if GitHub assigns one | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
 
