@@ -11,4 +11,6 @@ EvalSutra is an offline evidence gate. Other tools often run live agents or host
 | Langfuse | you want hosted traces and dashboards | data must stay on your machine by default |
 | Phoenix | you want observability UI | you need a local, zero-dependency CLI |
 
-EvalSutra can import some recorded traces (`evalsutra import`). It does not replace a live runner. Numbers on this page are product facts, not a speed benchmark.
+EvalSutra can import some recorded traces (`evalsutra import`). It does not replace a live runner. Numbers on this page are product facts from `data/compare.json`, dated 2026-12-23, not a speed benchmark. Download: `data/compare.json`.
+
+Rival tools win on live runs and hosted dashboards. EvalSutra wins on offline, keyless replay and honest inconclusive results.

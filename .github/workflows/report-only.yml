@@ -1,0 +1,41 @@
+name: Report-only live checks
+on:
+  schedule:
+    - cron: '41 6 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: report-only
+  cancel-in-progress: false
+jobs:
+  report:
+    name: Live settings and discoverability
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Live GitHub settings (report only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          node scripts/check-repo-settings.mjs --live | tee "$RUNNER_TEMP/settings.txt"
+          node scripts/check-discoverability.mjs --live | tee "$RUNNER_TEMP/discover.txt"
+      - name: Open or update one report issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body=$(printf 'Report-only live checks.\n\n```\n%s\n%s\n```\n' "$(cat "$RUNNER_TEMP/settings.txt")" "$(cat "$RUNNER_TEMP/discover.txt")")
+          num=$(gh issue list --search "Report-only live checks in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "$body"
+          else
+            gh issue create --title "Report-only live checks" --body "$body"
+          fi

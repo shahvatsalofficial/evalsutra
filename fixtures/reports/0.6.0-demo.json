@@ -5,9 +5,12 @@
   "suite": "demo-agent-acceptance",
   "recordedAt": "2026-11-07T00:00:00Z",
   "provenance": {
+    "source": "supplied local JSON observations",
+    "suiteDigest": "0294091e9fbba23c63d11d4c3b37f30126471c5f6f5f382760a6f39acb0b64fe",
+    "observationsDigest": "c69a7a0788ab8499bdbbf71082aa1208c158cfa9e9ea2eb7f10712f0804d925b",
     "tool": "evalsutra@0.6.0",
-    "node": "v22.0.0",
-    "platform": "linux"
+    "node": "v24.15.0",
+    "platform": "win32"
   },
   "warning": "Evaluates supplied observations only; no target agent was executed by EvalSutra.",
   "intel": "intel bundle 2026-12-21, 1 day old",

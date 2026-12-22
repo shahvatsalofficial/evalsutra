@@ -1,6 +1,6 @@
 {
   "name": "evalsutra",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "EvalSutra AI: evidence-first, keyless, offline agent evaluation CLI plus 18 portable agent skills for Claude Code, Cursor, Codex, Gemini CLI and Copilot.",
   "keywords": ["ai-agents", "evaluation", "agent-skills", "claude-code", "cursor", "codex", "gemini-cli", "copilot", "llm-evals", "cli"],
   "license": "Apache-2.0",
@@ -16,7 +16,7 @@
     ".": {"types": "./packages/index.d.ts", "import": "./packages/index.mjs"},
     "./package.json": "./package.json"
   },
-  "files": ["packages", ".agents", "skills", ".claude-plugin", "suites", "examples", "policies", "schemas", "docs", "assets", "intel", "rules", "fixtures", "action.yml", "LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "CITATION.cff", "llms.txt", "documents", "README.md", "SECURITY.md", "CHANGELOG.md"],
+  "files": ["packages", ".agents", "skills", ".claude-plugin", "suites", "examples", "policies", "schemas", "docs", "data", "assets", "intel", "rules", "fixtures", "action.yml", "LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "CITATION.cff", "llms.txt", "llms-full.txt", "ARCHITECTURE.md", "documents", "README.md", "SECURITY.md", "CHANGELOG.md"],
   "scripts": {
     "test": "node --test --test-concurrency=1",
     "check:links": "node scripts/check-playbook-links.mjs --offline",
@@ -43,6 +43,17 @@
     "check:hostile": "node scripts/hostile-fuzz.mjs",
     "check:golden": "node scripts/golden-benchmark.mjs",
     "check:no-external": "node scripts/check-no-external.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:aeo": "node scripts/check-aeo.mjs",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "check:compare": "node scripts/check-compare.mjs",
+    "check:workflows": "node scripts/check-workflows.mjs",
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:ruleset": "node scripts/check-ruleset.mjs",
+    "check:pack": "node scripts/reproducible-pack.mjs",
+    "check:discoverability": "node scripts/check-discoverability.mjs",
+    "check:repo-settings": "node scripts/check-repo-settings.mjs",
+    "check:pr-title": "node scripts/check-pr-title.mjs",
     "offline:kit": "node scripts/offline-kit.mjs",
     "sbom": "node scripts/sbom.mjs",
     "checksums": "node scripts/checksums.mjs"

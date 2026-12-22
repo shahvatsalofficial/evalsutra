@@ -1,0 +1,20 @@
+# CI
+
+Plain-language map of workflows. Required merge checks are listed in branch protection.
+
+| Workflow | What it proves |
+|---|---|
+| Cross-platform CI | tests on Ubuntu and Windows, Node 22/24/26 |
+| Quality | package smoke, coverage floor, mutation, no-egress, Alpine, workflow lint, OSV, reproducible pack |
+| Security | gitleaks, dependency review, OSV-Scanner, harden-runner audit |
+| Dependabot automerge | safe Dependabot updates only |
+| PR title | conventional title lint |
+| Report-only | live GitHub settings; never fails a pull request |
+| CodeQL | JavaScript and Actions analysis |
+| Visual contract | 390 and 1440, light/dark/mix, axe, link check |
+| Scorecard | weekly public score upload |
+| Pages | builds the documentation site |
+| Release | tarball, SBOM, checksums, attestation |
+| Publish | npm trusted publishing |
+
+Live Lighthouse and Search Console run only in the report-only workflow. They never fail a pull request.

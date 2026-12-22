@@ -7,6 +7,7 @@ import { atomicWrite } from '../core/atomic.mjs';
 import { explainMarkdown, explainReport } from '../core/explain.mjs';
 import { egressStatement, scanOffline } from '../core/offline.mjs';
 import { redact } from '../core/security.mjs';
+import { verifyBytes } from '../core/sign.mjs';
 import { ROOT } from './install.mjs';
 
 const sha256 = buf => createHash('sha256').update(buf).digest('hex');
@@ -56,6 +57,12 @@ export function verifyInstall({ dir = ROOT } = {}) {
   const sumsPath = join(dir, 'SHA256SUMS');
   const files = walkFiles(join(dir, 'packages')).concat([join(dir, 'package.json')]);
   const hashes = Object.fromEntries(files.filter(existsSync).map(f => [relative(dir, f).replace(/\\/g, '/'), sha256(readFileSync(f))]));
+  const sigPath = join(dir, 'SHA256SUMS.sig');
+  const pubPath = join(dir, 'release.pub');
+  if (existsSync(sigPath) && existsSync(pubPath) && existsSync(sumsPath)) {
+    const okSig = verifyBytes(readFileSync(sumsPath), readFileSync(sigPath, 'utf8').trim(), readFileSync(pubPath, 'utf8'));
+    if (!okSig) return { ok: false, mode: 'signed-manifest', problems: ['SHA256SUMS signature failed'], files: Object.keys(hashes).length };
+  }
   if (!existsSync(sumsPath)) {
     return { ok: true, mode: 'local-hash', files: Object.keys(hashes).length, hashes, note: 'No SHA256SUMS in this folder. Local hashes only. A GitHub Release tarball includes SHA256SUMS.' };
   }
@@ -69,7 +76,8 @@ export function verifyInstall({ dir = ROOT } = {}) {
     if (!expected.has(name)) continue;
     if (expected.get(name) !== hex) problems.push(name);
   }
-  return { ok: problems.length === 0, mode: 'sha256sums', problems, files: Object.keys(hashes).length };
+  const signed = existsSync(sigPath) && existsSync(pubPath);
+  return { ok: problems.length === 0, mode: signed ? 'signed-sha256sums' : 'sha256sums', problems, files: Object.keys(hashes).length };
 }
 
 export function handleLeftover(command, ctx) {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.8.0 (2026-12-23)
+
+- Remaining Open Contribution work in one release: Pages playground and search, mobile bottom nav, real Pages root, HTML report summary/charts/filters/drill-down, `doctor --upgrade` against golden reports from 0.3.0 through 0.7.0, Drive brand kit files, web manifest, architecture diagrams and ADRs, compare data, FAQ answer pages, SEO/AEO checks, ruleset-as-code, Dependabot automerge policy, OSV scan, PR title lint, report-only live settings checks, reproducible pack check.
+- Replay stays the default. Playground grades a documented assertion subset. Signatures stay Ed25519. OpenSSF Gold, CII, Scorecard 8, Search Console tokens, and third-party listings are not claimed.
 - Public docs now record that npm trusted publishing published `evalsutra@0.7.0` with provenance.
 
 ## 0.7.0 (2026-12-22)

@@ -17,4 +17,7 @@ A breaking report or suite change needs a CHANGELOG line, a schema bump, and a m
 ```bash
 npx evalsutra verify-report --in report.json
 npx evalsutra migrate --in old.json
+npx evalsutra doctor --upgrade
 ```
+
+Golden demo reports for every released version from 0.3.0 through 0.7.0 live in `fixtures/reports/` and must verify.

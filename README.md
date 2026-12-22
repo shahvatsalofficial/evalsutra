@@ -18,7 +18,7 @@
 
 Created by **Vatsal Shah**. Apache-2.0. Free for commercial use.
 
-EvalSutra checks recorded evidence of what an AI agent did against rules you wrote first. Missing proof is never a pass.
+EvalSutra checks recorded evidence of what an AI agent did against rules you wrote first. Missing proof is never a pass. This is AI agent evaluation and LLM evals for agent testing, with offline evaluation and a release gate.
 
 **Who it is for:** developers, QA, security, and auditors who need a release gate on agent runs.
 
@@ -186,7 +186,9 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.7.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.8.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+
+**How this repo protects itself:** `main` accepts pull requests only. Required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge.
 
 **Not claimed:** Sigstore keyless signing, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 

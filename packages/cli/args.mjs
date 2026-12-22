@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
-const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence', 'consent', 'lock', 'history', 'sandbox', 'network', 'require-signature', 'security', 'verify-own', 'force', 'verbose']);
+const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence', 'consent', 'lock', 'history', 'sandbox', 'upgrade', 'network', 'require-signature', 'security', 'verify-own', 'force', 'verbose']);
 
 export function parseArgv(argv) {
   const flags = Object.create(null);
@@ -49,7 +49,7 @@ function levenshtein(a, b) {
 
 export const COMMAND_FLAGS = {
   demo: ['bad', 'out', 'help', 'json', 'force'],
-  doctor: ['json', 'help', 'sandbox'],
+  doctor: ['json', 'help', 'sandbox', 'upgrade', 'suite', 'observations', 'reports'],
   init: ['dir', 'help', 'security', 'template'],
   validate: ['suite', 'kind', 'in', 'help', 'json'],
   run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json', 'consent', 'timeout', 'force'],

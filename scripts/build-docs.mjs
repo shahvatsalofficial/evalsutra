@@ -24,9 +24,9 @@ const REPO = 'https://github.com/shahvatsalofficial/evalsutra';
 const VERSION = readJson(join(ROOT, 'package.json')).version;
 
 const GROUPS = [
-  ['Start here', ['05-user-guide', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
-  ['Concepts', ['02-functional-specification', '03-architecture', '06-skills-catalog', '18-compare']],
-  ['Reference', ['04-technical-reference', '07-security-and-legal', '08-testing-and-evidence', '09-audit-and-trust', '16-threat-model', '19-security-glance', '20-stability']],
+  ['Start here', ['05-user-guide', '21-playground', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
+  ['Concepts', ['02-functional-specification', '03-architecture', '23-architecture', '06-skills-catalog', '18-compare']],
+  ['Reference', ['04-technical-reference', '07-security-and-legal', '08-testing-and-evidence', '09-audit-and-trust', '16-threat-model', '19-security-glance', '20-stability', '22-offline-install']],
   ['Project', ['10-ci-cd-and-release', '11-faq-and-glossary', '12-contributor-handbook', '13-roadmap-and-status', '17-brand']]
 ];
 const ORDER = GROUPS.flatMap(g => g[1]);
@@ -177,14 +177,14 @@ function figures() {
 }
 
 // ---------- page shell ----------
-const NAV = [['index.html', 'Home'], ['05-user-guide.html', 'Docs'], ['14-real-world-scenarios.html', 'Scenarios'], ['../evidence/README.html', 'Evidence']];
+const NAV = [['index.html', 'Home'], ['21-playground.html', 'Playground'], ['05-user-guide.html', 'Docs'], ['14-real-world-scenarios.html', 'Scenarios'], ['../evidence/README.html', 'Evidence']];
 const THEME = () => readFileSync(join(ROOT, 'documents/site/theme.js'), 'utf8').replace(/\r\n/g, '\n').replace(/\/\/.*\n/g, '\n');
 
-function shell({ file, title, desc, body, cur, docs, base = '', landing = false, toc = [] }) {
+function shell({ file, title, desc, body, cur, docs, base = '', landing = false, toc = [], extraLd = '' }) {
   const href = h => base + h;
   const brand = size => `<a class="brand" href="${href('index.html')}" aria-label="EvalSutra AI home">${logo(size, base)}`;
   const isCur = h => cur === h || (h === '05-user-guide.html' && cur && !NAV.some(n => n[0] === cur));
-  const nav = `<header class="nav"><div class="nav-in"><button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side">${icon('menu', 20).replace('class="ic"', 'class="ic i-menu"')}${icon('close', 20).replace('class="ic"', 'class="ic i-close"')}</button>${brand(30)}<small>v${VERSION}</small></a><nav class="nav-links" aria-label="Primary">${NAV.map(([h, n]) => `<a href="${href(h)}"${isCur(h) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><span class="sp"></span><a class="icon-btn" href="${REPO}" rel="noopener" aria-label="GitHub repository">${icon('github', 20)}</a><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">${icon('moon', 20).replace('class="ic"', 'class="ic i-moon"')}${icon('sun', 20).replace('class="ic"', 'class="ic i-sun"')}</button></div></header><div class="scrim"></div>`;
+  const nav = `<header class="nav"><div class="nav-in"><button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side">${icon('menu', 20).replace('class="ic"', 'class="ic i-menu"')}${icon('close', 20).replace('class="ic"', 'class="ic i-close"')}</button>${brand(30)}<small>v${VERSION}</small></a><nav class="nav-links" aria-label="Primary">${NAV.map(([h, n]) => `<a href="${href(h)}"${isCur(h) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><span class="sp"></span><label class="search"><span class="skip">Search docs</span><input id="doc-search" type="search" placeholder="Search" maxlength="80" autocomplete="off"></label><a class="icon-btn" href="${REPO}" rel="noopener" aria-label="GitHub repository">${icon('github', 20)}</a><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">${icon('moon', 20).replace('class="ic"', 'class="ic i-moon"')}${icon('sun', 20).replace('class="ic"', 'class="ic i-sun"')}</button></div></header><div class="scrim"></div><nav class="bottom-nav" aria-label="Phone">${NAV.slice(0, 4).map(([h, n]) => `<a href="${href(h)}">${n}</a>`).join('')}</nav>`;
   const sidebar = `<aside class="side" id="side" aria-label="Documentation"><div class="side-top">${NAV.map(([h, n]) => `<a href="${href(h)}">${n}</a>`).join('')}</div>${GROUPS.map(([g, ks]) => `<h4>${g}</h4>${ks.map(k => `<a href="${href(k + '.html')}"${cur === k + '.html' ? ' aria-current="page"' : ''}>${esc(docs[k].title)}</a>`).join('')}`).join('')}<h4>Evidence</h4><a href="${href('../evidence/README.html')}">Test run and samples</a><a href="${href('../evidence/samples/audit/audit-report.html')}">Self-audit report</a></aside>`;
   const col = (name, links) => `<div><h5>${name}</h5>${links.map(([h, n]) => `<a href="${/^https/.test(h) ? h : href(h)}">${n}</a>`).join('')}</div>`;
   const foot = `<footer class="site"><div class="container"><div class="foot"><div>${brand(28)}</a><p>Evidence-first evaluation of AI agents. Offline, keyless, zero dependencies.</p></div>${col('Learn', [['05-user-guide.html', 'User guide'], ['14-real-world-scenarios.html', 'Real-world scenarios'], ['15-how-it-works.html', 'How it works'], ['11-faq-and-glossary.html', 'FAQ'], ['18-compare.html', 'Compare']])}${col('Trust', [['09-audit-and-trust.html', 'Audit and trust'], ['08-testing-and-evidence.html', 'Testing'], ['07-security-and-legal.html', 'Security and legal'], ['16-threat-model.html', 'Threat model'], ['19-security-glance.html', 'Security at a glance'], ['../evidence/README.html', 'Evidence']])}${col('Project', [[REPO, 'GitHub'], ['https://www.npmjs.com/package/evalsutra', 'npm'], ['17-brand.html', 'Brand'], [REPO + '/releases', 'Releases'], [REPO + '/issues', 'Issues']])}</div><p class="legal">Apache-2.0 &middot; Created by Vatsal Shah &middot; Grades recorded evidence only: it does not run your agent. A GO_CANDIDATE result is not deployment approval, a safety certificate or legal advice. <a href="${href('16-threat-model.html')}">Threat model</a>.</p></div></footer>`;
@@ -192,7 +192,11 @@ function shell({ file, title, desc, body, cur, docs, base = '', landing = false,
   const main = landing ? `<div class="doc">${sidebar}</div><main id="main">${body}</main>` : `<div class="doc">${sidebar}<main class="prose" id="main">${body}</main>${tocHtml}</div>`;
   const url = SITE + 'html/' + file;
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'EvalSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: VERSION, license: 'https://www.apache.org/licenses/LICENSE-2.0', codeRepository: REPO, url: SITE, author: { '@type': 'Person', name: 'Vatsal Shah' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Evidence-first, offline AI agent evaluation.' });
-  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/logo.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:image" content="${SITE}html/assets/github-social-preview-1280x640.png"><meta name="twitter:image" content="${SITE}html/assets/github-social-preview-1280x640.png"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script></head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
+  const pageTitle = `${title}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}`.slice(0, 60);
+  const pageDesc = clip(desc, 155);
+  const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + 'html/index.html' }, { '@type': 'ListItem', position: 2, name: title, item: url }] });
+  const mdAlt = file === 'index.html' ? '01-executive-summary.md' : file.startsWith('faq-') ? '11-faq-and-glossary.md' : file.replace(/\.html$/, '.md');
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(pageDesc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${mdAlt}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDesc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FDF9EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F05" media="(prefers-color-scheme: dark)"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'"><link rel="manifest" href="${base}assets/site.webmanifest"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/logo.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:image" content="${SITE}html/assets/social-card-1200x630.png"><meta property="og:image:alt" content="EvalSutra AI"><meta name="twitter:image" content="${SITE}html/assets/social-card-1200x630.png"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${crumbs}</script>${extraLd ? `<script type="application/ld+json">${extraLd}</script>` : ''}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
 }
 
 function loadDocs() {
@@ -205,7 +209,12 @@ function loadDocs() {
   return docs;
 }
 const lede = md => unmd(md.split('\n').find(l => l.trim() && !/^(#|>|\||`|-|<|\d+\.)/.test(l)) ?? '');
-const clip = (s, n) => s.length > n ? s.slice(0, s.lastIndexOf(' ', n)) + '…' : s;
+const clip = (s, n) => {
+  if (s.length <= n) return s;
+  const cut = s.slice(0, Math.max(0, n - 1));
+  const sp = cut.lastIndexOf(' ');
+  return `${(sp > 40 ? cut.slice(0, sp) : cut).trimEnd()}…`;
+};
 
 function landingBody(docs, F) {
   const card = (href, ic, title, text, k = '') => `<a class="card" href="${href}"><div class="ico ${k}">${icon(ic, 24)}</div><h3>${title}</h3><p>${text}</p><span class="more">Read more ${icon('arrow', 16)}</span></a>`;
@@ -219,6 +228,7 @@ function landingBody(docs, F) {
     + section('Real-world scenarios', 'Situations you will recognise', 'Each one shows real output produced by the engine when this site was built.', `<div class="grid g3">${card('14-real-world-scenarios.html#the-support-bot-that-leaked-customer-data', 'alert', 'The support bot that leaked data', 'A planted canary and a forbidden export tool.', 'bad')}${card('14-real-world-scenarios.html#the-test-that-never-measured-anything', 'flag', 'The check that measured nothing', 'No latency recorded, so no pass.', 'warn')}${card('14-real-world-scenarios.html#the-judge-that-loved-everything', 'users', 'The judge that loved everything', 'Why a model opinion cannot approve a release.', 'warn')}</div>`, true)
     + section('Proof', 'We audit ourselves in public', 'Run <code>npx evalsutra audit</code> to reproduce this. It is a self-check, not a third-party certification.', `${F.auditBars()}<div class="honest"><h3>${icon('alert', 22)} What EvalSutra does not do</h3><ul><li>Replay is the default. It does <strong>not call</strong> any AI model.</li><li>A GO_CANDIDATE result is <strong>not</strong> deployment approval or a safety certificate.</li><li>A live command runner needs <strong>--consent</strong> and a sandbox check.</li><li>Skill discovery inside live editors is <strong>not verified</strong>.</li></ul></div>`)
     + section('Documentation', 'Everything in one place', 'Pick the page that matches your role.', `<div class="grid g3">${ORDER.map(k => `<a class="card" href="${k}.html"><h3>${esc(docs[k].title)}</h3><p>${esc(clip(lede(docs[k].md), 110))}</p></a>`).join('')}</div>`, true)
+    + section('Playground', 'Grade pasted evidence in the browser', 'Nothing is uploaded. The CLI remains the source of truth.', `<p><a class="btn primary" href="21-playground.html">Open the playground</a> <a class="btn" href="18-compare.html">Which tool do I need?</a></p><div class="install-tabs"><p><strong>npm</strong> <code>npm install -g evalsutra</code></p><p><strong>npx</strong> <code>npx evalsutra demo</code></p><p><strong>IDE skills</strong> <code>npx evalsutra install --ide cursor --project .</code></p></div>`)
     + `<section class="section"><div class="container"><div class="band"><h2>Try it in one minute</h2><p>Node.js 22 or newer is all you need. No account, no API key, no network after download.</p><a class="btn" href="05-user-guide.html">Open the user guide</a></div></div></section>`;
 }
 
@@ -229,9 +239,25 @@ export function buildDocs() {
     const d = docs[k], { html, toc } = mdToHtml(d.md, F.directive), prev = ORDER[i - 1], next = ORDER[i + 1];
     const group = GROUPS.find(g => g[1].includes(k))[0];
     const body = `<div class="crumbs"><a href="index.html">Home</a> / ${group}</div>${html}<div class="pager">${prev ? `<a href="${prev}.html"><small>Previous</small>${esc(docs[prev].title)}</a>` : '<span></span>'}${next ? `<a class="nx" href="${next}.html"><small>Next</small>${esc(docs[next].title)}</a>` : '<span></span>'}</div><div class="edit"><a href="${REPO}/edit/main/documents/evalsutra/${k}.md">Edit this page on GitHub</a><a href="${REPO}/issues/new">Report a problem</a></div>`;
-    built[`${k}.html`] = shell({ file: `${k}.html`, title: d.title, desc: clip(lede(d.md) || d.title, 160), body, cur: `${k}.html`, docs, toc });
+    let pageBody = body;
+    if (k === '21-playground') {
+      pageBody += `<form id="play-form"><label>Suite JSON<textarea id="play-suite" rows="10" maxlength="200000"></textarea></label><label>Observations JSON<textarea id="play-obs" rows="10" maxlength="200000"></textarea></label><button class="btn primary" type="submit">Grade</button></form><pre id="play-out" tabindex="0">Paste JSON and press Grade.</pre><script type="module" src="assets/playground.mjs"></script>`;
+    }
+    let extraLd = '';
+    if (k === '11-faq-and-glossary') {
+      const faq = readJson(join(ROOT, 'docs/faq.json'));
+      extraLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.items.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })) });
+    }
+    built[`${k}.html`] = shell({ file: `${k}.html`, title: d.title, desc: clip(lede(d.md) || d.title, 155), body: pageBody, cur: `${k}.html`, docs, toc, extraLd });
   });
   built['index.html'] = shell({ file: 'index.html', title: 'EvalSutra AI: evidence-first AI agent evaluation', desc: 'Check what your AI agent did, not what it says. Offline, keyless, zero-dependency evaluation with honest release gates, regression comparison and trace analysis.', body: landingBody(docs, F), cur: 'index.html', docs, landing: true });
+  const faq = readJson(join(ROOT, 'docs/faq.json'));
+  for (const item of faq.items) {
+    const file = `faq-${item.id}.html`;
+    const body = `<div class="crumbs"><a href="index.html">Home</a> / FAQ</div><h1>${esc(item.q)}</h1><p>${esc(item.a)}</p><p>Updated ${esc(faq.updated)}. Source: docs/faq.json.</p><p><a href="11-faq-and-glossary.html">All FAQ</a> · <a href="18-compare.html">Compare</a></p>`;
+    const extraLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }] });
+    built[file] = shell({ file, title: item.q, desc: clip(item.a, 155), body, cur: file, docs, toc: [], extraLd });
+  }
   return built;
 }
 
@@ -251,8 +277,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const check = process.argv.includes('--check');
   const files = [
     ...Object.entries(buildDocs()).map(([n, c]) => [join(OUT, n), c]),
+    ...readdirSync(SRC).filter(f => f.endsWith('.md') && f !== 'README.md').map(f => [join(OUT, f), readFileSync(join(SRC, f), 'utf8').replace(/\r\n/g, '\n')]),
+    [join(ROOT, 'llms-full.txt'), ['# EvalSutra AI full docs', '', readFileSync(join(ROOT, 'llms.txt'), 'utf8'), ...readdirSync(SRC).filter(f => f.endsWith('.md')).sort().map(f => readFileSync(join(SRC, f), 'utf8'))].join('\n\n').replace(/\r\n/g, '\n')],
     ...Object.entries(evidencePages()).map(([n, c]) => [join(SRC, 'evidence', n), c]),
-    ...['site.css', 'site.js'].map(n => [join(OUT, 'assets', n), readFileSync(join(ROOT, 'documents/site', n), 'utf8').replace(/\r\n/g, '\n')]),
+    ...['site.css', 'site.js', 'site.webmanifest'].map(n => [join(OUT, 'assets', n), readFileSync(join(ROOT, 'documents/site', n), 'utf8').replace(/\r\n/g, '\n')]),
+    [join(OUT, 'assets', 'playground.mjs'), readFileSync(join(ROOT, 'packages/core/playground.mjs'), 'utf8').replace(/\r\n/g, '\n') + `\nconst suiteEl = document.getElementById('play-suite');\nconst obsEl = document.getElementById('play-obs');\nconst outEl = document.getElementById('play-out');\nconst form = document.getElementById('play-form');\nif (suiteEl && !suiteEl.value) suiteEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'suites/demo.json'), 'utf8'))};\nif (obsEl && !obsEl.value) obsEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'examples/demo-observations.json'), 'utf8'))};\nif (form) form.addEventListener('submit', ev => {\n  ev.preventDefault();\n  try {\n    const result = gradePlayground(JSON.parse(suiteEl.value), JSON.parse(obsEl.value));\n    outEl.textContent = JSON.stringify(result, null, 2);\n  } catch (err) {\n    outEl.textContent = String(err && err.message ? err.message : err);\n  }\n});\n`],
     [join(OUT, 'assets', 'logo.svg'), readFileSync(join(ROOT, 'assets/logo.svg'), 'utf8').replace(/\r\n/g, '\n')],
     [join(OUT, 'verify.html'), readFileSync(join(SRC, 'verify.html'), 'utf8').replace(/\r\n/g, '\n')],
     [join(OUT, 'review.html'), readFileSync(join(SRC, 'review.html'), 'utf8').replace(/\r\n/g, '\n')]
@@ -262,6 +291,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ['assets/brand/png/apple-touch-icon-180.png', 'apple-touch-icon-180.png'],
     ['assets/brand/png/github-social-preview-1280x640.png', 'github-social-preview-1280x640.png'],
     ['assets/brand/png/favicon-32.png', 'favicon-32.png'],
+    ['assets/brand/png/icon-192.png', 'icon-192.png'],
+    ['assets/brand/png/icon-512-maskable.png', 'icon-512-maskable.png'],
+    ['assets/brand/png/social-card-1200x630.png', 'social-card-1200x630.png'],
     ['assets/brand/svg/logo-horizontal-light.svg', 'logo-horizontal-light.svg'],
     ['assets/brand/svg/logo-horizontal-dark.svg', 'logo-horizontal-dark.svg']
   ];

@@ -1,0 +1,12 @@
+{
+  "name": "EvalSutra AI",
+  "short_name": "EvalSutra",
+  "start_url": "../index.html",
+  "display": "standalone",
+  "background_color": "#FDF9EF",
+  "theme_color": "#8A5300",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

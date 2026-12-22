@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-23",
+  "note": "Product facts, not a speed benchmark. Rival rows say where the other tool is stronger.",
+  "tools": [
+    { "id": "evalsutra", "name": "EvalSutra AI", "offline": true, "keyless": true, "license": "Apache-2.0", "runsLiveAgent": false, "hostedDashboard": false, "source": "package.json", "date": "2026-12-23" },
+    { "id": "promptfoo", "name": "promptfoo", "offline": false, "keyless": false, "license": "MIT", "runsLiveAgent": true, "hostedDashboard": true, "betterAt": "live prompt matrices and hosted UI", "source": "https://www.promptfoo.dev/", "date": "2026-12-23" },
+    { "id": "deepeval", "name": "DeepEval", "offline": false, "keyless": false, "license": "Apache-2.0", "runsLiveAgent": true, "hostedDashboard": true, "betterAt": "Python metrics and live model calls", "source": "https://github.com/confident-ai/deepeval", "date": "2026-12-23" },
+    { "id": "inspect", "name": "Inspect AI", "offline": false, "keyless": false, "license": "MIT", "runsLiveAgent": true, "hostedDashboard": false, "betterAt": "full eval harness that runs models", "source": "https://inspect.ai-safety-institute.org.uk/", "date": "2026-12-23" },
+    { "id": "ragas", "name": "Ragas", "offline": false, "keyless": false, "license": "Apache-2.0", "runsLiveAgent": true, "hostedDashboard": false, "betterAt": "RAG scoring with model judges", "source": "https://github.com/explodinggradients/ragas", "date": "2026-12-23" },
+    { "id": "langfuse", "name": "Langfuse", "offline": false, "keyless": false, "license": "MIT", "runsLiveAgent": false, "hostedDashboard": true, "betterAt": "hosted traces and dashboards", "source": "https://langfuse.com/", "date": "2026-12-23" },
+    { "id": "phoenix", "name": "Phoenix", "offline": false, "keyless": false, "license": "Elastic-2.0", "runsLiveAgent": false, "hostedDashboard": true, "betterAt": "observability UI", "source": "https://github.com/Arize-ai/phoenix", "date": "2026-12-23" }
+  ]
+}

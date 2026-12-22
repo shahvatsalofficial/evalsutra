@@ -1,5 +1,6 @@
 node_modules/
 artifacts/
+_site/
 es-loc-*/
 es-10k-*/
 *.log

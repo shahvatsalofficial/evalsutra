@@ -44,6 +44,10 @@ node packages/cli/evalsutra.mjs audit
 
 A clean tree prints `"verdict": "PASS"`. The audit is a self-check, not a third-party certification.
 
+## Dependabot updates
+
+Dependabot opens weekly grouped pull requests. Auto-merge runs only for `dependabot[bot]`, and only for safe patch or minor updates after required checks pass. A major update, a failed check, or a change outside manifests and workflow files waits for a person. You can still merge, rebase, or close that pull request. `@dependabot rebase` still works. Set repository variable `AUTOMERGE_ENABLED=false` to stop auto-merge.
+
 ## Pull requests
 
 - Open an issue first for behaviour changes.
