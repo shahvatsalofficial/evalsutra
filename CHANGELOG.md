@@ -11,6 +11,7 @@
 - GitHub Action runs the checked-out CLI from `GITHUB_ACTION_PATH` instead of unpinned `npx`. MCP refuses `..` path segments. Exposure coverage table marks a stack tested only when its fixture hits all three rules.
 - Dependency fixture lockfile uses patched `lodash@4.18.1`. The PyPI fixture pins `requests==2.34.2`. Gitleaks allowlists synthetic canaries under `tests/`, `fixtures/`, and `examples/`.
 - Secret scan skips clean files faster so the 10k-file check stays under 2 seconds on Windows Node 22. Git history scan sets `safe.directory` for Alpine containers. CodeQL findings in scan, intel update, and unused imports are fixed. Playbook link checks stay offline.
+- `intel update --network` downloads the signed bundle files and writes them only after the signature and checksum verify.
 - Intel footer says `1 day old` when the bundle age is one day.
 
 ## 0.5.4 (2026-12-21)

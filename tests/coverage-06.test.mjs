@@ -88,16 +88,25 @@ test('0.6 intel update copies a local bundle and refuses missing flags', async (
   const origFetch = globalThis.fetch;
   try {
     globalThis.fetch = async () => ({ ok: false, status: 503, arrayBuffer: async () => new ArrayBuffer(0) });
-    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' }), /HTTP 503/);
+    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/intel' }), /HTTP 503/);
     globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array(5_000_001).buffer });
-    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' }), /too large/);
-    globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => Buffer.from('not-a-zip') });
-    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' }), /not a zip/);
-    const zip = Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x00]);
-    globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => zip });
-    const downloaded = await updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' });
-    assert.equal(downloaded.status, 'downloaded');
-    assert.equal(downloaded.bytes, zip.length);
+    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/intel' }), /too large/);
+    const intelDir = join(root, 'intel');
+    const serve = (name, override) => {
+      const body = override ?? readFileSync(join(intelDir, name));
+      return { ok: true, arrayBuffer: async () => body };
+    };
+    globalThis.fetch = async url => {
+      const name = String(url).split('/').pop();
+      if (name === 'bundle.sig') return serve(name, Buffer.from('AAAA\n'));
+      return serve(name);
+    };
+    const badDest = mkdtempSync(join(tmpdir(), 'es-intel-badnet-'));
+    await assert.rejects(() => updateBundle({ dest: badDest, network: true, url: 'https://example.com/intel/' }), /bad signature/);
+    assert.equal(existsSync(join(badDest, 'bundle.json')), false);
+    globalThis.fetch = async url => serve(String(url).split('/').pop());
+    const downloaded = await updateBundle({ dest, network: true, url: 'https://example.com/intel/bundle.json' });
+    assert.equal(downloaded.status === 'ok' || downloaded.status === 'stale', true);
   } finally {
     globalThis.fetch = origFetch;
   }

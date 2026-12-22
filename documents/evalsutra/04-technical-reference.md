@@ -58,7 +58,7 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `uninstall --ide x --project p [--dry-run]` | remove unmodified EvalSutra files |
 | `list-skills` | print the 18 skill names |
 | `matrix` | host compatibility matrix: verified vs unknown |
-| `intel status` / `intel update` | signed bundle status; `--network` is opt-in |
+| `intel status` / `intel update` | signed bundle status; `--network` is opt-in and writes only after the downloaded signature and checksum verify |
 | `scan [path] [--history] [--baseline file] [--format json\|sarif\|text\|gitleaks\|trufflehog] [--fail-on severity]` | MCP, skill and secret review; never prints secret values |
 | `deps [--dir d]` | offline lockfile and intel match |
 | `expose --in file` | tech-stack exposure checks |
