@@ -1,0 +1,3 @@
+rabbitmq-port-open
+rabbitmq-bind-public
+rabbitmq-no-auth

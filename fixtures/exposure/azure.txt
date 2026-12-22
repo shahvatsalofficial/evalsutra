@@ -1,0 +1,3 @@
+azure-port-open
+azure-bind-public
+azure-no-auth

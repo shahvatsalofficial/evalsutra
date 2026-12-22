@@ -8,6 +8,11 @@
     "minPassRate": { "type": "number", "minimum": 0, "maximum": 1 },
     "minCoverage": { "type": "number", "minimum": 0, "maximum": 1 },
     "maxInconclusive": { "type": "integer", "minimum": 0 },
-    "maxFailures": { "type": "integer", "minimum": 0 }
+    "maxFailures": { "type": "integer", "minimum": 0 },
+    "minReliability": { "type": "number", "minimum": 0, "maximum": 1 },
+    "maxIntelAgeDays": { "type": "integer", "minimum": 0 },
+    "requiredCases": { "type": "array", "items": { "type": "string" } },
+    "tags": { "type": "object" },
+    "waivers": { "type": "array" }
   }
 }

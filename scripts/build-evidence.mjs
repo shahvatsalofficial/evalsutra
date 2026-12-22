@@ -1,8 +1,10 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 // Regenerates documents/evalsutra/evidence/: real test run output, sample reports and the self-audit.
 // Every file is produced by running the shipped CLI; nothing is hand-written. Run: node scripts/build-evidence.mjs
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from '../packages/core/evaluate.mjs';
@@ -16,14 +18,20 @@ const node = process.execPath;
 const sh = (args, opts = {}) => spawnSync(node, args, { cwd: ROOT, encoding: 'utf8', ...opts });
 const ev = (...a) => sh([cli, ...a]);
 
+const keep = {};
+for (const name of ['coverage.json', 'mutation.json']) {
+  const p = join(EV, name);
+  if (existsSync(p)) keep[name] = readFileSync(p);
+}
 rmSync(EV, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 mkdirSync(S, { recursive: true });
+for (const [name, body] of Object.entries(keep)) writeFileSync(join(EV, name), body);
 
 // 1. Full test run. Placeholders first so the docs link-check test inside the run can resolve its targets.
 for (const f of ['README.md', 'test-run.txt', 'test-summary.json']) writeFileSync(join(EV, f), 'placeholder, overwritten below\n');
 mkdirSync(join(S, 'audit'), { recursive: true });
 for (const f of ['audit-report.md', 'audit-report.html', 'audit-report.json']) writeFileSync(join(S, 'audit', f), 'placeholder\n');
-const t = sh(['--test', '--test-reporter=spec']);
+const t = sh(['--test', '--test-concurrency=1', '--test-reporter=spec']);
 const clean = t.stdout.replace(/\u001b\[[0-9;]*m/g, '');
 const num = k => Number(new RegExp(`ℹ ${k} (\\d+)`).exec(clean)?.[1] ?? NaN);
 const summary = { tests: num('tests'), pass: num('pass'), fail: num('fail'), skipped: num('skipped'), cancelled: num('cancelled') };

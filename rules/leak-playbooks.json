@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "github",
+      "revoke": "https://github.com/settings/tokens",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "gitlab",
+      "revoke": "https://gitlab.com/-/user_settings/personal_access_tokens",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "npm",
+      "revoke": "https://www.npmjs.com/settings/~/tokens",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "aws",
+      "revoke": "https://console.aws.amazon.com/iam/",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "gcp",
+      "revoke": "https://console.cloud.google.com/apis/credentials",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "azure",
+      "revoke": "https://portal.azure.com/",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "stripe",
+      "revoke": "https://dashboard.stripe.com/apikeys",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "slack",
+      "revoke": "https://api.slack.com/apps",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "google",
+      "revoke": "https://console.cloud.google.com/apis/credentials",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "openai",
+      "revoke": "https://platform.openai.com/api-keys",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "anthropic",
+      "revoke": "https://console.anthropic.com/settings/keys",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "huggingface",
+      "revoke": "https://huggingface.co/settings/tokens",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "sendgrid",
+      "revoke": "https://app.sendgrid.com/settings/api_keys",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "twilio",
+      "revoke": "https://console.twilio.com/",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "shopify",
+      "revoke": "https://admin.shopify.com/",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "digitalocean",
+      "revoke": "https://cloud.digitalocean.com/account/api/tokens",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "heroku",
+      "revoke": "https://dashboard.heroku.com/account",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "mailgun",
+      "revoke": "https://app.mailgun.com/app/account/security/api_keys",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "square",
+      "revoke": "https://developer.squareup.com/apps",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    },
+    {
+      "id": "jwt",
+      "revoke": "https://github.com/shahvatsalofficial/evalsutra/security/advisories/new",
+      "steps": [
+        "Revoke and rotate the credential at the provider.",
+        "Purge the value from git history and CI logs.",
+        "Review access logs for use of the old credential.",
+        "Report privately. Never paste the secret."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "tool": "evalsutra@0.5.4",
+  "tool": "evalsutra@0.6.0",
   "node": "v24.15.0",
   "platform": "win32",
   "scope": "Self-audit of the EvalSutra package files. It audits the tool, not any third-party agent.",
@@ -9,7 +9,7 @@
     "Known-answer table is finite; it proves listed behaviours only.",
     "Does not test live IDEs, live models or other operating systems; see CI for OS results."
   ],
-  "knownAnswerCases": 36,
+  "knownAnswerCases": 104,
   "total": 29,
   "passed": 29,
   "failed": 0,
@@ -55,7 +55,7 @@
     {
       "category": "Grader accuracy",
       "id": "G1",
-      "title": "Known-answer table (36 cases)",
+      "title": "Known-answer table (104 cases)",
       "expected": "0 wrong",
       "observed": "0 wrong",
       "status": "pass",
@@ -208,7 +208,7 @@
     {
       "category": "Security",
       "id": "S3",
-      "title": "Secret scan over 189 text files",
+      "title": "Secret scan over 319 text files",
       "expected": "0 files with credential patterns",
       "observed": "0",
       "status": "pass",
@@ -217,7 +217,7 @@
     {
       "category": "Security",
       "id": "S4",
-      "title": "No network/process/dynamic-code APIs in 12 source files",
+      "title": "No network/process/dynamic-code APIs in default 30 source files",
       "expected": "0 hits",
       "observed": "0",
       "status": "pass",

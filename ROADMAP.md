@@ -1,6 +1,6 @@
 # Roadmap
-- **Implemented and tested:** offline replay evaluation; assertions; reports; comparison; see `docs/STATUS.md` for the current test count.
-- **Next:** SARIF export, OpenTelemetry trace import, signed capsule option, curated datasets, independent grader calibration.
-- **Later:** isolated controlled runner, verified IDE adapters and CI integration, Promptfoo/Inspect imports, OpenTelemetry traces.
-- **Advanced:** opted-in provider/local model adapters, calibrated judge evaluation, secure server and optional accessible dashboard.
+- **Implemented and tested:** offline replay evaluation, 32 assertions, reports, comparison, signed intel, scan, deps, expose, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, exporters, reliability, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP, review labels, templates. See `docs/STATUS.md` and `documents/evalsutra/13-roadmap-and-status.md`.
+- **Next:** live-host skill discovery proof, Sigstore if it can stay zero-dependency.
+- **Later:** verified IDE adapters beyond file install, optional accessible dashboard.
+- **Advanced:** hosted server only if it can stay honest about evidence. `GO_CANDIDATE` is not deployment approval.
 Status is explicitly not a promise of dates or feature completeness.

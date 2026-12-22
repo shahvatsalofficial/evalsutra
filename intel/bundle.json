@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "bundleDate": "2026-12-21",
+  "expiresAt": "2027-06-21",
+  "records": [
+    {
+      "id": "MAL-EVALSUTRA-0001",
+      "ecosystem": "npm",
+      "name": "evil-evalsutra-fixture",
+      "version": "1.0.0",
+      "severity": "critical",
+      "kev": false,
+      "epss": 0.91,
+      "fixed": null,
+      "source": "fixture",
+      "license": "CC0-1.0",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "CVE-2025-49596",
+      "ecosystem": "mcp",
+      "name": "mcp-inspector",
+      "version": "0.14.0",
+      "severity": "critical",
+      "kev": false,
+      "epss": 0.44,
+      "fixed": "0.14.1",
+      "source": "fixture",
+      "license": "CC0-1.0",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "EOL-NODE-20",
+      "ecosystem": "runtime",
+      "name": "nodejs",
+      "version": "20",
+      "severity": "high",
+      "kev": false,
+      "epss": null,
+      "fixed": "22",
+      "eol": "2026-04-30",
+      "source": "fixture",
+      "license": "CC0-1.0",
+      "date": "2026-12-21"
+    },
+    {
+      "id": "GHSA-EVALSUTRA-DEMO",
+      "ecosystem": "npm",
+      "name": "lodash",
+      "version": "4.17.20",
+      "severity": "high",
+      "kev": false,
+      "epss": 0.12,
+      "fixed": "4.17.21",
+      "source": "fixture",
+      "license": "CC0-1.0",
+      "date": "2026-12-21"
+    }
+  ]
+}

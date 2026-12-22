@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync, realpathSync, lstatSync, rmSync, rmdirSync } from 'node:fs';
 import { join, resolve, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';

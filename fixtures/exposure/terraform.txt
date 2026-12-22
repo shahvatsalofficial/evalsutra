@@ -1,0 +1,3 @@
+terraform-port-open
+terraform-bind-public
+terraform-no-auth

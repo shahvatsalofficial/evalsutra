@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
-const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence']);
+const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence', 'consent', 'lock', 'history', 'sandbox', 'network', 'require-signature', 'security', 'verify-own']);
 
 export function parseArgv(argv) {
   const flags = Object.create(null);
@@ -49,10 +49,10 @@ function levenshtein(a, b) {
 
 export const COMMAND_FLAGS = {
   demo: ['bad', 'out', 'help', 'json'],
-  doctor: ['json', 'help'],
-  init: ['dir', 'help'],
+  doctor: ['json', 'help', 'sandbox'],
+  init: ['dir', 'help', 'security', 'template'],
   validate: ['suite', 'kind', 'in', 'help', 'json'],
-  run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json'],
+  run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json', 'consent', 'timeout'],
   compare: ['baseline', 'candidate', 'out', 'report', 'allow-lost-evidence', 'help', 'json'],
   report: ['in', 'format', 'help'],
   gate: ['report', 'policy', 'help', 'json'],
@@ -64,7 +64,24 @@ export const COMMAND_FLAGS = {
   trace: ['input', 'forbid', 'allow', 'help', 'json'],
   repro: ['suite', 'observations', 'report', 'out', 'expect-digest', 'help', 'json'],
   'verify-report': ['in', 'help', 'json'],
-  'pass-at-k': ['n', 'c', 'k', 'help', 'json']
+  'pass-at-k': ['n', 'c', 'k', 'help', 'json'],
+  intel: ['dir', 'from', 'out', 'url', 'network', 'help', 'json'],
+  scan: ['path', 'lock', 'format', 'fail-on', 'help', 'json', 'history', 'baseline', 'verify-own', 'consent'],
+  deps: ['dir', 'help', 'json'],
+  expose: ['in', 'help', 'json'],
+  import: ['source', 'in', 'out', 'help', 'json'],
+  export: ['in', 'format', 'help', 'json'],
+  sign: ['in', 'key', 'out', 'help', 'json'],
+  verify: ['in', 'sig', 'pub', 'require-signature', 'help', 'json'],
+  map: ['standard', 'help', 'json'],
+  pack: ['report', 'out', 'help', 'json'],
+  leak: ['provider', 'help', 'json'],
+  case: ['trace', 'id', 'out', 'help', 'json'],
+  baseline: ['dir', 'report', 'help', 'json'],
+  judge: ['in', 'help', 'json'],
+  review: ['in', 'help', 'json'],
+  migrate: ['in', 'out', 'help', 'json'],
+  mcp: ['help']
 };
 
 export function checkFlags(command, flags) {

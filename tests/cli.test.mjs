@@ -9,7 +9,7 @@ const cli=join(root,'packages/cli/evalsutra.mjs');
 function run(...args){return spawnSync(process.execPath,[cli,...args],{encoding:'utf8',cwd:root});}
 test('doctor advertises offline replay, not live execution',()=>{
  const p=run('doctor');assert.equal(p.status,0);const o=JSON.parse(p.stdout);
- assert.equal(o.offlineReplay,true);assert.equal(o.liveAgentExecution,false);
+ assert.equal(o.offlineReplay,true);assert.equal(o.liveAgentExecution,'opt-in');
 });
 test('CLI run writes attributable reports',()=>{
  const out=mkdtempSync(join(tmpdir(),'evalsutra-reports-'));

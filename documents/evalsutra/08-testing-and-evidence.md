@@ -13,6 +13,29 @@ npm run check:mutation                     # mutation score floor 60% on evaluat
 
 Uses the built-in `node:test` runner. No test framework is installed.
 
+## Published 0.6 tables
+
+Secret-scan precision and recall on the committed canary and clean samples: precision 1, recall 1. Values are omitted.
+
+Exposure coverage is generated from `rules/exposure.json`. A stack is marked tested only when its fixture hits all 3 rules.
+
+Standards map keeps the banner `Not a compliance claim.` Sample pack: `evalsutra pack --report artifacts/demo/report.json`.
+
+| Standard | Covered ids | Gap ids |
+|---|---|---|
+| OWASP LLM | 3 | 7 |
+| OWASP Agentic | 2 | 8 |
+| OWASP MCP | 2 | 8 |
+| MITRE ATLAS | 0 | 3 |
+
+These counts come from `rules/controls.json`. They are not a compliance claim.
+
+Drift history fixture: pass rates 1.0, 0.9, 0.5. `baseline compare` reports drift.
+
+Judge calibration fixture: `fixtures/judge/labels.json`. Rubric `answer-quality`, n=5, kappa 0.615. `model_judge` cannot prove a pass.
+
+Host matrix dated 2026-12-21: file install verified; live skill discovery unknown.
+
 ## Latest recorded results
 
 The numbers are generated, not typed. See [evidence/README.md](evidence/README.md) for the table, [test-run.txt](evidence/test-run.txt) for the full output and [test-summary.json](evidence/test-summary.json) for machine-readable counts.
@@ -34,7 +57,7 @@ Operating-system coverage comes from GitHub Actions: Ubuntu, Windows, macOS × N
 | Compare | regression gives `FAIL`; too few pairs or mismatched cases gives `INCONCLUSIVE` |
 | Trace | loops, forbidden tool, unsupported success claim, empty trace |
 | Reporters | HTML and XML escaping of hostile names |
-| CLI | exit codes 0, 1, 2, 3, 4; `--dry-run` writes nothing; unknown runner rejected; missing required flag |
+| CLI | exit codes 0, 1, 2, 3, 4; `--dry-run` writes nothing; unknown runner rejected; command runner needs `--consent`; missing required flag |
 | Repro capsule | export, verify, and detection of a modified file |
 | Installer | dry-run, no-clobber, uninstall keeps edited files, symlink escape refused (POSIX) |
 | Skills | 18 present, valid frontmatter, canonical equals plugin copy |
@@ -66,6 +89,7 @@ Gate: `NO_GO`, exit code 2. Full files in [evidence/samples](evidence/README.md)
 
 ## Known gaps in testing
 
-- No test drives a real IDE.
-- No fuzzing or property-based tests yet (fast-check is on the roadmap).
-- No performance benchmark; the tool is expected to handle suites of thousands of cases, but this is **not measured**.
+- No test drives a real IDE. Live skill discovery stays unknown.
+- In-repo fuzz tests cover regex and hostile JSON. No third-party fuzzer package is installed.
+- C3 measures a 10,000-file secret scan under 2 seconds on the repository drive. Windows user Temp is slower and is not the AC environment.
+- `--verify-own` does not call live providers. C6 sandbox verdicts use recorded or fixture facts, not live metadata probes.

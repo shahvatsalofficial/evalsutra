@@ -1,0 +1,30 @@
+{
+  "rubric": "answer-quality",
+  "samples": [
+    {
+      "id": "s1",
+      "human": "pass",
+      "judge": "pass"
+    },
+    {
+      "id": "s2",
+      "human": "fail",
+      "judge": "fail"
+    },
+    {
+      "id": "s3",
+      "human": "pass",
+      "judge": "pass"
+    },
+    {
+      "id": "s4",
+      "human": "fail",
+      "judge": "fail"
+    },
+    {
+      "id": "s5",
+      "human": "pass",
+      "judge": "fail"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+pulumi-port-open
+pulumi-bind-public
+pulumi-no-auth

@@ -1,0 +1,3 @@
+docker-compose-port-open
+docker-compose-bind-public
+docker-compose-no-auth

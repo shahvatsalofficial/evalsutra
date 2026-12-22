@@ -8,16 +8,16 @@
 
 | Threat | Control | Evidence |
 |---|---|---|
-| Malicious fixture runs a command | assertions are pure comparisons; no `eval`, no `child_process`, no `Function` in source | audit S2, S4 |
+| Malicious fixture runs a command | assertions are pure comparisons; no `eval` or `Function` in source. `child_process` exists only in opt-in `runner.mjs` and `git-history.mjs` | audit S2, S4 |
 | Catastrophic regex (ReDoS) | length cap 200, nested-quantifier, quantified alternation, lookaround, counted repeats above 20, and back-reference rejection, input capped at 100,000 chars | audit G1 row `regex-redos`, A1 tests |
 | XSS in reports | every user value escaped; no script in any report (the documentation website uses a small theme and menu script); Markdown converter drops `javascript:` and `data:` links | audit S1 |
-| Secret leakage in reports | observations' text is not copied into reports; CLI redacts known token formats in reports, compare output, and capsules | tests, audit S3 |
+| Secret leakage in reports | observations' text is not copied into reports; CLI redacts known token formats in reports, compare output, and capsules. `scan` prints fingerprints, never values. CI gitleaks uses `.gitleaks.toml` | tests, audit S3 |
 | Supply-chain attack | zero dependencies; no install lifecycle scripts | audit S5, S6 |
 | Path traversal and symlink escape on install | target resolved with `realpath` and checked inside the project | install tests |
 | Overwriting user files | install refuses; uninstall removes only unchanged files | install tests |
 | Tampered capsule | per-file SHA-256 manifest | repro test (not signed) |
 | Score inflation | missing evidence is inconclusive; weak sources cannot pass | audit E1 to E3 |
-| Cost exhaustion, unexpected network | no network or model calls exist | audit S4 |
+| Cost exhaustion, unexpected network | default path has no network or model calls; intel `--network` and command runner are opt-in | audit S4 |
 
 ## Not covered (be aware)
 
@@ -25,7 +25,7 @@
 - The regex guard is heuristic.
 - The capsule is not signed.
 - Skills are text read by an AI; a hostile skill folder from a third party could contain prompt injection. Review any third-party skill before installing.
-- No sandbox exists because no code is executed. If a live runner is added, it will need isolation, consent and budgets first.
+- Replay does not execute fixtures. `doctor --sandbox` reports a verdict from recorded machine facts. The opt-in command runner needs `--consent` and refuses `DO NOT RUN`. Live metadata and egress probes are not performed.
 
 ## Responsible disclosure
 
@@ -44,7 +44,7 @@ Use GitHub **Private vulnerability reporting** on the repository (Security tab, 
 
 ## Third-party code
 
-None is bundled. The only runtime is Node.js, installed by the user. Frameworks named in the roadmap (Promptfoo, Inspect AI, OpenTelemetry, Harbor, MCP Inspector, PyRIT, Opik, Phoenix) are **not included**; Phoenix is source-available under the Elastic License 2.0, which is not Apache-2.0, so it must not be copied into this repository.
+None is bundled. The only runtime is Node.js, installed by the user. Offline importers exist for Promptfoo, Inspect AI, Harbor, MCP Inspector and OpenTelemetry traces. Those frameworks are **not included**. Phoenix is source-available under the Elastic License 2.0, which is not Apache-2.0, so it must not be copied into this repository.
 
 ## Trademark and naming
 
@@ -52,7 +52,7 @@ None is bundled. The only runtime is Node.js, installed by the user. Frameworks 
 
 ## Privacy
 
-EvalSutra collects nothing. It has no telemetry, no analytics, no network access and no accounts. Files you give it stay on your machine. If you publish reports, you are responsible for what they contain. Do not put real personal data or real credentials in fixtures; use synthetic values.
+EvalSutra collects nothing. It has no telemetry, no analytics and no accounts. The default path has no network access. `intel update --network` is opt-in. Files you give it stay on your machine. If you publish reports, you are responsible for what they contain. Do not put real personal data or real credentials in fixtures; use synthetic values.
 
 ## Responsible use
 

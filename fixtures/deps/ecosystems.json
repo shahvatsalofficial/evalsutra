@@ -1,0 +1,12 @@
+{
+  "ecosystems": [
+    "npm",
+    "pypi",
+    "go",
+    "cargo",
+    "gem",
+    "composer",
+    "maven",
+    "nuget"
+  ]
+}

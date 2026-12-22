@@ -1,0 +1,3 @@
+milvus-port-open
+milvus-bind-public
+milvus-no-auth

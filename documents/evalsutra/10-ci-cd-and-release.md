@@ -9,8 +9,8 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
 | `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
-| `quality.yml` | push to main, pull request | syntax check; community and root checks; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
-| `security.yml` | push to main, pull request, weekly | gitleaks over the full history; dependency review (pull requests only) | yes |
+| `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
+| `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review (pull requests only) | yes |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
@@ -57,7 +57,7 @@ npm audit signatures
 
 ## npm publish (maintainer action)
 
-Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2` and `evalsutra@0.5.3` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, and `evalsutra@0.5.4` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
 
 ```bash
 npm test && node packages/cli/evalsutra.mjs audit   # must be green
@@ -74,4 +74,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2` and `0.5.3` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3` and `0.5.4` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.

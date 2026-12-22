@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 import { readFileSync } from 'node:fs';
-import { wilson } from './stats.mjs';
+import { wilson, passAtK, passHatK, trialsNeeded } from './stats.mjs';
 import { digest } from './security.mjs';
+import { EXTRA_ASSERTIONS, evaluateExtra } from './assertions.mjs';
+import { loadBundle } from './intel.mjs';
 
 export const SCORING_VERSION = 'scoring-v3';
 export const SOURCE_TYPES = ['actual_run', 'imported_trace', 'human_label', 'test_fixture', 'model_judge', 'unverified_claim'];
@@ -10,7 +12,7 @@ export const SOURCE_TYPES = ['actual_run', 'imported_trace', 'human_label', 'tes
 const WEAK_SOURCES = new Set(['model_judge', 'unverified_claim', 'unspecified']);
 const TEXT = ['equals', 'normalized_equals', 'contains', 'not_contains', 'regex', 'json_has_keys'];
 const TOOLS = ['required_tools', 'forbidden_tools', 'tool_order'];
-export const ASSERTION_TYPES = [...TEXT, ...TOOLS, 'max_steps', 'max_latency_ms'];
+export const ASSERTION_TYPES = [...TEXT, ...TOOLS, 'max_steps', 'max_latency_ms', ...EXTRA_ASSERTIONS];
 export const MAX_JSON_BYTES = 2_000_000;
 export const MAX_JSON_DEPTH = 32;
 
@@ -102,7 +104,7 @@ export function validateSuite(suite) {
       if (!isPlainObject(a) || !ASSERTION_TYPES.includes(a.type)) { errors.push(`case ${item.id}: unknown assertion type ${a?.type}`); continue; }
       if (a.weight !== undefined && (!Number.isFinite(a.weight) || a.weight <= 0)) errors.push(`case ${item.id}: assertion weight must be >0`);
       if (['equals', 'normalized_equals', 'contains', 'not_contains'].includes(a.type) && typeof a.value !== 'string') errors.push(`case ${item.id}: ${a.type} needs string value`);
-      if (a.type === 'regex' && unsafeRegex(a.value)) errors.push(`case ${item.id}: regex missing, too long (>200) or unsafe`);
+      if ((a.type === 'regex' || a.type === 'not_regex') && unsafeRegex(a.value)) errors.push(`case ${item.id}: regex missing, too long (>200) or unsafe`);
       if (a.type === 'json_has_keys' && (!Array.isArray(a.keys) || !a.keys.length || !a.keys.every(k => typeof k === 'string'))) errors.push(`case ${item.id}: json_has_keys needs string keys array`);
       if (TOOLS.includes(a.type) && (!Array.isArray(a.tools) || !a.tools.every(t => typeof t === 'string'))) errors.push(`case ${item.id}: ${a.type} needs string tools array`);
       if (['max_steps', 'max_latency_ms'].includes(a.type) && (!Number.isFinite(a.value) || a.value < 0)) errors.push(`case ${item.id}: ${a.type} needs numeric value >=0`);
@@ -175,6 +177,7 @@ export function evaluateAssertion(assertion, observation) {
     if (!Number.isFinite(observation.latencyMs) || observation.latencyMs < 0) return unknown('LATENCY_MISSING', 'latencyMs missing');
     return ok(observation.latencyMs <= assertion.value, 'Recorded latency compared to threshold');
   }
+  if (EXTRA_ASSERTIONS.includes(assertion.type)) return evaluateExtra(assertion, observation);
   return mk('not_supported', 'UNSUPPORTED_ASSERTION', 'Unsupported assertion');
 }
 
@@ -199,12 +202,18 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
   for (const item of suite.cases) {
     const obs = Object.hasOwn(observations.cases, item.id) ? observations.cases[item.id] : undefined;
     if (item.skip === true) { all.push({ id: item.id, title: item.title ?? item.id, status: 'skipped', critical: item.critical === true, sourceType: null, tags: item.tags ?? [], assertions: [] }); continue; }
+    const trialObs = Array.isArray(obs?.trials) && obs.trials.length ? { ...obs, ...obs.trials[0], sourceType: obs.sourceType } : obs;
     const sourceType = SOURCE_TYPES.includes(obs?.sourceType) ? obs.sourceType : (obs ? 'unspecified' : null);
     const details = (Array.isArray(item.assertions) ? item.assertions : []).map(a => {
-      let r = evaluateAssertion(a, obs);
+      let r = evaluateAssertion(a, trialObs);
       if (r.status === 'pass' && WEAK_SOURCES.has(sourceType)) r = { status: 'inconclusive', reason: 'WEAK_SOURCE', detail: `${sourceType} cannot prove a pass` };
       return { type: a.type, status: r.status, reason: r.reason, detail: r.detail, weight: a.weight ?? 1 };
     });
+    if (Array.isArray(obs?.trials) && obs.trials.length) {
+      const outcomes = obs.trials.map(t => caseStatus((item.assertions ?? []).map(a => evaluateAssertion(a, { ...obs, ...t }).status)));
+      const n = outcomes.length, c = outcomes.filter(s => s === 'pass').length;
+      details.reliability = { n, c, passAt1: passAtK(n, c, 1), passHat1: passHatK(n, c, 1), flaky: c > 0 && c < n, wilson: wilson(c, n) };
+    }
     const waiver = waiverState(suite, item.id, now);
     for (const d of details) {
       totalWeight += d.weight;
@@ -213,7 +222,7 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
       if (d.status === 'pass' || d.status === 'fail') rateScored += d.weight;
       if (d.status === 'pass') ratePassing += d.weight;
     }
-    all.push({ id: item.id, title: item.title ?? item.id, status: caseStatus(details.map(d => d.status)), critical: item.critical === true, sourceType, tags: item.tags ?? [], assertions: details, waiver });
+    all.push({ id: item.id, title: item.title ?? item.id, status: caseStatus(details.filter(d => d && d.status).map(d => d.status)), critical: item.critical === true, sourceType, tags: item.tags ?? [], assertions: details.filter(d => d && d.status), waiver, reliability: details.reliability ?? null });
   }
   const count = s => all.filter(x => x.status === s).length;
   const scoredCases = count('pass') + count('fail');
@@ -232,6 +241,11 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
   if (critFail) reasons.push('critical case failed');
   if (gate.maxFailures !== undefined && activeFails > gate.maxFailures) reasons.push(`failures ${activeFails} exceed maxFailures ${gate.maxFailures}`);
   if (passRate !== null && passRate < minPass) reasons.push(`passRate ${passRate} < minPassRate ${minPass}`);
+  const flaky = all.filter(x => x.reliability?.flaky);
+  const reliability = all.filter(x => x.reliability).length ? all.filter(x => x.reliability && !x.reliability.flaky && x.status === 'pass').length / all.filter(x => x.reliability).length : null;
+  if (gate.minReliability !== undefined && (reliability === null || reliability < gate.minReliability)) reasons.push(`reliability below ${gate.minReliability}`);
+  const costUsd = Object.values(observations.cases).reduce((s, o) => s + (Number(o?.costUsd) || 0), 0);
+  if (gate.maxCostUsd !== undefined && costUsd > gate.maxCostUsd) reasons.push(`costUsd ${costUsd} exceed maxCostUsd ${gate.maxCostUsd}`);
   if (expiredWaiver) reasons.push('waiver expired');
   if (gate.tags) {
     for (const [tag, rule] of Object.entries(gate.tags)) {
@@ -252,12 +266,16 @@ export function evaluateSuite(suite, observations, provenance = {}, { now = Date
   return {
     schemaVersion: 2, kind: 'offline-replay-evaluation', scoringVersion: SCORING_VERSION, suite: suite.name,
     recordedAt: observations.recordedAt ?? null, provenance,
-    warning: 'Evaluates supplied observations only; no target agent was executed by EvalSutra.',
+    warning: provenance.liveRun ? 'Live runner executed a command in a temporary folder. GO_CANDIDATE is not deployment approval.' : 'Evaluates supplied observations only; no target agent was executed by EvalSutra.',
+    intel: loadBundle().footer,
     metrics: {
       caseCount: all.length, passed: count('pass'), failed: count('fail'), inconclusive: count('inconclusive'),
       errors: count('error'), skipped: count('skipped'), notSupported: count('not_supported'),
       criticalFailures: all.filter(x => x.critical && x.status === 'fail' && x.waiver !== 'active').length,
-      coverage, passRate,
+      coverage, passRate, reliability, flaky: flaky.map(x => x.id),
+      trialsNeeded: trialsNeeded(0.1),
+      costUsd,
+      budgetStatus: gate.maxCostUsd === undefined ? 'not_set' : (costUsd <= gate.maxCostUsd ? 'within' : 'over'),
       caseLevel: { scored: scoredCases, passRateCI95: wilson(count('pass'), scoredCases) }
     },
     thresholds: { minPassRate: minPass, minCoverage: minCover, maxFailures: gate.maxFailures ?? null },
@@ -343,7 +361,7 @@ export function mdEscape(s) {
 export function makeMarkdown(r) {
   const ci = r.metrics.caseLevel?.passRateCI95;
   const rows = r.cases.map(c => `| ${mdEscape(c.id)} | ${mdEscape(c.status)} | ${c.critical ? 'yes' : 'no'} | ${mdEscape(c.sourceType ?? 'none')} |`).join('\n');
-  return `# EvalSutra evaluation report\n\nSuite: **${mdEscape(r.suite)}**  \nMode: **offline replay**  \nScoring: **${mdEscape(r.scoringVersion ?? 'scoring-v1')}**  \nGate: **${mdEscape(r.releaseGate)}**  \nReason: **${mdEscape(r.gateReason ?? '')}**  \nPass rate (scored assertions only): **${pct(r.metrics.passRate)}**  \nEvidence coverage: **${pct(r.metrics.coverage)}**  \n${ci ? `Case-level pass rate 95% Wilson CI: **${pct(ci[0])} – ${pct(ci[1])}** (n=${r.metrics.caseLevel.scored})  \n` : ''}\n> ${mdEscape(r.warning)}\n\n| Case | Result | Critical | Evidence source |\n|---|---|---|---|\n${rows}\n\nA GO_CANDIDATE is not a release authorization. Human review remains required.\n`;
+  return `# EvalSutra evaluation report\n\nSuite: **${mdEscape(r.suite)}**  \nMode: **offline replay**  \nScoring: **${mdEscape(r.scoringVersion ?? 'scoring-v1')}**  \nGate: **${mdEscape(r.releaseGate)}**  \nReason: **${mdEscape(r.gateReason ?? '')}**  \nPass rate (scored assertions only): **${pct(r.metrics.passRate)}**  \nEvidence coverage: **${pct(r.metrics.coverage)}**  \n${ci ? `Case-level pass rate 95% Wilson CI: **${pct(ci[0])} – ${pct(ci[1])}** (n=${r.metrics.caseLevel.scored})  \n` : ''}${r.metrics.costUsd !== undefined ? `Cost per pass: **${r.metrics.passed ? (r.metrics.costUsd / r.metrics.passed).toFixed(4) : 'not measured'}**  \n` : ''}${r.intel ? `${mdEscape(r.intel)}  \n` : ''}\n> ${mdEscape(r.warning)}\n\n| Case | Result | Critical | Evidence source |\n|---|---|---|---|\n${rows}\n\nA GO_CANDIDATE is not a release authorization. Human review remains required.\n`;
 }
 
 export function makeCompareMarkdown(c) {

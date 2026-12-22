@@ -1,0 +1,10 @@
+{
+  "platform": "darwin",
+  "container": false,
+  "credentialStores": [
+    ".ssh"
+  ],
+  "egress": true,
+  "metadata": false,
+  "githubRunner": false
+}

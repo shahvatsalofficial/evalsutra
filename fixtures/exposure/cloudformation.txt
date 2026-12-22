@@ -1,0 +1,3 @@
+cloudformation-port-open
+cloudformation-bind-public
+cloudformation-no-auth

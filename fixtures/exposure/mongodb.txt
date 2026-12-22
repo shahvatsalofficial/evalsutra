@@ -1,0 +1,3 @@
+mongodb-port-open
+mongodb-bind-public
+mongodb-no-auth

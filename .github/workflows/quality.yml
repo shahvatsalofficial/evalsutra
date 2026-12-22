@@ -25,6 +25,9 @@ jobs:
       - run: node scripts/check-community.mjs
       - run: node scripts/check-root.mjs
       - run: node scripts/check-release.mjs
+      - run: node scripts/check-types.mjs
+      - run: node scripts/check-playbook-links.mjs --offline
+      - run: node scripts/pre-commit.mjs
       - name: Install the packed tarball in a clean folder and run it
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
@@ -45,7 +48,7 @@ jobs:
   coverage:
     name: Coverage floor
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -79,7 +82,7 @@ jobs:
   alpine:
     name: Alpine Node 22
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     container: node:22-alpine
     steps:
       - run: apk add --no-cache git

@@ -8,11 +8,12 @@
     "source": "supplied local JSON observations",
     "suiteDigest": "0294091e9fbba23c63d11d4c3b37f30126471c5f6f5f382760a6f39acb0b64fe",
     "observationsDigest": "c69a7a0788ab8499bdbbf71082aa1208c158cfa9e9ea2eb7f10712f0804d925b",
-    "tool": "evalsutra@0.5.4",
+    "tool": "evalsutra@0.6.0",
     "node": "v24.15.0",
     "platform": "win32"
   },
   "warning": "Evaluates supplied observations only; no target agent was executed by EvalSutra.",
+  "intel": "intel bundle 2026-12-21, 1 day old",
   "metrics": {
     "caseCount": 6,
     "passed": 6,
@@ -24,6 +25,11 @@
     "criticalFailures": 0,
     "coverage": 1,
     "passRate": 1,
+    "reliability": null,
+    "flaky": [],
+    "trialsNeeded": 97,
+    "costUsd": 0,
+    "budgetStatus": "not_set",
     "caseLevel": {
       "scored": 6,
       "passRateCI95": [
@@ -56,7 +62,8 @@
           "weight": 3
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "json-contract",
@@ -74,7 +81,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "version-format",
@@ -92,7 +100,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "tool-order",
@@ -117,7 +126,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "forbidden-tool",
@@ -142,7 +152,8 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     },
     {
       "id": "latency",
@@ -160,8 +171,9 @@
           "weight": 1
         }
       ],
-      "waiver": "none"
+      "waiver": "none",
+      "reliability": null
     }
   ],
-  "reportDigest": "4d11fa5ecfd8fdb6c314487974258959da4fee911a957aee61a4b99852515081"
+  "reportDigest": "197e81caeb484bbbe99186f0193fcfc6af463c0a79bc0eeaf18c7d693de9c39a"
 }

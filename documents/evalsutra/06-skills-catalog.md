@@ -4,7 +4,7 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 
 ## The 18 skills and the CLI support behind each
 
-| Skill | Purpose | CLI support in v0.3 |
+| Skill | Purpose | CLI support in v0.6.0 |
 |---|---|---|
 | `evalsutra-prime` | Plan scoped evaluations, coordinate specialists, deliver a conservative gate | `run`, `gate`, `report`, `matrix` |
 | `evalsutra-bench` | Build controlled suites, version fixtures, validate ground truth | `init`, `validate` |
@@ -15,15 +15,15 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 | `evalsutra-robust` | Interruption, timeout, retry and recovery evidence | `run` (max_latency_ms, max_steps), `trace analyze` |
 | `evalsutra-drift` | Controlled baseline vs candidate regression | `compare` |
 | `evalsutra-port` | Report verified capabilities across IDE, OS and runners | `matrix`, `install --dry-run` |
-| `evalsutra-judge` | Rubrics and optional LLM-grader bias checks; never passes unsupported findings | none (weak sources cannot pass) |
-| `evalsutra-cost` | Tokens, latency, throughput with units and unknowns | `run` (latency only; token cost not implemented) |
+| `evalsutra-judge` | Rubrics and optional LLM-grader bias checks; never passes unsupported findings | `judge` (calibration; weak sources cannot pass) |
+| `evalsutra-cost` | Tokens, latency, throughput with units and unknowns | `run` (`max_latency_ms`, `max_tokens`, `max_cost_usd`) |
 | `evalsutra-data` | Fixture provenance, privacy, licence, leakage | `repro export/verify`, `validate` |
 | `evalsutra-arena` | Fair paired comparisons, no universal rankings | `compare` |
 | `evalsutra-explain` | Root cause with evidence pointers and confidence | `report`, `trace analyze` |
 | `evalsutra-audit` | Grader validity, repeatability, gaming risk | `audit`, `repro verify`, `validate` |
 | `evalsutra-verify` | Independently re-run checks and gates | `run`, `gate`, `repro verify` |
 | `evalsutra-report` | Turn results into accessible reports without changing facts | `report --format md\|html\|junit` |
-| `evalsutra-pluginwatch` | Static review of third-party plugin manifests and permissions | none (manual checklist; `audit-plugin` not implemented) |
+| `evalsutra-pluginwatch` | Static review of third-party plugin manifests and permissions | `scan` |
 
 ## What every skill states
 

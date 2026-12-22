@@ -12,16 +12,18 @@ import { toHtml, toJunit, toCompareHtml } from '../reporters/index.mjs';
 import { passAtK } from '../core/stats.mjs';
 import { install, uninstall, listSkills, ROOT, IDE_DIRS } from './install.mjs';
 import { parseArgv, checkFlags, requireFlag } from './args.mjs';
+import { handleMore, doctorSandbox, copyTemplate, applyPolicy } from './more.mjs';
+import { scanPath } from '../core/secretscan.mjs';
 
 export const VERSION = readJson(join(ROOT, 'package.json')).version;
 // Exit codes: 0 ok, 1 usage/runtime error, 2 NO_GO/regression/FAIL, 3 REVIEW/INCONCLUSIVE, 4 invalid evidence.
 const HELP = {
-  _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n  verify-report | pass-at-k\n\nRun "evalsutra <command> --help". Global: --json`,
+  _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n  verify-report | pass-at-k | intel | scan | deps | expose | import | export\n  sign | verify | map | pack | leak | case | baseline | judge | review | migrate | mcp\n\nRun "evalsutra <command> --help". Global: --json`,
   demo: 'demo [--bad] [--out dir]  Run the bundled demo suite on bundled synthetic observations (works from any folder). --bad uses failing evidence (exit 2).',
-  doctor: 'doctor [--json]  Print environment and capability facts.',
-  init: 'init [--dir path]  Write a starter suite and observations (never overwrites).',
+  doctor: 'doctor [--json] [--sandbox]  Print environment and capability facts. --sandbox prints a sandbox verdict.',
+  init: 'init [--dir path] [--security] [--template name]  Write a starter suite and observations (never overwrites).',
   validate: 'validate --suite path | validate --kind suite|observations|trace|report|capsule|policy --in path',
-  run: 'run --suite path --observations path --out dir [--runner replay] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Only the replay runner exists. --suite and --observations are required.',
+  run: 'run --suite path --observations path --out dir [--runner replay|command] [--consent] [--dry-run]\n  Writes report.json/.md/.html and junit.xml. Replay is the default. --runner command needs --consent. --suite and --observations are required.',
   compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html] [--allow-lost-evidence]',
   report: 'report --in report.json --format md|html|junit',
   gate: 'gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest.',
@@ -33,7 +35,24 @@ const HELP = {
   trace: 'trace analyze --input trace.json [--forbid a,b] [--allow a,b]',
   repro: 'repro export --suite s --observations o --report r --out dir | repro verify dir [--expect-digest hex]',
   'verify-report': 'verify-report --in report.json  Recompute reportDigest and derived metrics. Exit 4 on mismatch.',
-  'pass-at-k': 'pass-at-k --n trials --c correct --k k  Unbiased pass@k estimator.'
+  'pass-at-k': 'pass-at-k --n trials --c correct --k k  Unbiased pass@k estimator.',
+  intel: 'intel status [--dir d] | intel update --from d --out d  Offline bundle status. update copies a local signed bundle; --network is opt-in.',
+  scan: 'scan [path] [--lock] [--history] [--baseline file] [--format json|sarif|text|gitleaks|trufflehog] [--fail-on severity]  Static MCP/skill/secret review. Never prints secret values.',
+  deps: 'deps [--dir d]  Offline lockfile and intel match for the project under test.',
+  expose: 'expose --in file  Tech-stack exposure checks from the rule pack.',
+  import: 'import <source> --in file [--out file]  Import a recorded trace as imported_trace.',
+  export: 'export --in report.json --format sarif|otlp|summary|comment|prometheus',
+  sign: 'sign --in file --key private.pem [--out file]  Ed25519 signature over canonical JSON.',
+  verify: 'verify --in file --sig file --pub pubkey.pem  Offline signature check.',
+  map: 'map --standard owasp-agentic|owasp-llm|owasp-mcp|mitre-atlas',
+  pack: 'pack --report report.json [--out dir]  Evidence pack. Not a compliance claim.',
+  leak: 'leak plan <provider> | leak report  Private leak response. Never posts.',
+  case: 'case from-trace --trace file --id kebab-id [--out file]  Propose a regression case. Never overwrites.',
+  baseline: 'baseline save|list|compare [--dir d] [--report r]',
+  judge: 'judge [--in labels.json]  Calibration report. model_judge cannot prove a pass.',
+  review: 'review --in labels.json  Export human labels with a digest.',
+  migrate: 'migrate --in file [--out file]  Migrate a schemaVersion 1 document.',
+  mcp: 'mcp  Read-only MCP stdio server.'
 };
 
 const raw = process.argv.slice(2);
@@ -81,13 +100,17 @@ try {
     else if (flagErrors.length) fail(flagErrors.join('\n'), 1);
     else if (flag('help') && HELP[command]) console.log(HELP[command]);
     else if (command === 'doctor') {
-      out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: false, networkCalls: false, skills: listSkills().length });
+      if (flag('sandbox')) out(doctorSandbox());
+      else out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: 'opt-in', networkCalls: 'opt-in intel update only', skills: listSkills().length });
     } else if (command === 'init') {
       const dir = resolve(arg('dir', '.'));
-      const pairs = [['suite.json', 'suites/demo.json'], ['observations.json', 'examples/demo-observations.json']];
-      for (const [name] of pairs) if (existsSync(join(dir, name))) throw new Error(`Refusing to overwrite ${join(dir, name)}`);
-      mkdirSync(dir, { recursive: true });
-      for (const [name, src] of pairs) writeFileSync(join(dir, name), readFileSync(join(ROOT, src)));
+      if (existsSync(join(dir, 'suite.json')) || existsSync(join(dir, 'observations.json'))) throw new Error(`Refusing to overwrite ${dir}`);
+      if (flag('security') || arg('template')) copyTemplate(dir, arg('template'), flag('security'));
+      else {
+        const pairs = [['suite.json', 'suites/demo.json'], ['observations.json', 'examples/demo-observations.json']];
+        mkdirSync(dir, { recursive: true });
+        for (const [name, src] of pairs) writeFileSync(join(dir, name), readFileSync(join(ROOT, src)));
+      }
       console.log(`Wrote suite.json and observations.json to ${dir}`);
     } else if (command === 'validate') {
       const kind = arg('kind', flags.suite !== undefined ? 'suite' : '');
@@ -100,10 +123,17 @@ try {
       else console.log(`Validated ${kind}`);
     } else if (command === 'run') {
       const runner = arg('runner', 'replay');
-      if (runner !== 'replay') { fail(`runner "${runner}" is not_supported; only replay exists`, 1); }
+      if (runner === 'command') {
+        const handled = await handleMore('run', { flags, parsed, arg, flag, out, fail, loadReport });
+        if (!handled) fail('command runner failed', 1);
+      } else if (runner !== 'replay') { fail(`runner "${runner}" is not_supported; only replay and opt-in command exist`, 1); }
       else {
-        const suite = readJson(resolve(requireFlag(flags, 'suite')));
-        const observations = readJson(resolve(requireFlag(flags, 'observations')));
+        const suitePath = resolve(requireFlag(flags, 'suite'));
+        const obsPath = resolve(requireFlag(flags, 'observations'));
+        const inputHits = [...scanPath(suitePath), ...scanPath(obsPath)].filter(f => f.severity === 'critical');
+        if (inputHits.length) console.error(`scan: ${inputHits.length} critical fingerprints in inputs; values omitted`);
+        const suite = readJson(suitePath);
+        const observations = readJson(obsPath);
         const dir = resolve(arg('out', 'artifacts/latest'));
         let report;
         try { report = evaluateSuite(suite, observations, { source: 'supplied local JSON observations', suiteDigest: digest(suite), observationsDigest: digest(observations), tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform }); }
@@ -117,6 +147,8 @@ try {
             writeFileSync(files[1], redact(makeMarkdown(report)));
             writeFileSync(files[2], redact(toHtml(report)));
             writeFileSync(files[3], redact(toJunit(report)));
+            const outHits = scanPath(dir).filter(f => f.severity === 'critical');
+            if (outHits.length) { const err = new Error(`scan found ${outHits.length} critical secret fingerprints in outputs; values omitted`); err.exitCode = 2; throw err; }
           }
           console.log(`${report.releaseGate}: ${report.gateReason}`);
           out({ gate: report.releaseGate, reason: report.gateReason, coverage: report.metrics.coverage, passRate: report.metrics.passRate, reportDigest: report.reportDigest, dryRun: flag('dry-run'), files });
@@ -144,16 +176,9 @@ try {
     } else if (command === 'gate') {
       const r = loadReport(requireFlag(flags, 'report'));
       const p = arg('policy') ? readJson(resolve(arg('policy'))) : {};
-      const m = r.metrics, reasons = [];
-      if (r.releaseGate === 'NO_GO') reasons.push('report gate is NO_GO');
-      if (m.criticalFailures > 0) reasons.push('critical failure');
-      if (p.minPassRate !== undefined && (m.passRate ?? 0) < p.minPassRate) reasons.push(`passRate < ${p.minPassRate}`);
-      if (p.minCoverage !== undefined && m.coverage < p.minCoverage) reasons.push(`coverage < ${p.minCoverage}`);
-      if ((p.maxInconclusive ?? 0) < m.inconclusive) reasons.push('inconclusive cases exceed policy');
-      const noGo = reasons.some(x => !x.startsWith('coverage') && !x.startsWith('inconclusive'));
-      const decision = noGo ? 'NO_GO' : (reasons.length || r.releaseGate === 'REVIEW') ? 'REVIEW' : 'GO_CANDIDATE';
-      out({ decision, reasons, note: 'GO_CANDIDATE is not deployment approval.' });
-      process.exitCode = decision === 'NO_GO' ? 2 : decision === 'REVIEW' ? 3 : 0;
+      const decided = applyPolicy(r, p);
+      out(decided);
+      process.exitCode = decided.decision === 'NO_GO' ? 2 : decided.decision === 'REVIEW' ? 3 : 0;
     } else if (command === 'install') {
       const r = install({ ide: arg('ide'), project: resolve(arg('project', '.')), skills: arg('skills'), dryRun: flag('dry-run') });
       console.log(`${r.dryRun ? 'Would install' : 'Installed'} ${r.files.length} project-local skill(s) in ${r.base}\nNo API keys or global files modified.`);
@@ -194,10 +219,12 @@ try {
     } else if (command === 'pass-at-k') {
       const n = Number(requireFlag(flags, 'n')), c = Number(requireFlag(flags, 'c')), k = Number(requireFlag(flags, 'k'));
       out({ n, c, k, passAtK: passAtK(n, c, k) });
+    } else if (await handleMore(command, { flags, parsed, arg, flag, out, fail, loadReport })) {
+      /* handled */
     } else fail(`Unknown command: ${raw.join(' ')}\n\n${HELP._}`);
   }
 } catch (e) {
   const msg = String(e.message);
-  const code = e.exitCode === 4 || msg.startsWith('cannot read JSON') || msg.startsWith('tampered') || msg.includes('observations.cases') || msg.includes('schemaVersion') || msg.includes('suite must') || msg.includes('trace.events') ? 4 : 1;
+  const code = e.exitCode === 2 ? 2 : e.exitCode === 4 || msg.startsWith('cannot read JSON') || msg.startsWith('tampered') || msg.includes('observations.cases') || msg.includes('schemaVersion') || msg.includes('suite must') || msg.includes('trace.events') ? 4 : 1;
   fail(`EvalSutra error: ${msg}`, code);
 }

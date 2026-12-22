@@ -40,24 +40,11 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | Command | Purpose |
 |---|---|
 | `demo [--bad] [--out d]` | run the bundled demo suite on bundled synthetic data from any folder; `--bad` gives exit 2 |
-| `doctor` | environment facts as JSON; states `liveAgentExecution: false` |
-| `init [--dir d]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
+| `doctor [--sandbox]` | environment facts as JSON; `liveAgentExecution` is `opt-in`; `--sandbox` prints a sandbox verdict |
+| `init [--dir d] [--template name] [--security]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
 | `validate --suite s` | check a suite against runtime rules and `schemas/suite.schema.json`; exit 4 on errors |
 | `validate --kind K --in path` | check observations, trace, report, capsule, or policy against the matching schema |
-
-## JSON Schema files
-
-| File | Kind |
-|---|---|
-| `schemas/suite.schema.json` | suite |
-| `schemas/observations.schema.json` | observations |
-| `schemas/trace.schema.json` | trace |
-| `schemas/report.schema.json` | report |
-| `schemas/capsule.schema.json` | capsule |
-| `schemas/policy.schema.json` | policy |
-
-Example: `evalsutra validate --kind observations --in examples/demo-observations.json` prints `Validated observations`.
-| `run --suite s --observations o --out d [--runner replay] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback |
+| `run --suite s --observations o --out d [--runner replay\|command] [--consent] [--dry-run]` | evaluate; write 4 report files; required flags, no example fallback. Replay is the default. `command` needs `--consent` |
 | `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
 | `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |
 | `gate --report r.json [--policy p.json]` | apply a stricter policy; rechecks reportDigest |
@@ -71,8 +58,35 @@ Example: `evalsutra validate --kind observations --in examples/demo-observations
 | `uninstall --ide x --project p [--dry-run]` | remove unmodified EvalSutra files |
 | `list-skills` | print the 18 skill names |
 | `matrix` | host compatibility matrix: verified vs unknown |
+| `intel status` / `intel update` | signed bundle status; `--network` is opt-in and writes only after the downloaded signature and checksum verify |
+| `scan [path] [--history] [--baseline file] [--format json\|sarif\|text\|gitleaks\|trufflehog] [--fail-on severity]` | MCP, skill and secret review; never prints secret values |
+| `deps [--dir d]` | offline lockfile and intel match |
+| `expose --in file` | tech-stack exposure checks |
+| `import <source> --in file [--out file]` | import a recorded trace as `imported_trace` |
+| `export --in report.json --format sarif\|otlp\|summary\|comment\|prometheus` | export a report |
+| `sign` / `verify` | Ed25519 sign and offline verify; not Sigstore |
+| `map --standard ...` / `pack --report ...` | standards map and evidence pack; not a compliance claim |
+| `leak plan <provider>` / `leak report` | private leak response; never posts |
+| `case from-trace --trace file --id kebab-id` | propose a regression case; never overwrites |
+| `baseline save\|list\|compare` | saved reports and drift |
+| `judge` / `review` | calibration and human-label export; `model_judge` cannot prove a pass |
+| `migrate --in file` | migrate a schemaVersion 1 document |
+| `mcp` | read-only MCP stdio server |
 
-Every command accepts `--help`. `--runner` other than `replay` returns exit 1 with `not_supported`.
+Every command accepts `--help`. An unknown `--runner` returns exit 1 with `not_supported`.
+
+## JSON Schema files
+
+| File | Kind |
+|---|---|
+| `schemas/suite.schema.json` | suite |
+| `schemas/observations.schema.json` | observations |
+| `schemas/trace.schema.json` | trace |
+| `schemas/report.schema.json` | report |
+| `schemas/capsule.schema.json` | capsule |
+| `schemas/policy.schema.json` | policy |
+
+Example: `evalsutra validate --kind observations --in examples/demo-observations.json` prints `Validated observations`.
 
 ## Suite format
 

@@ -24,4 +24,4 @@ Output: structured evidence-backed findings and reproducibility notes.
 Tools: host-permitted read-only analysis and explicitly authorized evaluation commands.  
 Stop conditions: absent authorization; destructive or credential-exposing command; unknown external data handling.
 
-**Status:** Portable instructions executed by the host AI. EvalSutra CLI support (v0.2): run (max_latency_ms only; token cost not implemented). Everything else is manual. See `docs/STATUS.md`.
+**Status:** Portable instructions executed by the host AI. EvalSutra CLI support (v0.6.0): `run` with `max_latency_ms`, `max_tokens`, and `max_cost_usd`. Everything else is manual. See `docs/STATUS.md`.
