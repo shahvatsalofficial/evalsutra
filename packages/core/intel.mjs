@@ -42,7 +42,7 @@ export function loadBundle({ root = ROOT, now = Date.now(), dir } = {}) {
     bundleDate: data.bundleDate ?? null,
     ageDays,
     records: Array.isArray(data.records) ? data.records : [],
-    footer: `intel bundle ${data.bundleDate ?? 'unknown'}, ${ageDays ?? '?'} days old${stale ? ', stale' : ''}`
+    footer: `intel bundle ${data.bundleDate ?? 'unknown'}, ${ageDays ?? '?'} ${ageDays === 1 ? 'day' : 'days'} old${stale ? ', stale' : ''}`
   };
 }
 

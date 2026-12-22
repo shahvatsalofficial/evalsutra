@@ -60,6 +60,8 @@ export function scanText(text, { rules = loadSecretRules(), file = 'input', salt
   const findings = [];
   const body = String(text);
   const re = compiled ?? prefixRe(rules);
+  const maybeGeneric = /api[_-]?key|secret|token|password|passwd/i.test(body);
+  if (!re.test(body) && !maybeGeneric) return findings;
   const lines = body.split(/\r?\n/);
   const base = new Set(baseline.map(b => `${b.rule}:${b.fingerprint}`));
   if (re.test(body)) {
@@ -84,6 +86,7 @@ export function scanText(text, { rules = loadSecretRules(), file = 'input', salt
       }
     }
   }
+  if (!maybeGeneric) return findings;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (allowed(line)) continue;
@@ -153,7 +156,7 @@ export async function scanPathAsync(target, opts = {}) {
   const rules = opts.rules ?? loadSecretRulesCached();
   const compiled = prefixRe(rules);
   const findings = [];
-  const width = 64;
+  const width = 256;
   for (let i = 0; i < files.length; i += width) {
     const chunk = files.slice(i, i + width);
     const texts = await Promise.all(chunk.map(async file => {

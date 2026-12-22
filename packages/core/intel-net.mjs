@@ -20,6 +20,8 @@ export async function updateBundle({ from, dest, network = false, url } = {}) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`intel update failed: HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > 5_000_000) throw new Error('intel update refused: download too large');
+    if (buf.length < 4 || buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error('intel update refused: not a zip');
     writeFileSync(join(dest, 'bundle.zip'), buf);
     return { status: 'downloaded', bytes: buf.length, note: 'Extract the zip, then verify with intel status --dir' };
   } else {

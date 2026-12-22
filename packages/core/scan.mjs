@@ -49,9 +49,18 @@ export function scanProject(target, { lockPath, intel } = {}) {
   }
   findings.push(...scanPath(target).map(f => ({ id: 'secret', file: f.file, severity: f.severity, rule: f.rule, fingerprint: f.fingerprint })));
   if (lockPath) {
-    const current = Object.fromEntries(files.filter(f => /tools.*\.json$/i.test(f) || /mcp/i.test(f)).map(f => [relative(target, f) || f, digest(readFileSync(f, 'utf8'))]));
-    if (!existsSync(lockPath)) writeFileSync(lockPath, JSON.stringify({ schemaVersion: 1, hashes: current }, null, 2) + '\n');
-    else {
+    const current = {};
+    for (const f of files) {
+      const rel = relative(target, f) || f;
+      const base = rel.replaceAll('\\', '/').toLowerCase();
+      if (!base.endsWith('.json') || !(base.includes('tools') || base.includes('mcp'))) continue;
+      current[rel] = digest(readFileSync(f, 'utf8'));
+    }
+    const body = JSON.stringify({ schemaVersion: 1, hashes: current }, null, 2) + '\n';
+    try {
+      writeFileSync(lockPath, body, { flag: 'wx' });
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
       const prev = JSON.parse(readFileSync(lockPath, 'utf8'));
       for (const [file, hash] of Object.entries(current)) {
         if (prev.hashes?.[file] && prev.hashes[file] !== hash) findings.push({ id: 'rug-pull', file, severity: 'critical', owasp: ['MCP03'] });

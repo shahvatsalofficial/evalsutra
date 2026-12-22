@@ -9,7 +9,7 @@ Pass rate (scored assertions only): **77.8%**
 Evidence coverage: **90.0%**  
 Case-level pass rate 95% Wilson CI: **37.6% – 96.4%** (n=5)  
 Cost per pass: **0.0000**  
-intel bundle 2026-12-21, 0 days old  
+intel bundle 2026-12-21, 1 day old  
 
 > Evaluates supplied observations only; no target agent was executed by EvalSutra.
 

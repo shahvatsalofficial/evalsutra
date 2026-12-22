@@ -11,7 +11,7 @@
 | Malicious fixture runs a command | assertions are pure comparisons; no `eval` or `Function` in source. `child_process` exists only in opt-in `runner.mjs` and `git-history.mjs` | audit S2, S4 |
 | Catastrophic regex (ReDoS) | length cap 200, nested-quantifier, quantified alternation, lookaround, counted repeats above 20, and back-reference rejection, input capped at 100,000 chars | audit G1 row `regex-redos`, A1 tests |
 | XSS in reports | every user value escaped; no script in any report (the documentation website uses a small theme and menu script); Markdown converter drops `javascript:` and `data:` links | audit S1 |
-| Secret leakage in reports | observations' text is not copied into reports; CLI redacts known token formats in reports, compare output, and capsules | tests, audit S3 |
+| Secret leakage in reports | observations' text is not copied into reports; CLI redacts known token formats in reports, compare output, and capsules. `scan` prints fingerprints, never values. CI gitleaks uses `.gitleaks.toml` | tests, audit S3 |
 | Supply-chain attack | zero dependencies; no install lifecycle scripts | audit S5, S6 |
 | Path traversal and symlink escape on install | target resolved with `realpath` and checked inside the project | install tests |
 | Overwriting user files | install refuses; uninstall removes only unchanged files | install tests |

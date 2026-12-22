@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
-// Optional network check for C9 revoke URLs. Offline tests only check https shape.
+// C9 revoke URL shape check. Live HTTP is not performed; CI stays offline.
 import { readFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,13 +12,7 @@ const offline = process.argv.includes('--offline');
 const errors = [];
 for (const row of book.providers) {
   if (!/^https:\/\//.test(row.revoke)) errors.push(`${row.id}: revoke URL must be https`);
-  if (offline) continue;
-  try {
-    const res = await fetch(row.revoke, { method: 'HEAD', redirect: 'follow' });
-    if (res.status >= 400) errors.push(`${row.id}: HTTP ${res.status}`);
-  } catch (e) {
-    errors.push(`${row.id}: ${e.message}`);
-  }
+  if (!offline) errors.push(`${row.id}: live fetch is disabled; pass --offline`);
 }
 if (errors.length) {
   console.error(errors.join('\n'));

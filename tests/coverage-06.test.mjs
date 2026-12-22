@@ -14,7 +14,7 @@ import { detectStores, sandboxVerdict, liveSandboxFacts } from '../packages/core
 import { applyPolicy } from '../packages/core/policy.mjs';
 import { evaluateSuite, evaluateAssertion } from '../packages/core/evaluate.mjs';
 import { toSarif, toTrufflehogBaseline, textReport, meetsFailOn, scanPath } from '../packages/core/secretscan.mjs';
-import { signObject, verifyBytes, loadPem } from '../packages/core/sign.mjs';
+import { verifyBytes, loadPem } from '../packages/core/sign.mjs';
 import { caseFromTrace, baselineSave, baselineList, detectDrift, leakPlan, mapStandard, migrateDoc, reviewAgreement, costSummary } from '../packages/core/features.mjs';
 import { handle } from '../packages/mcp/server.mjs';
 import { runCommand } from '../packages/core/runner.mjs';
@@ -85,6 +85,22 @@ test('0.6 intel update copies a local bundle and refuses missing flags', async (
   await assert.rejects(() => updateBundle({ dest: undefined }), /--out/);
   await assert.rejects(() => updateBundle({ dest }), /--from/);
   await assert.rejects(() => updateBundle({ dest, network: true, url: 'http://example.com' }), /https/);
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ ok: false, status: 503, arrayBuffer: async () => new ArrayBuffer(0) });
+    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' }), /HTTP 503/);
+    globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => new Uint8Array(5_000_001).buffer });
+    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' }), /too large/);
+    globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => Buffer.from('not-a-zip') });
+    await assert.rejects(() => updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' }), /not a zip/);
+    const zip = Buffer.from([0x50, 0x4b, 0x03, 0x04, 0x00]);
+    globalThis.fetch = async () => ({ ok: true, arrayBuffer: async () => zip });
+    const downloaded = await updateBundle({ dest, network: true, url: 'https://example.com/bundle.zip' });
+    assert.equal(downloaded.status, 'downloaded');
+    assert.equal(downloaded.bytes, zip.length);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
   const missing = mkdtempSync(join(tmpdir(), 'es-intel-miss-'));
   assert.equal(loadBundle({ dir: missing }).status, 'not_checked');
   const badSum = mkdtempSync(join(tmpdir(), 'es-intel-sum-'));

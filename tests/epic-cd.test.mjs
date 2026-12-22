@@ -2,14 +2,14 @@
 // Copyright 2026 Vatsal Shah
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, readFileSync, cpSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
 import { loadBundle } from '../packages/core/intel.mjs';
 import { scanProject } from '../packages/core/scan.mjs';
-import { loadSecretRules, scanText, scanPathAsync, precisionRecall, toGitleaksBaseline, loadBaseline } from '../packages/core/secretscan.mjs';
+import { loadSecretRules, scanText, precisionRecall, toGitleaksBaseline, loadBaseline } from '../packages/core/secretscan.mjs';
 import { checkDeps, parseLockfiles } from '../packages/core/deps.mjs';
 import { coverageTable, scanExposure } from '../packages/core/exposure.mjs';
 import { sandboxVerdict } from '../packages/core/sandbox.mjs';
@@ -31,6 +31,7 @@ const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding:
 test('C1 signed bundle loads offline and refuses a bad signature', () => {
   const ok = loadBundle();
   assert.equal(ok.status === 'ok' || ok.status === 'stale', true);
+  assert.match(ok.footer, ok.ageDays === 1 ? /1 day old/ : /\d+ days old/);
   const dir = mkdtempSync(join(tmpdir(), 'es-intel-'));
   cpSync(join(root, 'intel'), dir, { recursive: true });
   writeFileSync(join(dir, 'bundle.sig'), 'AAAA\n');
@@ -267,9 +268,10 @@ test('C3 entropy, precision table, baseline expiry and gitleaks export omit valu
   ], { rules });
   assert.equal(table.recall, 1);
   assert.equal(table.precision, 1);
-  const entropy = scanText('api_key = "A1b2C3d4E5f6G7h8I9j0"', { rules: [] });
+  const entropyValue = ['A1b2C3d4', 'E5f6G7h8', 'I9j0'].join('');
+  const entropy = scanText(`api_key = "${entropyValue}"`, { rules: [] });
   assert.ok(entropy.some(f => f.rule === 'generic-entropy'));
-  assert.equal(JSON.stringify(entropy).includes('A1b2C3d4E5f6G7h8I9j0'), false);
+  assert.equal(JSON.stringify(entropy).includes(entropyValue), false);
   const exported = toGitleaksBaseline(scanText(`token ${canary}`, { rules }));
   assert.equal(JSON.stringify(exported).includes(canary), false);
   assert.equal(scanText('see SKILL.md and prefix ghp_ in docs', { rules }).length, 0);

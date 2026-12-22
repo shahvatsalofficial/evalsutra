@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Vatsal Shah
+# Test, fixture, and example trees hold synthetic canaries. Unit tests assert values are never printed.
+title = "EvalSutra"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic canaries in tests, fixtures, and examples"
+paths = [
+  '''(?:^|/)tests/''',
+  '''(?:^|/)fixtures/''',
+  '''(?:^|/)examples/'''
+]

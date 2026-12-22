@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { scanText, loadSecretRulesCached } from './secretscan.mjs';
 
 export function scanHistory(cwd, opts = {}) {
-  const r = spawnSync('git', ['-C', cwd, 'log', '-p', '--all', '--no-color', '--max-count=200'], {
+  const r = spawnSync('git', ['-c', 'safe.directory=*', '-C', cwd, 'log', '-p', '--all', '--no-color', '--max-count=200'], {
     encoding: 'utf8',
     maxBuffer: 20_000_000,
     timeout: 20000
