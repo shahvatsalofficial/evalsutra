@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 
-const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence', 'consent', 'lock', 'history', 'sandbox', 'network', 'require-signature', 'security', 'verify-own']);
+const BOOL = new Set(['help', 'json', 'dry-run', 'bad', 'allow-lost-evidence', 'consent', 'lock', 'history', 'sandbox', 'network', 'require-signature', 'security', 'verify-own', 'force', 'verbose']);
 
 export function parseArgv(argv) {
   const flags = Object.create(null);
@@ -48,21 +48,21 @@ function levenshtein(a, b) {
 }
 
 export const COMMAND_FLAGS = {
-  demo: ['bad', 'out', 'help', 'json'],
+  demo: ['bad', 'out', 'help', 'json', 'force'],
   doctor: ['json', 'help', 'sandbox'],
   init: ['dir', 'help', 'security', 'template'],
   validate: ['suite', 'kind', 'in', 'help', 'json'],
-  run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json', 'consent', 'timeout'],
-  compare: ['baseline', 'candidate', 'out', 'report', 'allow-lost-evidence', 'help', 'json'],
+  run: ['suite', 'observations', 'out', 'runner', 'dry-run', 'help', 'json', 'consent', 'timeout', 'force'],
+  compare: ['baseline', 'candidate', 'out', 'report', 'allow-lost-evidence', 'help', 'json', 'force'],
   report: ['in', 'format', 'help'],
   gate: ['report', 'policy', 'help', 'json'],
   install: ['ide', 'project', 'skills', 'dry-run', 'help'],
   uninstall: ['ide', 'project', 'dry-run', 'help'],
   'list-skills': ['help'],
-  audit: ['out', 'help', 'json'],
+  audit: ['out', 'help', 'json', 'force'],
   matrix: ['help', 'json'],
   trace: ['input', 'forbid', 'allow', 'help', 'json'],
-  repro: ['suite', 'observations', 'report', 'out', 'expect-digest', 'help', 'json'],
+  repro: ['suite', 'observations', 'report', 'out', 'expect-digest', 'help', 'json', 'force'],
   'verify-report': ['in', 'help', 'json'],
   'pass-at-k': ['n', 'c', 'k', 'help', 'json'],
   intel: ['dir', 'from', 'out', 'url', 'network', 'help', 'json'],
@@ -81,7 +81,13 @@ export const COMMAND_FLAGS = {
   judge: ['in', 'help', 'json'],
   review: ['in', 'help', 'json'],
   migrate: ['in', 'out', 'help', 'json'],
-  mcp: ['help']
+  mcp: ['help'],
+  docs: ['help', 'json'],
+  explain: ['in', 'help', 'json'],
+  'support-bundle': ['in', 'out', 'help', 'json', 'force'],
+  'verify-install': ['dir', 'help', 'json'],
+  completion: ['shell', 'help', 'json'],
+  'offline-check': ['help', 'json']
 };
 
 export function checkFlags(command, flags) {

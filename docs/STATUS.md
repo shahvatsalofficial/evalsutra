@@ -1,7 +1,7 @@
-# Feature status (v0.6.0)
+# Feature status (v0.7.0)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 164 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 180 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -19,10 +19,11 @@ Verified locally on Windows 11, Node 24 (`npm test`: 164 tests, 2 skipped symlin
 | Reports JSON, Markdown (escaped), HTML (escaped), JUnit with failure reasons | Implemented | tests |
 | Installer for 18 skills: dry-run, no-clobber, uninstall with change detection, symlink guard | Implemented | CLI tests |
 | 18 agent skills | Instructions only; host AI executes; CLI support listed per skill | SKILL.md |
-| Coverage floor and mutation score | Implemented | `npm run check:coverage`, `npm run check:mutation` |
+| Coverage floor and mutation score | Implemented | local coverage 97.57% lines, 82.95% branches, 96.85% functions; mutation 24/24; floors 90/80/80 |
 | Host skill discovery in live IDEs | Unverified | `evalsutra matrix` says unknown |
 | Signed intel, scan, deps, expose, sandbox doctor, security pack, map/pack, leak playbooks | Implemented | Epic C tests |
 | Opt-in command runner, importers, exporters, reliability, policy v2, Action, Ed25519 sign/verify, baselines, judge calibration, cost, API, MCP, review labels, templates | Implemented | Epic D tests |
+| Offline proof, atomic writes, explain, support-bundle, verify-install, FAQ source, Mix themes, threat model | Implemented | leftovers-07 tests, `offline-check`, `docs/faq.json` |
 | Live IDE skill discovery, Sigstore keyless, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; signatures are Ed25519 |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
 | npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, and `0.6.0` with provenance | GitHub Actions runs on those release tags |

@@ -165,6 +165,14 @@ npx evalsutra init --dir my-eval --template coding-agent
 
 Offline verifier: [verify.html](verify.html). Offline review page: [review.html](review.html).
 
+## Read the result in plain words
+
+```bash
+npx evalsutra explain --in artifacts/demo/report.json
+npx evalsutra offline-check
+npx evalsutra docs
+```
+
 ## Use in CI
 
 See [the release pipeline scenario](14-real-world-scenarios.md#the-pipeline-that-blocks-a-bad-release) and the [technical reference](04-technical-reference.md#use-in-ci).
@@ -174,7 +182,7 @@ See [the release pipeline scenario](14-real-world-scenarios.md#the-pipeline-that
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Invalid evidence` with exit 4 | Suite or observations are malformed | Run `validate` and read each message |
-| `Refusing to overwrite` | A file or skill already exists | Choose another folder or remove the old one |
+| `Refusing to overwrite` | A report, capsule, or skill file already exists | Choose another `--out` folder, or pass `--force` for reports |
 | `Unsupported --ide` | Typo | Use claude, cursor, codex, gemini or copilot |
 | `runner is not_supported` | Unknown runner name | Use `--runner replay` or `--runner command --consent` |
 | Gate stays REVIEW | A case is inconclusive | Add the missing observation field |

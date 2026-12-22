@@ -4,7 +4,7 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 
 ## The 18 skills and the CLI support behind each
 
-| Skill | Purpose | CLI support in v0.6.0 |
+| Skill | Purpose | CLI support in v0.7.0 |
 |---|---|---|
 | `evalsutra-prime` | Plan scoped evaluations, coordinate specialists, deliver a conservative gate | `run`, `gate`, `report`, `matrix` |
 | `evalsutra-bench` | Build controlled suites, version fixtures, validate ground truth | `init`, `validate` |

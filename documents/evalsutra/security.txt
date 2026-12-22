@@ -1,0 +1,5 @@
+Contact: https://github.com/shahvatsalofficial/evalsutra/security/advisories/new
+Expires: 2027-12-22T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://shahvatsalofficial.github.io/evalsutra/.well-known/security.txt
+Policy: https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md

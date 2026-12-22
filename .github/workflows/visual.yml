@@ -26,6 +26,7 @@ jobs:
           node-version: '24'
       - run: node scripts/build-docs.mjs --check
       - run: node scripts/visual-check.mjs
+      - run: node scripts/check-no-external.mjs
       - name: Headless browser, axe, and link check
         shell: bash
         run: |

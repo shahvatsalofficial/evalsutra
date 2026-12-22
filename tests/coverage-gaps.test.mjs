@@ -71,7 +71,7 @@ test('CLI covers help, unknown option, formats, dry-run, gate policy, and errors
   assert.equal(run('report', '--in', join(dir, 'report.json'), '--format', 'html').status, 0);
   assert.equal(run('report', '--in', join(dir, 'report.json'), '--format', 'junit').status, 0);
   assert.equal(run('report', '--in', join(dir, 'report.json'), '--format', 'pdf').status, 1);
-  assert.equal(run('compare', '--baseline', join(dir, 'report.json'), '--candidate', join(dir, 'report.json'), '--report', 'pdf').status, 1);
+  assert.equal(run('compare', '--baseline', join(dir, 'report.json'), '--candidate', join(dir, 'report.json'), '--report', 'pdf', '--force').status, 1);
   assert.equal(run('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations.json', '--runner', 'live').status, 1);
   assert.equal(run('validate', '--kind', 'nope', '--in', 'policies/default.json').status, 1);
   const policy = join(tmp(), 'policy.json');

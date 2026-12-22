@@ -15,7 +15,8 @@ export function toHtml(r) {
     [`${m.passed}/${m.caseCount}`, 'cases passed'], [String(m.failed), 'failed'], [String(m.inconclusive + m.errors + m.notSupported), 'inconclusive / error'], [String(m.criticalFailures ?? 0), 'critical failures']
   ].map(([v, l]) => `<div class="card"><div class="stat">${esc(v)}<small>${esc(l)}</small></div></div>`).join('');
   const rows = r.cases.map(c => `<tr><th scope="row">${esc(c.id)}</th><td>${badge(c.status)}</td><td>${c.critical ? 'yes' : 'no'}</td><td>${esc(c.sourceType ?? 'none')}</td><td>${c.assertions.map(a => `${esc(a.type)}: ${esc(a.status)}${a.reason && a.reason !== 'OK' ? ` (${esc(a.reason)})` : ''}`).join('<br>')}</td></tr>`).join('');
-  const body = `<section class="hero"><p class="tag">Evaluation report</p><h1>${esc(r.suite)}</h1><p>Release gate: ${badge(r.releaseGate)}</p><p>${esc(r.gateReason ?? '')}</p><p>${esc(r.warning)}</p></section>
+  const next = r.releaseGate === 'NO_GO' ? 'Do not ship. Fix the failing case and run again.' : r.releaseGate === 'REVIEW' ? 'Collect the missing evidence named in the reason, then run again.' : 'Recorded evidence met the thresholds. A person still decides. GO_CANDIDATE is not deployment approval.';
+  const body = `<section class="hero"><p class="tag">Evaluation report</p><h1>${esc(r.suite)}</h1><p>Release gate: ${badge(r.releaseGate)}</p><p>${esc(r.gateReason ?? '')}</p><p><strong>What to do next:</strong> ${esc(next)}</p><p>${esc(r.warning)}</p></section>
 <div class="grid">${stats}</div>
 ${ci ? `<p>Case-level pass rate 95% Wilson interval: <strong>${pct(ci[0])} – ${pct(ci[1])}</strong> (n=${m.caseLevel.scored}).</p>` : '<p>No scored cases: no interval can be computed.</p>'}
 <h2>Cases</h2><div class="tablewrap"><table><caption>Status is shown as text and symbol.</caption><thead><tr><th>Case</th><th>Status</th><th>Critical</th><th>Evidence source</th><th>Assertions</th></tr></thead><tbody>${rows}</tbody></table></div>

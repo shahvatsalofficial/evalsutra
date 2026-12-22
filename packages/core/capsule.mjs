@@ -1,23 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
-import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { redact, sha256 } from './security.mjs';
+import { atomicWrite } from './atomic.mjs';
 
 export const CAPSULE_NOTE = 'INTEGRITY ONLY, NOT AUTHENTICATED';
 
 // Repro capsule: redacted inputs + report + per-file SHA-256 manifest. Integrity check only; not signed, so not tamper-proof.
-export function exportCapsule({ outDir, files, meta }) {
+export function exportCapsule({ outDir, files, meta, force = false }) {
   mkdirSync(outDir, { recursive: true });
   const entries = {};
   for (const [name, text] of Object.entries(files)) {
     const body = redact(text);
-    writeFileSync(join(outDir, name), body);
+    atomicWrite(join(outDir, name), body, { force });
     entries[name] = sha256(body);
   }
   const manifest = { schemaVersion: 1, kind: 'repro-capsule', meta, files: entries, signed: false, note: CAPSULE_NOTE };
   const body = JSON.stringify(manifest, null, 2) + '\n';
-  writeFileSync(join(outDir, 'manifest.json'), body);
+  atomicWrite(join(outDir, 'manifest.json'), body, { force });
   return { ...manifest, manifestDigest: sha256(body) };
 }
 

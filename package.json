@@ -1,6 +1,6 @@
 {
   "name": "evalsutra",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "EvalSutra AI: evidence-first, keyless, offline agent evaluation CLI plus 18 portable agent skills for Claude Code, Cursor, Codex, Gemini CLI and Copilot.",
   "keywords": ["ai-agents", "evaluation", "agent-skills", "claude-code", "cursor", "codex", "gemini-cli", "copilot", "llm-evals", "cli"],
   "license": "Apache-2.0",
@@ -24,7 +24,7 @@
     "check:types": "node scripts/check-types.mjs",
     "demo:live": "node scripts/demo-live.mjs --consent",
     "doctor": "node packages/cli/evalsutra.mjs doctor",
-    "demo": "node packages/cli/evalsutra.mjs run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo",
+    "demo": "node packages/cli/evalsutra.mjs run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo --force",
     "validate": "node packages/cli/evalsutra.mjs validate --suite suites/demo.json",
     "check:docs": "node scripts/check-docs.mjs",
     "check:visual": "node scripts/visual-check.mjs",
@@ -35,6 +35,15 @@
     "check:community": "node scripts/check-community.mjs",
     "check:root": "node scripts/check-root.mjs",
     "check:release": "node scripts/check-release.mjs",
+    "check:offline": "node scripts/check-offline.mjs",
+    "check:faq": "node scripts/check-faq.mjs",
+    "check:claims": "node scripts/check-claims.mjs",
+    "check:permission": "node scripts/check-permission.mjs",
+    "check:no-egress": "node scripts/check-no-egress.mjs",
+    "check:hostile": "node scripts/hostile-fuzz.mjs",
+    "check:golden": "node scripts/golden-benchmark.mjs",
+    "check:no-external": "node scripts/check-no-external.mjs",
+    "offline:kit": "node scripts/offline-kit.mjs",
     "sbom": "node scripts/sbom.mjs",
     "checksums": "node scripts/checksums.mjs"
   }

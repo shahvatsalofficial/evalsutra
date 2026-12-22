@@ -25,10 +25,10 @@ test('CLI help, version, matrix, init, compare report formats', () => {
   assert.equal(run('init', '--dir', d).status, 1);
   const out = tmp();
   run('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations.json', '--out', out);
-  const md = run('compare', '--baseline', join(out, 'report.json'), '--candidate', join(out, 'report.json'), '--report', 'md');
+  const md = run('compare', '--baseline', join(out, 'report.json'), '--candidate', join(out, 'report.json'), '--report', 'md', '--force');
   assert.equal(md.status, 0, md.stderr);
   assert.match(md.stdout, /Verdict/);
-  const html = run('compare', '--baseline', join(out, 'report.json'), '--candidate', join(out, 'report.json'), '--report', 'html');
+  const html = run('compare', '--baseline', join(out, 'report.json'), '--candidate', join(out, 'report.json'), '--report', 'html', '--force');
   assert.equal(html.status, 0, html.stderr);
   assert.match(html.stdout, /Comparison/);
 });

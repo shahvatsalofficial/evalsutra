@@ -17,13 +17,16 @@ Replay has no network, database, queue, server or model call. `intel update --ne
 
 | Component | Path | Responsibility |
 |---|---|---|
-| CLI | `packages/cli/evalsutra.mjs` | argument parsing, exit codes, file I/O |
+| CLI | `packages/cli/evalsutra.mjs`, `packages/cli/leftover.mjs` | argument parsing, exit codes, file I/O, docs/explain/support-bundle/verify-install/completion/offline-check |
 | Installer | `packages/cli/install.mjs` | skill copy, lock file, traversal and symlink guard |
 | Evaluator | `packages/core/evaluate.mjs` | suite validation, assertions, scoring, gate, comparison |
 | Statistics | `packages/core/stats.mjs` | Wilson interval, pass@k |
 | Security helpers | `packages/core/security.mjs` | secret redaction, stable JSON, SHA-256 digests |
 | Trace analyser | `packages/core/trace.mjs` | tool trace findings |
 | Repro capsule | `packages/core/capsule.mjs` | export and verify |
+| Atomic writes | `packages/core/atomic.mjs` | temp file then rename; refuse silent overwrite |
+| Offline scan | `packages/core/offline.mjs` | default packages must not import network or process APIs |
+| Explain | `packages/core/explain.mjs` | plain-language gate, reason, and next step |
 | Reporters | `packages/reporters/` | HTML, JUnit; `theme.mjs` is the shared design system |
 | Self-audit | `packages/audit/audit.mjs` | 29 checks, MD and HTML audit report |
 | Scan, intel, deps, exposure | `packages/core/scan.mjs`, `secretscan.mjs`, `intel.mjs`, `deps.mjs`, `exposure.mjs` | offline security review; intel network is opt-in in `intel-net.mjs` |

@@ -28,6 +28,13 @@ jobs:
       - run: node scripts/check-types.mjs
       - run: node scripts/check-playbook-links.mjs --offline
       - run: node scripts/pre-commit.mjs
+      - run: node scripts/check-offline.mjs
+      - run: node scripts/check-claims.mjs
+      - run: node scripts/check-faq.mjs
+      - run: node scripts/check-permission.mjs
+      - run: node scripts/hostile-fuzz.mjs
+      - run: node scripts/golden-benchmark.mjs
+      - run: node scripts/check-no-external.mjs
       - name: Install the packed tarball in a clean folder and run it
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
@@ -79,6 +86,18 @@ jobs:
           name: mutation
           path: documents/evalsutra/evidence/mutation.json
           if-no-files-found: error
+  no-egress:
+    name: No-egress demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: node scripts/check-no-egress.mjs
   alpine:
     name: Alpine Node 22
     runs-on: ubuntu-latest

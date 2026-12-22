@@ -69,9 +69,9 @@ const axeSrc = existsSync(axePath) ? readFileSync(axePath, 'utf8') : null;
 if (!axeSrc) errors.push('axe-core is required for the accessibility check');
 
 try {
-  for (const theme of ['light', 'dark']) {
+  for (const theme of ['light', 'dark', 'mix']) {
     for (const width of [390, 1440]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme === 'dark' ? 'dark' : 'light' });
       await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
       await page.goto(`http://127.0.0.1:${port}/html/index.html`, { waitUntil: 'load' });
       await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
@@ -91,9 +91,9 @@ try {
   server.close();
 }
 
-writeFileSync(join(OUT, 'visual-browser.json'), JSON.stringify({ viewports: [390, 1440], themes: ['light', 'dark'], errors, ok: errors.length === 0 }, null, 2) + '\n');
+writeFileSync(join(OUT, 'visual-browser.json'), JSON.stringify({ viewports: [390, 1440], themes: ['light', 'dark', 'mix'], errors, ok: errors.length === 0 }, null, 2) + '\n');
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log('visual browser ok: 390/1440 light/dark screenshots, axe, link check');
+console.log('visual browser ok: 390/1440 light/dark/mix screenshots, axe, link check');

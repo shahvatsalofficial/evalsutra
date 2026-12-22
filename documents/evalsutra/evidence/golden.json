@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "knownAnswerCases": 104,
+  "wrong": "0 wrong",
+  "falsePositives": "0",
+  "falseNegatives": "0",
+  "verdict": "PASS"
+}

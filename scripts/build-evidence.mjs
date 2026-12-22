@@ -19,7 +19,7 @@ const sh = (args, opts = {}) => spawnSync(node, args, { cwd: ROOT, encoding: 'ut
 const ev = (...a) => sh([cli, ...a]);
 
 const keep = {};
-for (const name of ['coverage.json', 'mutation.json']) {
+for (const name of ['coverage.json', 'mutation.json', 'golden.json']) {
   const p = join(EV, name);
   if (existsSync(p)) keep[name] = readFileSync(p);
 }
@@ -42,12 +42,12 @@ writeFileSync(join(EV, 'test-summary.json'), JSON.stringify({ version: pkg.versi
 
 // 2. Sample evaluations (synthetic observations).
 const good = join(S, 'good'), bad = join(S, 'bad');
-const r1 = ev('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations.json', '--out', good);
-const r2 = ev('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations-bad.json', '--out', bad);
-const cmp = ev('compare', '--baseline', join(good, 'report.json'), '--candidate', join(bad, 'report.json'), '--out', join(S, 'compare-good-vs-bad.json'));
+const r1 = ev('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations.json', '--out', good, '--force');
+const r2 = ev('run', '--suite', 'suites/demo.json', '--observations', 'examples/demo-observations-bad.json', '--out', bad, '--force');
+const cmp = ev('compare', '--baseline', join(good, 'report.json'), '--candidate', join(bad, 'report.json'), '--out', join(S, 'compare-good-vs-bad.json'), '--force');
 const gate = ev('gate', '--report', join(bad, 'report.json'), '--policy', 'policies/default.json');
 const trace = ev('trace', 'analyze', '--input', 'examples/traces/bad-trace.json', '--forbid', 'run_tests');
-const audit = ev('audit', '--out', join(S, 'audit'));
+const audit = ev('audit', '--out', join(S, 'audit'), '--force');
 copyFileSync(join(ROOT, 'suites/demo.json'), join(S, 'demo-suite.json'));
 writeFileSync(join(S, 'trace-analysis.json'), trace.stdout);
 const corpus = measureTraceCorpus();
