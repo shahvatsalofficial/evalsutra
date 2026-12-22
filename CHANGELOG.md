@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Public docs now record that npm trusted publishing published `evalsutra@0.6.0` with provenance.
+
 ## 0.6.0 (2026-12-21)
 
 - Epic C and Epic D land in one release: signed offline intel bundle, MCP/skill scan, 150+ secret rules with fingerprints only, dependency and exposure checks, sandbox doctor, security pack, standards map, leak playbooks, opt-in command runner, importers, exporters, reliability metrics, extra assertions, case-from-trace, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, and scenario templates.
