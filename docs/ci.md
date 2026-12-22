@@ -5,8 +5,8 @@ Plain-language map of workflows. Required merge checks are listed in branch prot
 | Workflow | What it proves |
 |---|---|
 | Cross-platform CI | tests on Ubuntu and Windows, Node 22/24/26 |
-| Quality | package smoke, coverage floor, mutation, no-egress, Alpine, workflow lint, OSV, reproducible pack |
-| Security | gitleaks, dependency review, OSV-Scanner, harden-runner audit |
+| Quality | package smoke, coverage floor, mutation, no-egress, Alpine, workflow lint, reproducible pack |
+| Security | gitleaks, dependency review, OSV-Scanner (skips `fixtures/`), harden-runner audit |
 | Dependabot automerge | safe Dependabot updates only |
 | PR title | conventional title lint |
 | Report-only | live GitHub settings; never fails a pull request |

@@ -35,7 +35,7 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 
 1. **0.6**: shipped. Sandboxed local runner behind explicit consent, scan, intel, templates.
 2. **0.7**: shipped. Offline proof, atomic writes, explain, FAQ source, Mix themes, threat model, brand page.
-3. **0.8**: shipped. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
+3. **0.8**: this release. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
 4. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred

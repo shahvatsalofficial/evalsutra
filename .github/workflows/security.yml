@@ -58,7 +58,7 @@ jobs:
           echo "57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/osv-scanner"
           set +e
-          "$RUNNER_TEMP/osv-scanner" scan source --recursive .
+          "$RUNNER_TEMP/osv-scanner" scan source --recursive . --x-exclude fixtures
           code=$?
           set -e
           if [ "$code" -eq 128 ]; then

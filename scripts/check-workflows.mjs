@@ -25,6 +25,7 @@ if (!quality.includes('actionlint')) errors.push('quality.yml missing actionlint
 if (!quality.includes('zizmor')) errors.push('quality.yml missing zizmor');
 const security = readFileSync(join(dir, 'security.yml'), 'utf8');
 if (!security.includes('osv-scanner')) errors.push('security.yml missing osv-scanner');
+if (!security.includes('--x-exclude fixtures')) errors.push('security.yml OSV scan must exclude fixtures');
 if (!security.includes('harden-runner')) errors.push('security.yml missing harden-runner');
 const automerge = readFileSync(join(dir, 'dependabot-automerge.yml'), 'utf8');
 if (automerge.includes('pull_request_target')) errors.push('automerge must not use pull_request_target');
