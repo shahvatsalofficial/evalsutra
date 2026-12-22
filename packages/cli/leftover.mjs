@@ -73,7 +73,7 @@ export function verifyInstall({ dir = ROOT } = {}) {
 }
 
 export function handleLeftover(command, ctx) {
-  const { flags, arg, flag, out } = ctx;
+  const { arg, flag, out } = ctx;
   if (command === 'docs') {
     if (flag('json')) out(JSON.parse(readFileSync(join(ROOT, 'docs/faq.json'), 'utf8')));
     else process.stdout.write(docsText());
