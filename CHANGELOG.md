@@ -9,7 +9,7 @@
 - Honest limits: live IDE skill discovery is still unverified; signatures are Ed25519, not Sigstore keyless; `GO_CANDIDATE` is not deployment approval. OpenSSF Gold is not claimed.
 - Public docs now match 0.6.0: 32 assertion types, 104 known-answer cases, full command list, and the S4 opt-in carve-out. Coverage and mutation jobs run the serial test suite.
 - GitHub Action runs the checked-out CLI from `GITHUB_ACTION_PATH` instead of unpinned `npx`. MCP refuses `..` path segments. Exposure coverage table marks a stack tested only when its fixture hits all three rules.
-- Dependency fixture lockfile uses patched `lodash@4.17.21`. Gitleaks allowlists synthetic canaries under `tests/`, `fixtures/`, and `examples/`.
+- Dependency fixture lockfile uses patched `lodash@4.18.1`. Gitleaks allowlists synthetic canaries under `tests/`, `fixtures/`, and `examples/`.
 - Secret scan skips clean files faster so the 10k-file check stays under 2 seconds on Windows Node 22. Git history scan sets `safe.directory` for Alpine containers. CodeQL findings in scan, intel update, and unused imports are fixed. Playbook link checks stay offline.
 - Intel footer says `1 day old` when the bundle age is one day.
 
