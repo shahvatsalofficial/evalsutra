@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { evaluateSuite, verifyReport } from './evaluate.mjs';
 
-export const RELEASED_VERSIONS = ['0.3.0', '0.3.1', '0.4.0', '0.5.0', '0.5.1', '0.5.2', '0.5.3', '0.5.4', '0.6.0', '0.7.0', '0.8.0'];
+export const RELEASED_VERSIONS = ['0.3.0', '0.3.1', '0.4.0', '0.5.0', '0.5.1', '0.5.2', '0.5.3', '0.5.4', '0.6.0', '0.7.0', '0.8.0', '0.8.1'];
 
 export function listGoldenReports(dir) {
   if (!existsSync(dir)) return [];

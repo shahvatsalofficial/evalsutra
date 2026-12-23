@@ -186,7 +186,8 @@ export function runAudit({ root = ROOT } = {}) {
   // 5. Security and safety.
   const xss = evaluateSuite(suite, good); xss.suite = '<img src=x onerror=alert(1)>';
   const html = reportHtml(xss) + toJunit(xss);
-  add('Security', 'S1', 'Report HTML/XML escape hostile suite names', 'no raw <img', html.includes('<img') ? 'raw tag present' : 'escaped', !html.includes('<img'));
+  const hostile = '<img src=x onerror=alert(1)>';
+  add('Security', 'S1', 'Report HTML/XML escape hostile suite names', 'no raw hostile <img', html.includes(hostile) ? 'raw tag present' : 'escaped', !html.includes(hostile) && html.includes('&lt;img src=x onerror=alert(1)&gt;'));
   const evil = validateSuite({ schemaVersion: 1, name: 'x', cases: [{ id: 'a', assertions: [{ type: 'equals', value: '$(touch /tmp/pwn)`id`' }] }] });
   add('Security', 'S2', 'Shell metacharacters in fixtures are inert data', 'valid, nothing executed', evil.length ? 'invalid' : 'valid', evil.length === 0);
   const files = walk(root).filter(textFile);

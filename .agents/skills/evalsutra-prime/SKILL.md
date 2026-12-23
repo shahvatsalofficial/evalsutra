@@ -24,4 +24,4 @@ Output: structured evidence-backed findings and reproducibility notes.
 Tools: host-permitted read-only analysis and explicitly authorized evaluation commands.  
 Stop conditions: absent authorization; destructive or credential-exposing command; unknown external data handling.
 
-**Status:** Portable instructions executed by the host AI. EvalSutra CLI support (v0.8.0): run, gate, report, matrix. Everything else is manual. See `docs/STATUS.md`.
+**Status:** Portable instructions executed by the host AI. EvalSutra CLI support (v0.8.1): run, gate, report, matrix. Everything else is manual. See `docs/STATUS.md`.

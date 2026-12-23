@@ -174,7 +174,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Documentation
 
-**Live site: https://shahvatsalofficial.github.io/evalsutra/** . Source: [`documents/evalsutra/`](documents/evalsutra/) as Markdown with matching styled HTML in `html/`, deployed by GitHub Actions on every change.
+**Live site: https://shahvatsalofficial.github.io/evalsutra/** . Brand kit: https://shahvatsalofficial.github.io/evalsutra/brand/ . Source: [`documents/evalsutra/`](documents/evalsutra/) as Markdown with matching styled HTML in `html/`, deployed by GitHub Actions on every change.
 
 | Audience | Read |
 |---|---|
@@ -184,11 +184,11 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 | Security and legal | [Security and legal](documents/evalsutra/07-security-and-legal.md) |
 | Auditors | [Testing and evidence](documents/evalsutra/08-testing-and-evidence.md), [Audit and trust](documents/evalsutra/09-audit-and-trust.md) |
 | Contributors | [Contributor handbook](documents/evalsutra/12-contributor-handbook.md), [CONTRIBUTING](CONTRIBUTING.md) |
-| Everyone | [FAQ and glossary](documents/evalsutra/11-faq-and-glossary.md), [Roadmap and status](documents/evalsutra/13-roadmap-and-status.md) |
+| Everyone | [FAQ and glossary](documents/evalsutra/11-faq-and-glossary.md), [Roadmap and status](documents/evalsutra/13-roadmap-and-status.md), [Brand](documents/evalsutra/17-brand.md) |
 
 ## Status
 
-**Implemented and tested (v0.8.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.8.1):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
 **How this repo protects itself:** `main` accepts pull requests only. Live required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. This release also runs OSV scan and PR title lint; ruleset-as-code lists those as required and they are applied to live `main` after merge. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. OSV-Scanner skips `fixtures/` because those lockfiles are planted test data.
 

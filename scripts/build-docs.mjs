@@ -4,7 +4,7 @@
 // Builds the documentation website (documents/evalsutra/html) from the Markdown sources. Offline, no dependencies.
 // Scenario output and chart numbers are computed from the shipped code at build time, so they cannot drift.
 // Usage: node scripts/build-docs.mjs [--check]   (--check fails if committed HTML is stale)
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, appendFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, existsSync, appendFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,7 @@ import { exportCapsule, verifyCapsule } from '../packages/core/capsule.mjs';
 import { wilson } from '../packages/core/stats.mjs';
 import { runAudit } from '../packages/audit/audit.mjs';
 import { listSkills } from '../packages/cli/install.mjs';
+import { buildBrandZip } from './brand-zip.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'documents/evalsutra');
@@ -182,7 +183,7 @@ const THEME = () => readFileSync(join(ROOT, 'documents/site/theme.js'), 'utf8').
 
 function shell({ file, title, desc, body, cur, docs, base = '', landing = false, toc = [], extraLd = '' }) {
   const href = h => base + h;
-  const brand = size => `<a class="brand" href="${href('index.html')}" aria-label="EvalSutra AI home">${logo(size, base)}`;
+  const brand = size => `<a class="brand" href="${href('index.html')}" aria-label="EvalSutra AI home">${logo(size)}`;
   const isCur = h => cur === h || (h === '05-user-guide.html' && cur && !NAV.some(n => n[0] === cur));
   const nav = `<header class="nav"><div class="nav-in"><button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side">${icon('menu', 20).replace('class="ic"', 'class="ic i-menu"')}${icon('close', 20).replace('class="ic"', 'class="ic i-close"')}</button>${brand(30)}<small>v${VERSION}</small></a><nav class="nav-links" aria-label="Primary">${NAV.map(([h, n]) => `<a href="${href(h)}"${isCur(h) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><span class="sp"></span><label class="search"><span class="skip">Search docs</span><input id="doc-search" type="search" placeholder="Search" maxlength="80" autocomplete="off"></label><a class="icon-btn" href="${REPO}" rel="noopener" aria-label="GitHub repository">${icon('github', 20)}</a><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">${icon('moon', 20).replace('class="ic"', 'class="ic i-moon"')}${icon('sun', 20).replace('class="ic"', 'class="ic i-sun"')}</button></div></header><div class="scrim"></div><nav class="bottom-nav" aria-label="Phone">${NAV.slice(0, 4).map(([h, n]) => `<a href="${href(h)}">${n}</a>`).join('')}</nav>`;
   const sidebar = `<aside class="side" id="side" aria-label="Documentation"><div class="side-top">${NAV.map(([h, n]) => `<a href="${href(h)}">${n}</a>`).join('')}</div>${GROUPS.map(([g, ks]) => `<h4>${g}</h4>${ks.map(k => `<a href="${href(k + '.html')}"${cur === k + '.html' ? ' aria-current="page"' : ''}>${esc(docs[k].title)}</a>`).join('')}`).join('')}<h4>Evidence</h4><a href="${href('../evidence/README.html')}">Test run and samples</a><a href="${href('../evidence/samples/audit/audit-report.html')}">Self-audit report</a></aside>`;
@@ -196,7 +197,7 @@ function shell({ file, title, desc, body, cur, docs, base = '', landing = false,
   const pageDesc = clip(desc, 155);
   const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + 'html/index.html' }, { '@type': 'ListItem', position: 2, name: title, item: url }] });
   const mdAlt = file === 'index.html' ? '01-executive-summary.md' : file.startsWith('faq-') ? '11-faq-and-glossary.md' : file.replace(/\.html$/, '.md');
-  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(pageDesc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${mdAlt}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDesc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FDF9EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F05" media="(prefers-color-scheme: dark)"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'"><link rel="manifest" href="${base}assets/site.webmanifest"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/logo.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:image" content="${SITE}html/assets/social-card-1200x630.png"><meta property="og:image:alt" content="EvalSutra AI"><meta name="twitter:image" content="${SITE}html/assets/social-card-1200x630.png"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${crumbs}</script>${extraLd ? `<script type="application/ld+json">${extraLd}</script>` : ''}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(pageDesc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${mdAlt}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDesc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FDF9EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F05" media="(prefers-color-scheme: dark)"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'"><link rel="manifest" href="${base}assets/site.webmanifest"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:image" content="${SITE}html/assets/social-card-1200x630.png"><meta property="og:image:alt" content="EvalSutra AI"><meta name="twitter:image" content="${SITE}html/assets/social-card-1200x630.png"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${crumbs}</script>${extraLd ? `<script type="application/ld+json">${extraLd}</script>` : ''}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
 }
 
 function loadDocs() {
@@ -283,6 +284,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ...['site.css', 'site.js', 'site.webmanifest'].map(n => [join(OUT, 'assets', n), readFileSync(join(ROOT, 'documents/site', n), 'utf8').replace(/\r\n/g, '\n')]),
     [join(OUT, 'assets', 'playground.mjs'), readFileSync(join(ROOT, 'packages/core/playground.mjs'), 'utf8').replace(/\r\n/g, '\n') + `\nconst suiteEl = document.getElementById('play-suite');\nconst obsEl = document.getElementById('play-obs');\nconst outEl = document.getElementById('play-out');\nconst form = document.getElementById('play-form');\nif (suiteEl && !suiteEl.value) suiteEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'suites/demo.json'), 'utf8'))};\nif (obsEl && !obsEl.value) obsEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'examples/demo-observations.json'), 'utf8'))};\nif (form) form.addEventListener('submit', ev => {\n  ev.preventDefault();\n  try {\n    const result = gradePlayground(JSON.parse(suiteEl.value), JSON.parse(obsEl.value));\n    outEl.textContent = JSON.stringify(result, null, 2);\n  } catch (err) {\n    outEl.textContent = String(err && err.message ? err.message : err);\n  }\n});\n`],
     [join(OUT, 'assets', 'logo.svg'), readFileSync(join(ROOT, 'assets/logo.svg'), 'utf8').replace(/\r\n/g, '\n')],
+    [join(OUT, 'assets', 'favicon.svg'), readFileSync(join(ROOT, 'assets/brand/svg/favicon.svg'), 'utf8').replace(/\r\n/g, '\n')],
     [join(OUT, 'verify.html'), readFileSync(join(SRC, 'verify.html'), 'utf8').replace(/\r\n/g, '\n')],
     [join(OUT, 'review.html'), readFileSync(join(SRC, 'review.html'), 'utf8').replace(/\r\n/g, '\n')]
   ];
@@ -297,6 +299,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     ['assets/brand/svg/logo-horizontal-light.svg', 'logo-horizontal-light.svg'],
     ['assets/brand/svg/logo-horizontal-dark.svg', 'logo-horizontal-dark.svg']
   ];
+  const brandRoot = join(ROOT, 'assets/brand');
+  const walkBrand = (dir, out = []) => {
+    for (const name of readdirSync(dir)) {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) walkBrand(p, out);
+      else out.push(p);
+    }
+    return out;
+  };
+  for (const file of walkBrand(brandRoot)) {
+    const rel = file.slice(brandRoot.length + 1).replace(/\\/g, '/');
+    binaries.push([`assets/brand/${rel}`, `brand/${rel}`]);
+  }
   mkdirSync(join(OUT, 'assets'), { recursive: true });
   const stale = [];
   for (const [p, content] of files) {
@@ -304,11 +319,17 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     else if (!existsSync(p) || readFileSync(p, 'utf8').replace(/\r\n/g, '\n') !== content) stale.push(p.slice(SRC.length + 1));
   }
   for (const [src, name] of binaries) {
-    const from = join(ROOT, src), to = join(OUT, 'assets', name);
+    const from = src.startsWith('assets/') || src.startsWith('assets\\') ? join(ROOT, src) : src;
+    const to = join(OUT, 'assets', name);
+    mkdirSync(dirname(to), { recursive: true });
     const buf = readFileSync(from);
     if (!check) writeFileSync(to, buf);
     else if (!existsSync(to) || !readFileSync(to).equals(buf)) stale.push('html/assets/' + name);
   }
+  const zipBuf = buildBrandZip();
+  const zipTo = join(OUT, 'assets', 'evalsutra-brand-kit.zip');
+  if (!check) writeFileSync(zipTo, zipBuf);
+  else if (!existsSync(zipTo) || !readFileSync(zipTo).equals(zipBuf)) stale.push('html/assets/evalsutra-brand-kit.zip');
   if (stale.length) { console.error(`Stale docs HTML: ${stale.join(', ')}. Run: node scripts/build-docs.mjs`); process.exit(1); }
   console.log(`${check ? 'Checked' : 'Built'} ${files.length} files`);
 }

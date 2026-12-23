@@ -2,7 +2,7 @@
 
 > Evidence-first, offline, keyless evaluation of AI agents. CLI plus 18 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Zero dependencies, Apache-2.0, created by Vatsal Shah.
 
-EvalSutra 0.8.0 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+EvalSutra 0.8.1 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
 
 ## Docs
 - [Live documentation site](https://shahvatsalofficial.github.io/evalsutra/): same pages as below, rendered
@@ -33,7 +33,7 @@ EvalSutra 0.8.0 grades recorded agent observations with deterministic assertions
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## FAQ ids
-what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help contribute license overwrite explain
+what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help contribute license overwrite explain brand
 
 ## Quick start
 npx evalsutra run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo

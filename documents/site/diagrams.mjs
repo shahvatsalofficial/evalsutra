@@ -1,5 +1,18 @@
 // Inline SVG/HTML figures. Colours come from CSS variables so every figure follows the light/dark theme.
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const BRAND_SVG = join(dirname(fileURLToPath(import.meta.url)), '../../assets/brand/svg');
+
+function inlineLockup(file, cls, size, suffix) {
+  let svg = readFileSync(join(BRAND_SVG, file), 'utf8').replace(/\r\n/g, '\n').trim();
+  svg = svg.replace(/\sid="t"/g, ` id="t-${suffix}"`).replace(/aria-labelledby="t"/g, `aria-labelledby="t-${suffix}"`);
+  svg = svg.replace(/\s(?:width|height|role)="[^"]*"/g, '');
+  svg = svg.replace('<svg ', `<svg class="logo-h ${cls}" height="${size}" role="img" `);
+  return svg;
+}
 let uid = 0;
 export const resetIds = () => { uid = 0; }; // deterministic output for the freshness check
 const defs = id => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" class="d-head"/></marker></defs>`;
@@ -104,8 +117,8 @@ export function ladder() {
   return `<div class="dir"><div class="dirc"><span class="arrow">Strong evidence</span><h4>Can prove pass or fail</h4><ul class="ladder">${row('PASS + FAIL', 'ok', 'actual_run', 'You ran the agent and recorded it')}${row('PASS + FAIL', 'ok', 'imported_trace', 'Logs from a real run')}${row('PASS + FAIL', 'ok', 'human_label', 'A person checked it')}${row('PASS + FAIL', 'ok', 'test_fixture', 'Controlled sample data')}</ul></div>`
     + `<div class="dirc"><span class="arrow">Weak evidence</span><h4>Can only prove fail</h4><ul class="ladder">${row('FAIL ONLY', 'warn', 'model_judge', 'Opinion of another model')}${row('FAIL ONLY', 'warn', 'unverified_claim', 'The agent says it worked')}${row('FAIL ONLY', 'warn', 'unspecified', 'No source type was recorded')}</ul><p>A would-be pass becomes <strong>inconclusive</strong>. A failure still counts, because acting on a problem is safe.</p></div></div>`;
 }
-/** Brand mark from the owner Drive kit: amber tile, E bracket, evidence bars. */
-export const logo = (size = 30, base = '') => `<span class="logo-wrap"><img class="logo-h logo-light" src="${base}assets/logo-horizontal-light.svg" height="${size}" alt="EvalSutra AI"><img class="logo-h logo-dark" src="${base}assets/logo-horizontal-dark.svg" height="${size}" alt="EvalSutra AI"></span>`;
+/** Brand mark from the owner Drive kit: amber tile, E bracket, evidence bars. Inline SVG works with JavaScript off. */
+export const logo = (size = 30) => `<span class="logo-wrap">${inlineLockup('logo-horizontal-light.svg', 'logo-light', size, 'light')}${inlineLockup('logo-horizontal-dark.svg', 'logo-dark', size, 'dark')}</span>`;
 
 /** Terminal mock-up (always dark). Lines starting with $ are commands. */
 export function terminal(lines, title = 'terminal') {

@@ -54,6 +54,8 @@ One source: docs/faq.json. evalsutra docs prints the same answers.
 
 **How do I read a report in plain words?** Run evalsutra explain --in report.json. It prints the gate, the reason, what was not proven, and the next step. The HTML report starts with the same summary, then charts, filters, and case drill-down. GO_CANDIDATE is still not deployment approval for a release.
 
+**Where is the EvalSutra AI logo and brand kit?** The Drive amber kit lives in assets/brand with 67 files. Pages ships a /brand/ page with downloads, contrast numbers, geometry, and usage rules. The header logo is inline SVG and stays visible with JavaScript off. Mix uses a deep header and a paper reading area. Forks should use their own name.
+
 ## Glossary
 
 | Term | Meaning |

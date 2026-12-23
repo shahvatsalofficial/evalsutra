@@ -74,6 +74,8 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme === 'dark' ? 'dark' : 'light' });
       await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
       await page.goto(`http://127.0.0.1:${port}/html/index.html`, { waitUntil: 'load' });
+      const logoBox = await page.locator('.nav .logo-wrap').boundingBox();
+      if (!logoBox || logoBox.width < 90) errors.push(`${theme} ${width}: header logo too small`);
       await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
       const shot = join(OUT, `home-${theme}-${width}.png`);
       await page.screenshot({ path: shot, fullPage: true });
@@ -86,6 +88,12 @@ try {
       await page.close();
     }
   }
+  const brand = await browser.newPage({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
+  await brand.goto(`http://127.0.0.1:${port}/html/17-brand.html`, { waitUntil: 'load' });
+  const brandLogo = await brand.locator('.nav .logo-wrap svg').count();
+  if (brandLogo < 1) errors.push('brand page logo missing with JavaScript off');
+  await brand.screenshot({ path: join(OUT, 'brand-noscript-390.png'), fullPage: true });
+  await brand.close();
 } finally {
   await browser.close();
   server.close();
