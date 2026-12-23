@@ -185,4 +185,7 @@ test('report-only issue script rejects missing files and workflow stays quote-sa
   const yml = readFileSync(join(root, '.github/workflows/report-only.yml'), 'utf8');
   assert.match(yml, /scripts\/report-only-issue\.mjs/);
   assert.equal(yml.includes("--jq '"), false);
+  const automerge = readFileSync(join(root, '.github/workflows/dependabot-automerge.yml'), 'utf8');
+  assert.match(automerge, /github\.event\.pull_request\.user\.login == 'dependabot\[bot\]'/);
+  assert.equal(automerge.includes("github.actor == 'dependabot[bot]'"), false);
 });
