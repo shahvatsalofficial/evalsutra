@@ -16,6 +16,7 @@ import { passAtK } from '../core/stats.mjs';
 import { install, uninstall, listSkills, ROOT, IDE_DIRS } from './install.mjs';
 import { parseArgv, checkFlags, requireFlag } from './args.mjs';
 import { handleMore, doctorSandbox, copyTemplate, applyPolicy } from './more.mjs';
+import { upgradeCheck } from '../core/upgrade.mjs';
 import { scanPath } from '../core/secretscan.mjs';
 
 export const VERSION = readJson(join(ROOT, 'package.json')).version;
@@ -23,7 +24,7 @@ export const VERSION = readJson(join(ROOT, 'package.json')).version;
 const HELP = {
   _: `EvalSutra AI ${VERSION} — offline, keyless agent evaluation\n\nCommands:\n  demo | doctor | init | validate | run | compare | report | gate\n  install | uninstall | list-skills | matrix | trace | repro | audit\n  verify-report | pass-at-k | intel | scan | deps | expose | import | export\n  sign | verify | map | pack | leak | case | baseline | judge | review | migrate | mcp\n  docs | explain | support-bundle | verify-install | completion | offline-check\n\nRun "evalsutra <command> --help". Global: --json`,
   demo: 'demo [--bad] [--out dir]  Run the bundled demo suite on bundled synthetic observations (works from any folder). --bad uses failing evidence (exit 2).',
-  doctor: 'doctor [--json] [--sandbox]  Print environment and capability facts. --sandbox prints a sandbox verdict.',
+  doctor: 'doctor [--json] [--sandbox] [--upgrade]  Print environment facts. --sandbox prints a sandbox verdict. --upgrade re-grades the demo suite against golden reports.',
   init: 'init [--dir path] [--security] [--template name]  Write a starter suite and observations (never overwrites).',
   validate: 'validate --suite path | validate --kind suite|observations|trace|report|capsule|policy --in path',
   run: 'run --suite path --observations path --out dir [--runner replay|command] [--consent] [--dry-run] [--force]\n  Writes report.json/.md/.html and junit.xml atomically. Refuses to overwrite unless --force. Replay is the default. --runner command needs --consent. --suite and --observations are required.',
@@ -113,7 +114,14 @@ try {
     else if (flagErrors.length) fail(flagErrors.join('\n'), 1);
     else if (flag('help') && HELP[command]) console.log(HELP[command]);
     else if (command === 'doctor') {
-      if (flag('sandbox')) out(doctorSandbox());
+      if (flag('upgrade')) {
+        const suite = readJson(resolve(arg('suite', join(ROOT, 'suites/demo.json'))));
+        const observations = readJson(resolve(arg('observations', join(ROOT, 'examples/demo-observations.json'))));
+        const reportsDir = resolve(arg('reports', join(ROOT, 'fixtures/reports')));
+        const result = upgradeCheck({ suite, observations, reportsDir, provenance: { tool: `evalsutra@${VERSION}`, node: process.version, platform: process.platform } });
+        out(result);
+        if (!result.ok) process.exitCode = 2;
+      } else if (flag('sandbox')) out(doctorSandbox());
       else out({ product: 'EvalSutra AI', version: VERSION, node: process.version, platform: process.platform, scoring: SCORING_VERSION, offlineReplay: true, liveAgentExecution: 'opt-in', networkCalls: 'opt-in intel update only', egress: egressStatement(), skills: listSkills().length });
     } else if (command === 'init') {
       const dir = resolve(arg('dir', '.'));

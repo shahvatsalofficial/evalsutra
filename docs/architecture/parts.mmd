@@ -1,0 +1,8 @@
+flowchart TB
+  evalsutra[evalsutra.mjs CLI]
+  evaluate[evaluate.mjs grader]
+  reporters[index.mjs reporters]
+  offline[offline.mjs allow-list]
+  evalsutra --> evaluate
+  evaluate --> reporters
+  evalsutra --> offline

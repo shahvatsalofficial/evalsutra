@@ -30,8 +30,9 @@ jobs:
           mkdir -p _site
           cp -r documents/evalsutra/html _site/html
           cp -r documents/evalsutra/evidence _site/evidence
-          printf '%s\n' '<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EvalSutra AI: evidence-first AI agent evaluation</title><link rel="canonical" href="https://shahvatsalofficial.github.io/evalsutra/html/index.html"><link rel="icon" href="html/assets/favicon.ico"><link rel="stylesheet" href="html/assets/site.css"></head><body><main class="container" style="padding:2rem"><p><img src="html/assets/logo-horizontal-light.svg" alt="EvalSutra AI" height="40"></p><h1>Check what your AI agent did.</h1><p>Offline, keyless evaluation of recorded evidence. Missing proof is never a pass.</p><p><a href="html/index.html">Open the documentation</a> · <a href="html/17-brand.html">Brand</a> · <a href="html/11-faq-and-glossary.html">FAQ</a></p></main></body></html>' > _site/index.html
+          node scripts/pages-root.mjs _site
           node scripts/pages-extra.mjs _site
+          cp llms.txt llms-full.txt _site/ 2>/dev/null || true
           touch _site/.nojekyll
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

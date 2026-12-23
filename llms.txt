@@ -2,7 +2,7 @@
 
 > Evidence-first, offline, keyless evaluation of AI agents. CLI plus 18 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Zero dependencies, Apache-2.0, created by Vatsal Shah.
 
-EvalSutra 0.7.0 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+EvalSutra 0.8.0 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
 
 ## Docs
 - [Live documentation site](https://shahvatsalofficial.github.io/evalsutra/): same pages as below, rendered
@@ -27,6 +27,10 @@ EvalSutra 0.7.0 grades recorded agent observations with deterministic assertions
 - [Compare](documents/evalsutra/18-compare.md)
 - [Security at a glance](documents/evalsutra/19-security-glance.md)
 - [Stability contract](documents/evalsutra/20-stability.md)
+- [Playground](documents/evalsutra/21-playground.md)
+- [Offline install](documents/evalsutra/22-offline-install.md)
+- [Architecture overview](documents/evalsutra/23-architecture.md)
+- [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## FAQ ids
 what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help contribute license overwrite explain

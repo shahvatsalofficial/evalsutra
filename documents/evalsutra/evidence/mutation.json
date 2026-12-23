@@ -1,8 +1,10 @@
 {
   "mutants": 24,
-  "killed": 24,
-  "survived": 0,
-  "score": 1,
+  "killed": 23,
+  "survived": 1,
+  "score": 0.9583333333333334,
   "floor": 0.6,
-  "survivors": []
+  "survivors": [
+    "packages/core/trace.mjs !==->=== @2481"
+  ]
 }

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HTML = join(ROOT, 'documents/evalsutra/html');
 const OUT = join(ROOT, 'artifacts', 'visual');
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.md': 'text/markdown; charset=utf-8' };
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -70,7 +70,7 @@ if (!axeSrc) errors.push('axe-core is required for the accessibility check');
 
 try {
   for (const theme of ['light', 'dark', 'mix']) {
-    for (const width of [390, 1440]) {
+    for (const width of [360, 375, 390, 768, 1440]) {
       const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme === 'dark' ? 'dark' : 'light' });
       await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
       await page.goto(`http://127.0.0.1:${port}/html/index.html`, { waitUntil: 'load' });
@@ -91,7 +91,7 @@ try {
   server.close();
 }
 
-writeFileSync(join(OUT, 'visual-browser.json'), JSON.stringify({ viewports: [390, 1440], themes: ['light', 'dark', 'mix'], errors, ok: errors.length === 0 }, null, 2) + '\n');
+writeFileSync(join(OUT, 'visual-browser.json'), JSON.stringify({ viewports: [360, 375, 390, 768, 1440], themes: ['light', 'dark', 'mix'], errors, ok: errors.length === 0 }, null, 2) + '\n');
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

@@ -1,0 +1,80 @@
+# CI/CD and release
+
+## Pipeline
+
+Workflows live in `.github/workflows/`. Default permission is `contents: read`. Actions use full commit SHAs.
+
+| Workflow | Runs on | What it does | Required to merge |
+|---|---|---|---|
+| `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
+| `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
+| `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
+| `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; offline-check; claims; FAQ sync; Node permission demo; hostile fuzz; golden benchmark; no-external HTML; SEO/AEO/architecture/compare/brand/ruleset checks; reproducible pack; `doctor --upgrade`; no-egress demo; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
+| `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review (pull requests only); OSV-Scanner, which skips `fixtures/` because those lockfiles are planted test data | OSV scan is required in ruleset-as-code; live classic protection currently requires Secret scan and Dependency review |
+| `dependabot-automerge.yml` | Dependabot pull request | auto-merge only when policy allows | no |
+| `pr-title.yml` | pull request | title lint | yes, in ruleset-as-code; applied to live `main` after this release |
+| `report-only.yml` | weekly, manual | live GitHub settings and discoverability; never fails a pull request | no |
+| `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
+| `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
+| `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
+| `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
+| `publish.yml` | published GitHub release | tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
+
+## Branch protection
+
+`main` accepts changes only through a pull request. The checks marked required above must pass on an up-to-date branch. History is linear, force pushes and deletion are blocked, review conversations must be resolved, and the rules apply to administrators. No approving review is required because there is one maintainer. Secret scanning, push protection and Dependabot alerts are enabled in repository settings.
+
+<!--@diagram:ci-->
+
+## Lessons recorded
+
+| Incident | Cause | Fix |
+|---|---|---|
+| 0.3.0 npm package: README demo failed outside a clone; audit L4 failed | demo used repo-relative paths; CONTRIBUTING.md and CODE_OF_CONDUCT.md not in `files` | added `demo` command; added files; tests assert both |
+| Windows + Node 20 job failed with `Could not find ...tests\*.test.mjs` | PowerShell does not expand globs and Node 20 does not either | `npm test` now runs `node --test`, which discovers files itself |
+
+## Documentation site
+
+`.github/workflows/pages.yml` deploys the generated HTML (`documents/evalsutra/html`) and evidence to GitHub Pages at https://shahvatsalofficial.github.io/evalsutra/ on every push to main that touches `documents/**`, `assets/**`, or the workflow file. Canonical page URLs use the `/html/` path that Pages actually serves. Pages source is set to **GitHub Actions** in repository settings. Always run `node scripts/build-docs.mjs` before committing docs, because the site publishes the committed HTML. The site is a light-first design with an optional dark theme; styles, scripts and figure code live in `documents/site/`. Pages add figures with comment directives such as `<!--@diagram:gate-->`, which stay invisible when the Markdown is read on GitHub.
+
+## Release checklist
+
+1. `npm test` green locally.
+2. `node packages/cli/evalsutra.mjs audit` is `PASS`.
+3. `node scripts/build-docs.mjs` and `node scripts/build-evidence.mjs` re-run; commit results.
+4. Update `CHANGELOG.md`, `package.json` version, `.claude-plugin/plugin.json` version, `CITATION.cff`.
+5. Open a pull request; wait for the required checks; squash merge.
+6. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+7. `release.yml` creates the GitHub Release with the tarball, CycloneDX SBOM, and `SHA256SUMS`.
+8. `publish.yml` publishes to npm with trusted publishing and provenance. A GitHub Release created with `GITHUB_TOKEN` does not start that workflow; recreate the release with maintainer credentials if that happens.
+
+A stranger can check a GitHub Release with:
+
+```bash
+sha256sum -c SHA256SUMS
+gh attestation verify evalsutra-X.Y.Z.tgz --repo shahvatsalofficial/evalsutra
+npm audit signatures
+```
+
+`npm audit signatures` works only after that version is on npm.
+
+## npm publish (maintainer action)
+
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, and `evalsutra@0.7.0` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
+
+```bash
+npm test && node packages/cli/evalsutra.mjs audit   # must be green
+npm pack --dry-run                                  # inspect the file list
+npm publish --access public
+npx -y evalsutra@X.Y.Z doctor                       # verify from a clean folder
+```
+
+Verify the published tarball, not just the repo: a clean-folder run of `npx evalsutra demo` and `npx evalsutra audit` found two packaging bugs in 0.3.0 (see Lessons). Prefer npm **trusted publishing** from GitHub Actions (OIDC, provenance) over a long-lived token.
+
+## Versioning
+
+Semantic versioning. 0.x means the CLI and report format may still change; changes are listed in `CHANGELOG.md`. Report `schemaVersion` changes are called out explicitly.
+
+## Hardening backlog
+
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, and `0.7.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.

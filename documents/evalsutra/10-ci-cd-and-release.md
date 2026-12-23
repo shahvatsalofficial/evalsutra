@@ -2,15 +2,18 @@
 
 ## Pipeline
 
-Workflows live in `.github/workflows/`. Default permission is `contents: read`. Actions are pinned to full commit SHAs and downloaded tools are checked against a SHA-256; Dependabot proposes weekly updates.
+Workflows live in `.github/workflows/`. Default permission is `contents: read`. Actions use full commit SHAs.
 
 | Workflow | Runs on | What it does | Required to merge |
 |---|---|---|---|
 | `ci.yml` tests | push to main, pull request | Ubuntu and Windows × Node 22, 24, 26: tests, validate, doctor, `check:docs`, audit, docs freshness, visual contract | yes, through the single check `CI gate` |
 | `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
-| `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; offline-check; claims; FAQ sync; Node permission demo; hostile fuzz; golden benchmark; no-external HTML; no-egress demo; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
-| `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review (pull requests only) | yes |
+| `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; offline-check; claims; FAQ sync; Node permission demo; hostile fuzz; golden benchmark; no-external HTML; SEO/AEO/architecture/compare/brand/ruleset checks; reproducible pack; `doctor --upgrade`; no-egress demo; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
+| `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review (pull requests only); OSV-Scanner, which skips `fixtures/` because those lockfiles are planted test data | OSV scan is required in ruleset-as-code; live classic protection currently requires Secret scan and Dependency review |
+| `dependabot-automerge.yml` | Dependabot pull request | auto-merge only when policy allows | no |
+| `pr-title.yml` | pull request | title lint | yes, in ruleset-as-code; applied to live `main` after this release |
+| `report-only.yml` | weekly, manual | live GitHub settings and discoverability; never fails a pull request | no |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
@@ -74,4 +77,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, and `0.7.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, and `0.7.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.

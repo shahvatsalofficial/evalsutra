@@ -1,0 +1,20 @@
+{
+  "description": "Offline, keyless AI agent evaluation CLI. Grade recorded evidence, keep missing proof inconclusive, and gate releases without calling a model.",
+  "homepage": "https://shahvatsalofficial.github.io/evalsutra/",
+  "topics": [
+    "ai-agents",
+    "evaluation",
+    "llm-evals",
+    "agent-testing",
+    "offline",
+    "cli",
+    "nodejs",
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "copilot",
+    "release-gate",
+    "regression-testing"
+  ]
+}

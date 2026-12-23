@@ -1,0 +1,5 @@
+flowchart LR
+  suite[Read suite] --> grade[Grade assertions]
+  obs[Read observations] --> grade
+  grade --> gate[Compute gate]
+  gate --> write[Atomic report write]

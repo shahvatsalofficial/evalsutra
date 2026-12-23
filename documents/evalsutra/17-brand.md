@@ -20,4 +20,4 @@ Pages support Auto, Light, Dark, and Mix. Mix keeps a paper reading area and a d
 - Forks should use their own name and logo.
 - Amber `#B56C00` is for large graphics, not body text.
 
-Downloads live in `assets/brand/`. Social preview: `assets/brand/png/github-social-preview-1280x640.png`.
+Downloads live in `assets/brand/` (SVG, PNG, JPEG, ICO) copied from the Drive brand kit. Social preview: `assets/brand/png/github-social-preview-1280x640.png`. Share card: `assets/brand/png/social-card-1200x630.png`. Pages ships `site.webmanifest` with 192 and 512 icons.

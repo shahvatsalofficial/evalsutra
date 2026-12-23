@@ -1,0 +1,28 @@
+{
+  "name": "protect-main",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": { "ref_name": { "include": ["refs/heads/main"], "exclude": [] } },
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    { "type": "required_linear_history" },
+    { "type": "pull_request", "parameters": { "required_approving_review_count": 0, "dismiss_stale_reviews_on_push": true, "require_code_owner_review": false, "require_last_push_approval": false, "required_review_thread_resolution": true } },
+    { "type": "required_status_checks", "parameters": { "strict_required_status_checks_policy": true, "do_not_enforce_on_create": false, "required_status_checks": [
+      { "context": "CI gate" },
+      { "context": "Package smoke test" },
+      { "context": "Workflow lint" },
+      { "context": "Secret scan" },
+      { "context": "Dependency review" },
+      { "context": "OSV scan" },
+      { "context": "CodeQL (javascript-typescript)" },
+      { "context": "CodeQL (actions)" },
+      { "context": "Visual contract (ubuntu-latest)" },
+      { "context": "Visual contract (windows-latest)" },
+      { "context": "Coverage floor" },
+      { "context": "Mutation score" },
+      { "context": "Alpine Node 22" },
+      { "context": "PR title lint" }
+    ] } }
+  ]
+}

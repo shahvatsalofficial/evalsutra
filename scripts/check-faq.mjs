@@ -15,7 +15,9 @@ const pages = readFileSync(join(ROOT, 'documents/evalsutra/11-faq-and-glossary.m
 const llms = readFileSync(join(ROOT, 'llms.txt'), 'utf8');
 for (const item of faq.items) {
   if (!item.q || !item.a) errors.push(`faq item missing q/a: ${item.id}`);
-  if (item.a.split(/\s+/).length > 60) errors.push(`faq answer over 60 words: ${item.id}`);
+  const words = item.a.split(/\s+/).length;
+  if (words > 60) errors.push(`faq answer over 60 words: ${item.id}`);
+  if (words < 40) errors.push(`faq answer under 40 words: ${item.id}`);
   if (!pages.includes(item.q)) errors.push(`Pages FAQ missing question: ${item.q}`);
   if (!llms.includes(item.q) && !llms.includes(item.id)) errors.push(`llms.txt missing FAQ id or question: ${item.id}`);
 }

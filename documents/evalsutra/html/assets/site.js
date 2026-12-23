@@ -46,6 +46,17 @@
     var s = document.createElement('span'); s.className = 'lbl'; s.textContent = 'Copy'; b.appendChild(s); b.addEventListener('click', function () { copy(pre.innerText.replace(/\n$/, ''), b); }); w.appendChild(b);
   });
 
+  var search = document.getElementById('doc-search');
+  if (search) {
+    search.addEventListener('input', function () {
+      var q = String(search.value || '').trim().toLowerCase().slice(0, 80);
+      document.querySelectorAll('.side a, .prose h2, .prose h3, .card').forEach(function (el) {
+        if (!q) { el.hidden = false; return; }
+        el.hidden = (el.textContent || '').toLowerCase().indexOf(q) === -1;
+      });
+    });
+  }
+
   var links = document.querySelectorAll('.toc-r a');
   if (links.length && 'IntersectionObserver' in window) {
     var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });

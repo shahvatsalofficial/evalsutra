@@ -1,0 +1,4 @@
+flowchart TB
+  local[Local JSON in] --> core[Default replay]
+  core --> disk[Local reports out]
+  optin[Opt-in intel --network or runner --consent] -.-> net[Network or process]

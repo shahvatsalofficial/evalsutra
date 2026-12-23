@@ -35,6 +35,18 @@ jobs:
       - run: node scripts/hostile-fuzz.mjs
       - run: node scripts/golden-benchmark.mjs
       - run: node scripts/check-no-external.mjs
+      - run: node scripts/check-seo.mjs
+      - run: node scripts/check-aeo.mjs
+      - run: node scripts/check-architecture.mjs
+      - run: node scripts/check-compare.mjs
+      - run: node scripts/check-workflows.mjs
+      - run: node scripts/check-brand.mjs
+      - run: node scripts/check-ruleset.mjs
+      - run: node scripts/check-repo-settings.mjs
+      - run: node scripts/check-discoverability.mjs
+      - run: node scripts/automerge-policy.mjs
+      - run: node scripts/reproducible-pack.mjs
+      - run: node packages/cli/evalsutra.mjs doctor --upgrade
       - name: Install the packed tarball in a clean folder and run it
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
