@@ -47,6 +47,7 @@
     "check:aeo": "node scripts/check-aeo.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
     "check:compare": "node scripts/check-compare.mjs",
+    "build:compare": "node scripts/build-compare.mjs",
     "check:workflows": "node scripts/check-workflows.mjs",
     "check:brand": "node scripts/check-brand.mjs",
     "check:ruleset": "node scripts/check-ruleset.mjs",
