@@ -178,3 +178,11 @@ test('quality check scripts pass clean and reject planted bad titles', () => {
   const good = spawnSync(process.execPath, [join(root, 'scripts/check-pr-title.mjs'), 'feat: leftover 0.8.0 checks'], { encoding: 'utf8', cwd: root });
   assert.equal(good.status, 0, good.stderr);
 });
+
+test('report-only issue script rejects missing files and workflow stays quote-safe', () => {
+  const missing = spawnSync(process.execPath, [join(root, 'scripts/report-only-issue.mjs')], { encoding: 'utf8', cwd: root, env: { ...process.env, SETTINGS_FILE: '', DISCOVER_FILE: '' } });
+  assert.equal(missing.status, 1);
+  const yml = readFileSync(join(root, '.github/workflows/report-only.yml'), 'utf8');
+  assert.match(yml, /scripts\/report-only-issue\.mjs/);
+  assert.equal(yml.includes("--jq '"), false);
+});

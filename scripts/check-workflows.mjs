@@ -30,5 +30,8 @@ if (!security.includes('harden-runner')) errors.push('security.yml missing harde
 const automerge = readFileSync(join(dir, 'dependabot-automerge.yml'), 'utf8');
 if (automerge.includes('pull_request_target')) errors.push('automerge must not use pull_request_target');
 if (!automerge.includes('dependabot/fetch-metadata@')) errors.push('automerge missing fetch-metadata');
+const reportOnly = readFileSync(join(dir, 'report-only.yml'), 'utf8');
+if (!reportOnly.includes('scripts/report-only-issue.mjs')) errors.push('report-only.yml must call scripts/report-only-issue.mjs');
+if (reportOnly.includes("--jq '")) errors.push('report-only.yml must not use single-quoted jq');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 console.log('workflows ok');
