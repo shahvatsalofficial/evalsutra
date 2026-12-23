@@ -17,7 +17,10 @@ const need = [
   'assets/brand/png/github-social-preview-1280x640.png',
   'documents/evalsutra/html/index.html',
   'documents/evalsutra/html/assets/logo.svg',
-  'documents/evalsutra/html/assets/favicon.ico'
+  'documents/evalsutra/html/assets/favicon.ico',
+  'documents/evalsutra/html/assets/favicon.svg',
+  'documents/evalsutra/html/assets/evalsutra-brand-kit.zip',
+  'documents/evalsutra/html/17-brand.html'
 ];
 for (const p of need) if (!existsSync(join(ROOT, p))) errors.push(`missing ${p}`);
 
@@ -26,10 +29,11 @@ if (!logo.includes('#8A5300') || !logo.includes('#B56C00')) errors.push('assets/
 
 const html = readFileSync(join(ROOT, 'documents/evalsutra/html/index.html'), 'utf8');
 if (!html.includes('name="viewport"')) errors.push('docs HTML missing viewport');
-if (!html.includes('assets/logo.svg')) errors.push('docs HTML missing logo');
-if (!html.includes('logo-horizontal-light.svg') || !html.includes('logo-horizontal-dark.svg')) errors.push('docs HTML missing Drive horizontal logos');
+if (!html.includes('logo-light') || !html.includes('logo-dark') || !html.includes('<svg')) errors.push('docs HTML missing inline Drive logos');
+if (!html.includes('assets/favicon.svg')) errors.push('docs HTML missing favicon.svg');
 if (!html.includes('aria-label="EvalSutra AI home"')) errors.push('docs HTML brand link missing accessible name');
-if (html.includes('logo-horizontal-dark.svg') && html.includes('logo-dark" src=') && /logo-dark"[^>]*alt=""/.test(html)) errors.push('dark logo image missing alt text');
+const brandPage = readFileSync(join(ROOT, 'documents/evalsutra/html/17-brand.html'), 'utf8');
+if (!brandPage.includes('6.33:1') || !brandPage.includes('evalsutra-brand-kit.zip')) errors.push('brand page missing contrast numbers or zip');
 const horiz = readFileSync(join(ROOT, 'assets/brand/svg/logo-horizontal-light.svg'), 'utf8');
 if (!horiz.includes('#8A5300') || !horiz.includes('#B56C00')) errors.push('horizontal logo is not the Drive amber mark');
 

@@ -20,4 +20,4 @@ npx evalsutra migrate --in old.json
 npx evalsutra doctor --upgrade
 ```
 
-Golden demo reports for every released version from 0.3.0 through 0.8.0 live in `fixtures/reports/` and must verify.
+Golden demo reports for every released version from 0.3.0 through 0.8.1 live in `fixtures/reports/` and must verify.

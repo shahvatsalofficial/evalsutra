@@ -2,10 +2,14 @@
 
 ## Unreleased
 
-- Public docs now record that npm trusted publishing published `evalsutra@0.8.0` with provenance. Golden demo report `0.8.0` is in `fixtures/reports/`. Compare page and CSV are generated from `data/compare.json`.
+## 0.8.1 (2026-12-23)
+
+- Brand kit and Pages brand tasks: 67 Drive files including `brand-kit.html`, `/brand/` page with downloads and WCAG contrast numbers, inline SVG header logo, `favicon.svg`, Mix header versus reading-area lockups, HTML report logo and data-URI favicon, brand zip, and planted-bad brand checks.
+- Replay stays the default. Signatures stay Ed25519. OpenSSF Gold is not claimed.
 
 ## 0.8.0 (2026-12-23)
 
+- Public docs now record that npm trusted publishing published `evalsutra@0.8.0` with provenance. Golden demo report `0.8.0` is in `fixtures/reports/`. Compare page and CSV are generated from `data/compare.json`.
 - Remaining Open Contribution work in one release: Pages playground and search, mobile bottom nav, real Pages root, HTML report summary/charts/filters/drill-down, `doctor --upgrade` against golden reports from 0.3.0 through 0.7.0, Drive brand kit files, web manifest, architecture diagrams and ADRs, compare data, FAQ answer pages, SEO/AEO checks, ruleset-as-code, Dependabot automerge policy, OSV scan, PR title lint, report-only live settings checks, reproducible pack check.
 - OSV-Scanner skips `fixtures/` because those lockfiles are planted test data, not product dependencies. Report-only issue updates run through `scripts/report-only-issue.mjs` so workflow lint stays clean. Dependabot automerge checks `pull_request.user.login` instead of spoofable `github.actor`.
 - The 10,000-file secret-scan test now asserts file count and a clean result. Duration stays report-only on shared CI runners.
