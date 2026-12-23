@@ -32,8 +32,8 @@ export function gradePlayground(suite, observations) {
     const sourceType = obs?.sourceType || (obs ? 'unspecified' : null);
     const assertions = [];
     for (const a of item.assertions ?? []) {
-      let status = 'inconclusive';
-      let reason = 'MISSING';
+      let status;
+      let reason;
       if (!obs) {
         status = 'inconclusive';
         reason = 'NO_OBSERVATION';
