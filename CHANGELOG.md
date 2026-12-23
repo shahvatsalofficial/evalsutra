@@ -5,6 +5,7 @@
 ## 0.8.1 (2026-12-23)
 
 - Brand kit and Pages brand tasks: 67 Drive files including `brand-kit.html`, `/brand/` page with downloads and WCAG contrast numbers, inline SVG header logo, `favicon.svg`, Mix header versus reading-area lockups, HTML report logo and data-URI favicon, brand zip, and planted-bad brand checks.
+- Public docs now record that npm trusted publishing published `evalsutra@0.8.1` with provenance.
 - Replay stays the default. Signatures stay Ed25519. OpenSSF Gold is not claimed.
 
 ## 0.8.0 (2026-12-23)
