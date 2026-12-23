@@ -1070,7 +1070,7 @@ npm audit signatures
 
 ## npm publish (maintainer action)
 
-Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, and `evalsutra@0.7.0` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, and `evalsutra@0.8.0` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
 
 ```bash
 npm test && node packages/cli/evalsutra.mjs audit   # must be green
@@ -1087,7 +1087,7 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, and `0.7.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, and `0.8.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
 
 
 # FAQ and glossary
@@ -1272,14 +1272,14 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
-| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, and `0.7.0` |
+| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, and `0.8.0` |
 | Signed releases, SBOM, Scorecard | SBOM, checksums, and GitHub artifact attestation on the GitHub Release; Scorecard runs; npm provenance is on the published tarball |
 
 ## Next milestones
 
 1. **0.6**: shipped. Sandboxed local runner behind explicit consent, scan, intel, templates.
 2. **0.7**: shipped. Offline proof, atomic writes, explain, FAQ source, Mix themes, threat model, brand page.
-3. **0.8**: this release. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
+3. **0.8**: shipped. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
 4. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
@@ -1515,14 +1515,14 @@ EvalSutra is an offline evidence gate. Other tools often run live agents or host
 
 | Tool | Choose them if | Choose EvalSutra if |
 |---|---|---|
-| promptfoo | you want live prompt matrices and a hosted UI | you need an offline gate on recorded agent evidence |
-| DeepEval | you want Python metrics and live model calls | you need keyless replay and honest inconclusive results |
-| Inspect AI | you want a full eval harness that runs models | you already have traces and need a release gate |
-| Ragas | you score RAG answers with model judges | a judge must never prove a pass alone |
-| Langfuse | you want hosted traces and dashboards | data must stay on your machine by default |
-| Phoenix | you want observability UI | you need a local, zero-dependency CLI |
+| promptfoo | live prompt matrices and hosted UI | offline, keyless replay on recorded evidence |
+| DeepEval | Python metrics and live model calls | offline, keyless replay on recorded evidence |
+| Inspect AI | full eval harness that runs models | offline, keyless replay on recorded evidence |
+| Ragas | RAG scoring with model judges | offline, keyless replay on recorded evidence |
+| Langfuse | hosted traces and dashboards | offline, keyless replay on recorded evidence |
+| Phoenix | observability UI | offline, keyless replay on recorded evidence |
 
-EvalSutra can import some recorded traces (`evalsutra import`). It does not replace a live runner. Numbers on this page are product facts from `data/compare.json`, dated 2026-12-23, not a speed benchmark. Download: `data/compare.json`.
+EvalSutra can import some recorded traces (`evalsutra import`). It does not replace a live runner. Numbers on this page are product facts from `data/compare.json`, dated 2026-12-23, not a speed benchmark. Download: `data/compare.json` and `data/compare.csv`.
 
 Rival tools win on live runs and hosted dashboards. EvalSutra wins on offline, keyless replay and honest inconclusive results.
 
@@ -1544,7 +1544,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | OSV | Scan of repository manifests | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
 | Scorecard | Runs; score is whatever the public Scorecard reports | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra) |
 | SLSA | GitHub artifact attestation on the release tarball. Not a claimed SLSA level 3 | [release workflow](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/release.yml) |
-| npm provenance | Trusted publishing on published 0.5.2, 0.5.3, 0.5.4, 0.6.0, and 0.7.0. 0.8.0 publishes only after this release tag | [npm](https://www.npmjs.com/package/evalsutra) |
+| npm provenance | Trusted publishing on published 0.5.2, 0.5.3, 0.5.4, 0.6.0, 0.7.0, and 0.8.0 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Support | Latest 0.x only. Node 22+ | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
 | CVE path | GitHub Security Advisory, then CVE if GitHub assigns one | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
 
@@ -1573,7 +1573,7 @@ npx evalsutra migrate --in old.json
 npx evalsutra doctor --upgrade
 ```
 
-Golden demo reports for every released version from 0.3.0 through 0.7.0 live in `fixtures/reports/` and must verify.
+Golden demo reports for every released version from 0.3.0 through 0.8.0 live in `fixtures/reports/` and must verify.
 
 
 # Playground

@@ -40,11 +40,12 @@ FAQ source: [`docs/faq.json`](docs/faq.json). Offline check: `npx evalsutra offl
 
 | Tool | Use it when | Use EvalSutra when |
 |---|---|---|
-| promptfoo | you want live prompt matrices | you need an offline gate on recorded evidence |
-| DeepEval | you want Python metrics and live model calls | you need keyless replay |
-| Inspect AI | you want a harness that runs models | you already have traces |
-| Ragas | you score RAG with model judges | a judge must never prove a pass |
-| Langfuse / Phoenix | you want hosted traces and dashboards | data must stay local by default |
+| promptfoo | live prompt matrices and hosted UI | offline, keyless replay on recorded evidence |
+| DeepEval | Python metrics and live model calls | offline, keyless replay on recorded evidence |
+| Inspect AI | full eval harness that runs models | offline, keyless replay on recorded evidence |
+| Ragas | RAG scoring with model judges | offline, keyless replay on recorded evidence |
+| Langfuse | hosted traces and dashboards | offline, keyless replay on recorded evidence |
+| Phoenix | observability UI | offline, keyless replay on recorded evidence |
 
 ## Why agent evaluation needs this
 

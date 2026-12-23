@@ -27,6 +27,6 @@ Verified locally on Windows 11, Node 24 (`npm test`: 191 tests, 2 skipped symlin
 | Playground subset, report charts, doctor --upgrade goldens, Drive manifest icons, architecture/compare/SEO checks | Implemented | leftovers-08 tests, `check-seo`, `check-aeo`, `fixtures/reports` |
 | Live IDE skill discovery, Sigstore keyless, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; signatures are Ed25519 |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
-| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, and `0.7.0` with provenance | GitHub Actions runs on those release tags |
+| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, and `0.8.0` with provenance | GitHub Actions runs on those release tags |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.

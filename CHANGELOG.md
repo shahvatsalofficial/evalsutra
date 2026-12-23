@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Public docs now record that npm trusted publishing published `evalsutra@0.8.0` with provenance. Golden demo report `0.8.0` is in `fixtures/reports/`. Compare page and CSV are generated from `data/compare.json`.
+
 ## 0.8.0 (2026-12-23)
 
 - Remaining Open Contribution work in one release: Pages playground and search, mobile bottom nav, real Pages root, HTML report summary/charts/filters/drill-down, `doctor --upgrade` against golden reports from 0.3.0 through 0.7.0, Drive brand kit files, web manifest, architecture diagrams and ADRs, compare data, FAQ answer pages, SEO/AEO checks, ruleset-as-code, Dependabot automerge policy, OSV scan, PR title lint, report-only live settings checks, reproducible pack check.
