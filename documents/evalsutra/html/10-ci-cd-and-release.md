@@ -45,7 +45,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 4. Update `CHANGELOG.md`, `package.json` version, `.claude-plugin/plugin.json` version, `CITATION.cff`.
 5. Open a pull request; wait for the required checks; squash merge.
 6. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-7. `release.yml` creates the GitHub Release with the tarball, CycloneDX SBOM, and `SHA256SUMS`.
+7. `release.yml` builds the offline kit, installs it once, signs `SHA256SUMS` with Sigstore cosign, and creates the GitHub Release with the tarball, file manifest, CycloneDX SBOM, `SHA256SUMS` and `SHA256SUMS.sigstore.json`. See [Offline install](22-offline-install.md).
 8. `publish.yml` publishes to npm with trusted publishing and provenance. A GitHub Release created with `GITHUB_TOKEN` does not start that workflow; recreate the release with maintainer credentials if that happens.
 
 A stranger can check a GitHub Release with:

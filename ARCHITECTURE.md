@@ -23,6 +23,6 @@ Read a suite and observations, apply deterministic assertions, write a report, a
 
 ## Trust boundary
 
-Default replay reads local JSON and writes local reports. `intel update --network` and `run --runner command --consent` are opt-in. Live IDE skill discovery is unverified. Signatures are Ed25519, not Sigstore. OpenSSF Gold is not claimed.
+Default replay reads local JSON and writes local reports. `intel update --network` and `run --runner command --consent` are opt-in. Live IDE skill discovery is unverified. Report signatures are Ed25519; `release.yml` signs release `SHA256SUMS` with Sigstore. OpenSSF Gold is not claimed.
 
 Diagrams: [docs/architecture/](docs/architecture/). Decision records: [docs/adr/](docs/adr/). Full chapter: [documents/evalsutra/03-architecture.md](documents/evalsutra/03-architecture.md).

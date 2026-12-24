@@ -3,13 +3,15 @@ on:
   push:
     tags: ['v*']
 permissions:
-  contents: write
-  id-token: write
-  attestations: write
+  contents: read
 jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write # create the GitHub Release
+      id-token: write # keyless signing and attestation
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,12 +25,21 @@ jobs:
         run: node scripts/check-release.mjs
       - run: npm test
       - run: node packages/cli/evalsutra.mjs audit
-      - name: Pack, SBOM, checksums
+      - name: Offline kit (tarball, manifest, SBOM, checksums) and install check
         run: |
-          mkdir -p "$RUNNER_TEMP/release"
-          npm pack --pack-destination "$RUNNER_TEMP/release"
-          node scripts/sbom.mjs "$RUNNER_TEMP/release"
-          node scripts/checksums.mjs "$RUNNER_TEMP/release"
+          node scripts/offline-kit.mjs --out "$RUNNER_TEMP/release"
+          node scripts/offline-verify.mjs "$RUNNER_TEMP/release"
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: 'v3.1.7'
+      - name: Sign SHA256SUMS (Sigstore keyless) and verify the bundle
+        run: |
+          KIT="$RUNNER_TEMP/release"
+          cosign sign-blob --yes --bundle "$KIT/SHA256SUMS.sigstore.json" "$KIT/SHA256SUMS"
+          cosign verify-blob --bundle "$KIT/SHA256SUMS.sigstore.json" \
+            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/tags/$GITHUB_REF_NAME" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+            "$KIT/SHA256SUMS"
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ runner.temp }}/release/evalsutra-*.tgz

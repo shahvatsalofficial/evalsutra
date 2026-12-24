@@ -42,6 +42,7 @@ jobs:
       - run: node scripts/check-workflows.mjs
       - run: node scripts/check-brand.mjs
       - run: node scripts/check-ruleset.mjs
+      - run: node scripts/check-signing.mjs
       - run: node scripts/check-repo-settings.mjs
       - run: node scripts/check-discoverability.mjs
       - run: node scripts/automerge-policy.mjs

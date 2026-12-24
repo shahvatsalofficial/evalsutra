@@ -11,6 +11,6 @@ EvalSutra grades recorded evidence. Default replay reads local JSON and writes l
 
 ## Trust boundary
 
-`intel update --network` and `run --runner command --consent` are opt-in. Signatures are Ed25519, not Sigstore. OpenSSF Gold is not claimed.
+`intel update --network` and `run --runner command --consent` are opt-in. Report signatures are Ed25519; `release.yml` signs release `SHA256SUMS` with Sigstore. OpenSSF Gold is not claimed.
 
 Diagrams live in `docs/architecture/`. Decision records live in `docs/adr/`. Root overview: `ARCHITECTURE.md`.

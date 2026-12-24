@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Offline kit for releases: tarball, per-file manifest, CycloneDX SBOM and `SHA256SUMS`.
+- `release.yml` signs `SHA256SUMS` with Sigstore cosign (keyless). README and SECURITY.md print the certificate identity, issuer and verify command. The signing step first runs at the next tag.
+- Changed: `verify-install` now checks every installed file against `install-manifest.sha256` inside the package, or a trusted copy with `--manifest`. It names changed, missing, extra and symlinked files and exits 1 (was 4). With no manifest, such as in a source checkout, it now exits 1 instead of reporting success.
+- Removed: the `SHA256SUMS.sig` plus `release.pub` check inside `verify-install`, which trusted a key found in the folder being checked. `evalsutra verify` is unchanged.
+- CI: kit install and tamper check (networking disabled on Linux), and a two-clean-copies byte comparison of the tarball, both required by the CI gate.
+- Fixed: `offline-kit.mjs` failed to start npm on Windows.
+
 ## 0.8.1 (2026-12-23)
 
 - Brand kit and Pages brand tasks: 67 Drive files including `brand-kit.html`, `/brand/` page with downloads and WCAG contrast numbers, inline SVG header logo, `favicon.svg`, Mix header versus reading-area lockups, HTML report logo and data-URI favicon, brand zip, and planted-bad brand checks.
