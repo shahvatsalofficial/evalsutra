@@ -75,7 +75,8 @@ test('F14 every released golden report verifies and doctor --upgrade is clean', 
 
 test('F2 verify-install stays offline and brand files exist', () => {
   const v = run('verify-install', '--json');
-  assert.equal(v.status, 0, v.stderr);
+  assert.equal(v.status, 1, v.stderr);
+  assert.match(v.stdout, /no-manifest/);
   assert.ok(readdirSync(join(root, 'assets/brand/svg')).includes('logo-horizontal-light.svg'));
 });
 

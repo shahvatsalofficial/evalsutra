@@ -104,12 +104,11 @@ test('F10 support-bundle redacts a planted key', () => {
   assert.match(body, /REDACTED/);
 });
 
-test('F2 verify-install hashes package files', () => {
+test('F2 verify-install in a source checkout has no manifest and does not claim success', () => {
   const result = verifyInstall({ dir: root });
-  assert.equal(result.ok, true);
-  assert.ok(result.files > 5);
-  const cliResult = run('verify-install');
-  assert.equal(cliResult.status, 0, cliResult.stderr);
+  assert.equal(result.ok, false);
+  assert.equal(result.mode, 'no-manifest');
+  assert.equal(run('verify-install').status, 1);
 });
 
 test('F14 a 0.6-shaped report without environment still verifies', () => {

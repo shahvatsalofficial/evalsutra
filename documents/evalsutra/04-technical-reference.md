@@ -75,7 +75,7 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `docs` | print the offline FAQ from `docs/faq.json` |
 | `explain --in report.json` | plain-language gate, reason, and next step |
 | `support-bundle --in file --out dir` | redacted diagnostic bundle; never prints secret values |
-| `verify-install [--dir path]` | hash installed package files; uses `SHA256SUMS` when present |
+| `verify-install [--dir path] [--manifest file]` | check every installed file against the manifest; exit 0 or 1; no network |
 | `completion --shell bash\|powershell` | print a shell completion script |
 | `offline-check` | fail if default packages import network or process APIs |
 

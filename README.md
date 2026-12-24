@@ -110,6 +110,30 @@ Re-create everything yourself: `npm test`, `node packages/cli/evalsutra.mjs audi
 - **Reports:** JSON, Markdown, accessible HTML (no scripts), JUnit.
 - **18 agent skills** for Claude Code, Cursor, Codex, Gemini CLI and Copilot, with safe `install` / `uninstall`.
 
+## Offline install
+
+From version 0.9.0, a GitHub Release carries an offline kit: the tarball, a per-file manifest, an SBOM, `SHA256SUMS` and a Sigstore bundle. Copy it to a machine with no network, then:
+
+```bash
+cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json --trusted-root trusted_root.json --certificate-identity https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z --certificate-oidc-issuer https://token.actions.githubusercontent.com
+sha256sum -c SHA256SUMS
+npm install --offline --ignore-scripts ./evalsutra-X.Y.Z.tgz
+npx --no-install evalsutra verify-install --manifest evalsutra-X.Y.Z.manifest.sha256
+```
+
+Real output from a kit built from this source (exit code 0; a changed file is named and the exit code is 1):
+
+```json
+{
+  "ok": true,
+  "mode": "trusted-manifest",
+  "files": 529,
+  "problems": []
+}
+```
+
+Signature identity: `https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z`, issuer `https://token.actions.githubusercontent.com`. Windows commands, how to get `trusted_root.json`, and limits: [Offline install](documents/evalsutra/22-offline-install.md).
+
 ## Commands
 
 ```text
@@ -192,7 +216,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 **How this repo protects itself:** `main` accepts pull requests only. Live required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. This release also runs OSV scan and PR title lint; ruleset-as-code lists those as required and they are applied to live `main` after merge. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. OSV-Scanner skips `fixtures/` because those lockfiles are planted test data.
 
-**Not claimed:** Sigstore keyless signing, a separate public demo repository with a blocked pull request, OpenSSF Gold.
+**Not claimed:** Sigstore signing of evaluation reports (only release `SHA256SUMS` is signed that way, starting with the first tag after 0.8.1), a single-file executable, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 
 **Unverified:** skill discovery inside live Cursor, Codex, Gemini CLI and Copilot; Linux and macOS results other than the public CI history.
 

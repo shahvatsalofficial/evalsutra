@@ -5,6 +5,8 @@ es-loc-*/
 es-10k-*/
 *.log
 *.tgz
+# Written by prepack, removed by postpack.
+/install-manifest.sha256
 .env
 .env.*
 !.env.example

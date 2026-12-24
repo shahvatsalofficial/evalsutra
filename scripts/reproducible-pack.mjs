@@ -1,41 +1,65 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
+// Two clean builds must give byte-identical tarballs. Default: two fresh copies of the checkout with
+// different file times. --a dir --b dir compares two given source folders.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, utimesSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, dirname } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runNpm } from './npm-cli.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-function npmCli() {
-  const candidates = [
-    join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js'),
-    join(dirname(process.execPath), '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js')
-  ];
-  const found = candidates.find(p => existsSync(p));
-  if (!found) throw new Error('npm-cli.js not found next to this Node install');
-  return found;
+export function cleanCopy(from, to, files, mtime) {
+  for (const file of files) {
+    mkdirSync(dirname(join(to, file)), { recursive: true });
+    copyFileSync(join(from, file), join(to, file));
+    utimesSync(join(to, file), mtime, mtime);
+  }
 }
 
-function packOnce() {
-  const dir = mkdtempSync(join(tmpdir(), 'es-pack-'));
-  const r = spawnSync(process.execPath, [npmCli(), 'pack', '--pack-destination', dir], { cwd: ROOT, encoding: 'utf8' });
-  if (r.status !== 0) {
-    rmSync(dir, { recursive: true, force: true });
-    throw new Error(r.stderr || r.stdout || 'npm pack failed');
+export function packDir(dir, out) {
+  runNpm(['pack', '--pack-destination', out], dir);
+  return join(out, readdirSync(out).find(n => n.endsWith('.tgz')));
+}
+
+export function compareTarballs(a, b) {
+  const [x, y] = [a, b].map(path => readFileSync(path));
+  const hex = buf => createHash('sha256').update(buf).digest('hex');
+  return { ok: x.equals(y), a: hex(x), b: hex(y) };
+}
+
+function checkoutFiles() {
+  const r = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`git ls-files failed: ${r.stderr}`);
+  return r.stdout.split('\0').filter(Boolean);
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const work = mkdtempSync(join(tmpdir(), 'es-repro-'));
+  let code = 1;
+  try {
+    const value = name => { const at = process.argv.indexOf(name); return at > 0 ? process.argv[at + 1] : undefined; };
+    let a = value('--a');
+    let b = value('--b');
+    if (Boolean(a) !== Boolean(b)) throw new Error('--a and --b go together');
+    if (!a) {
+      const files = checkoutFiles();
+      [a, b] = [join(work, 'a'), join(work, 'b')];
+      cleanCopy(ROOT, a, files, 1_000_000_000);
+      cleanCopy(ROOT, b, files, 1_700_000_000);
+    }
+    const [outA, outB] = ['out-a', 'out-b'].map(name => { mkdirSync(join(work, name)); return join(work, name); });
+    const result = compareTarballs(packDir(resolve(a), outA), packDir(resolve(b), outB));
+    if (!result.ok) console.error(`reproducible pack mismatch ${result.a} != ${result.b}`);
+    else { console.log(`reproducible pack ok: ${result.a}`); code = 0; }
+  } catch (error) {
+    console.error(`reproducible-pack: ${error.message}`);
+  } finally {
+    rmSync(work, { recursive: true, force: true });
   }
-  const tgz = readdirSync(dir).find(n => n.endsWith('.tgz'));
-  const hex = createHash('sha256').update(readFileSync(join(dir, tgz))).digest('hex');
-  rmSync(dir, { recursive: true, force: true });
-  return hex;
+  process.exit(code);
 }
-const a = packOnce();
-const b = packOnce();
-if (a !== b) {
-  console.error(`reproducible pack mismatch ${a} != ${b}`);
-  process.exit(1);
-}
-console.log(`reproducible pack ok: ${a}`);

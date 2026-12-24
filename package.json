@@ -16,7 +16,7 @@
     ".": {"types": "./packages/index.d.ts", "import": "./packages/index.mjs"},
     "./package.json": "./package.json"
   },
-  "files": ["packages", ".agents", "skills", ".claude-plugin", "suites", "examples", "policies", "schemas", "docs", "data", "assets", "intel", "rules", "fixtures", "action.yml", "LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "CITATION.cff", "llms.txt", "llms-full.txt", "ARCHITECTURE.md", "documents", "README.md", "SECURITY.md", "CHANGELOG.md"],
+  "files": ["packages", ".agents", "skills", ".claude-plugin", "suites", "examples", "policies", "schemas", "docs", "data", "assets", "intel", "rules", "fixtures", "action.yml", "LICENSE", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SUPPORT.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "CITATION.cff", "llms.txt", "llms-full.txt", "ARCHITECTURE.md", "documents", "README.md", "install-manifest.sha256", "SECURITY.md", "CHANGELOG.md"],
   "scripts": {
     "test": "node --test --test-concurrency=1",
     "check:links": "node scripts/check-playbook-links.mjs --offline",
@@ -56,6 +56,10 @@
     "check:repo-settings": "node scripts/check-repo-settings.mjs",
     "check:pr-title": "node scripts/check-pr-title.mjs",
     "offline:kit": "node scripts/offline-kit.mjs",
+    "offline:verify": "node scripts/offline-verify.mjs artifacts/offline-kit",
+    "check:signing": "node scripts/check-signing.mjs",
+    "prepack": "node scripts/pack-manifest.mjs",
+    "postpack": "node scripts/pack-manifest.mjs --clean",
     "sbom": "node scripts/sbom.mjs",
     "checksums": "node scripts/checksums.mjs"
   }

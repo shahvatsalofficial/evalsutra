@@ -6,6 +6,18 @@ Only the latest 0.x release receives fixes.
 ## Reporting a vulnerability
 Use GitHub **Private vulnerability reporting**: repository **Security** tab, **Report a vulnerability**, or open https://github.com/shahvatsalofficial/evalsutra/security/advisories/new directly. Do not open a public issue with exploit details. This is a single-maintainer project. Target: acknowledge in 3 days and publish a fix plan in 14 days when the maintainer is available.
 
+## Verifying a release
+From version 0.9.0, `release.yml` signs `SHA256SUMS` with Sigstore cosign (keyless). There is no long-lived public key. Check the certificate identity and issuer:
+
+- Identity: `https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z` (replace `X.Y.Z`)
+- Issuer: `https://token.actions.githubusercontent.com`
+
+```bash
+cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json --trusted-root trusted_root.json --certificate-identity https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Then check `SHA256SUMS`, install, and run `evalsutra verify-install --manifest evalsutra-X.Y.Z.manifest.sha256`. Get `cosign` and `trusted_root.json` from Sigstore, not from the release. Steps: [Offline install](documents/evalsutra/22-offline-install.md). Releases up to 0.8.1 have no Sigstore bundle.
+
 ## Scope
 EvalSutra processes local JSON by default. Replay makes no network calls. `intel update --network` and the opt-in command runner need explicit flags. Zero runtime dependencies. In scope: report HTML/XML injection, path traversal or symlink escape in `install`/`uninstall`, unsafe regex handling, secret leakage in reports or capsules, evaluator logic that turns missing evidence into a pass.
 

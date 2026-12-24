@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, dirname, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { measure, offlinePageProblems } from './offline-page-contract.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HTML = join(ROOT, 'documents/evalsutra/html');
@@ -85,6 +86,27 @@ try {
         const bad = (result.violations || []).filter(v => v.impact === 'serious' || v.impact === 'critical');
         if (bad.length) errors.push(`${theme} ${width}: axe ${bad.map(v => v.id).join(',')}`);
       }
+      await page.close();
+    }
+  }
+  for (const theme of ['light', 'dark']) {
+    for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
+      await page.goto(`http://127.0.0.1:${port}/html/22-offline-install.html`, { waitUntil: 'load' });
+      await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+      errors.push(...offlinePageProblems(await page.evaluate(measure)).map(p => `offline page ${theme} ${width}: ${p}`));
+      await page.screenshot({ path: join(OUT, `offline-${theme}-${width}.png`), fullPage: true });
+      if (axeSrc) {
+        await page.addScriptTag({ content: axeSrc });
+        const result = await page.evaluate(async () => window.axe.run());
+        const bad = (result.violations || []).filter(v => v.impact === 'serious' || v.impact === 'critical');
+        if (bad.length) errors.push(`offline page ${theme} ${width}: axe ${bad.map(v => v.id).join(',')}`);
+      }
+      // Planted bad: the same measurement must notice a hidden diagram and a sideways scroll.
+      await page.evaluate(() => { for (const f of document.querySelectorAll('main figure')) f.remove(); const wide = document.createElement('div'); wide.style.width = '4000px'; wide.style.height = '1px'; document.querySelector('main').append(wide); });
+      const planted = offlinePageProblems(await page.evaluate(measure));
+      if (planted.length < 2) errors.push(`offline page ${theme} ${width}: planted defect not detected`);
       await page.close();
     }
   }
