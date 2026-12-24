@@ -38,7 +38,7 @@ Tool: `evalsutra@0.8.1` · Node v24.15.0 · win32
 | T2 | Trace analysis | Empty trace is inconclusive, never pass | inconclusive | inconclusive | PASS |
 | S1 | Security | Report HTML/XML escape hostile suite names | no raw hostile <img | escaped | PASS |
 | S2 | Security | Shell metacharacters in fixtures are inert data | valid, nothing executed | valid | PASS |
-| S3 | Security | Secret scan over 465 text files | 0 files with credential patterns | 0 | PASS |
+| S3 | Security | Secret scan over 479 text files | 0 files with credential patterns | 0 | PASS |
 | S4 | Security | No network/process/dynamic-code APIs in default 36 source files | 0 hits | 0 | PASS |
 | S5 | Security | Zero runtime dependencies (no supply-chain surface) | 0 | 0 | PASS |
 | S6 | Security | No install-time lifecycle scripts | 0 | 0 | PASS |

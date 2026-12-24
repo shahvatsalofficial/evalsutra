@@ -161,6 +161,9 @@ test('F12 security glance page names proof links', () => {
   const body = readFileSync(join(root, 'documents/evalsutra/19-security-glance.md'), 'utf8');
   assert.match(body, /Security at a glance/);
   assert.match(body, /Gold is not claimed/);
+  assert.match(body, /Not registered/);
+  assert.match(body, /3 days/);
+  assert.match(body, /14 days/);
 });
 
 test('F3 threat model page names controls and tests', () => {

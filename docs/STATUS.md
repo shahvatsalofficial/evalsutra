@@ -1,7 +1,7 @@
 # Feature status (v0.8.1)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 195 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 210 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -27,6 +27,8 @@ Verified locally on Windows 11, Node 24 (`npm test`: 195 tests, 2 skipped symlin
 | Playground subset, report charts, doctor --upgrade goldens, Drive manifest icons, architecture/compare/SEO checks | Implemented | leftovers-08 tests, `check-seo`, `check-aeo`, `fixtures/reports` |
 | Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark | Implemented | `check-brand`, brand-081 tests |
 | Live IDE skill discovery, Sigstore keyless, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; signatures are Ed25519 |
+| Security programme: glance page, security.txt, pinned-action, Scorecard-floor and promise checks, property-based tests, job-level workflow permissions | Implemented; live Pages file and CI runs not yet observed for this change | `tests/security-programme.test.mjs`, `fuzz/`, `scripts/visual-browser.mjs` |
+| OpenSSF Best Practices badge | Not registered | `.github/bestpractices-status.json` |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
 | npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, and `0.8.1` with provenance | GitHub Actions runs on those release tags |
 

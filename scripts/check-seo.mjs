@@ -20,7 +20,7 @@ for (const line of keys.split('\n')) {
 }
 for (const name of readdirSync(HTML).filter(n => n.endsWith('.html'))) {
   const html = readFileSync(join(HTML, name), 'utf8');
-  const decode = s => s.replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&#39;/g, "'");
+  const decode = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
   const title = decode(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '');
   const desc = decode(/<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '');
   const h1 = [...html.matchAll(/<h1[\s>]/g)].length;

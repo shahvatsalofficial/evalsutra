@@ -11,6 +11,8 @@
 *Test Intelligence. Measure Truth. Build Trust.*
 
 [![CI](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/evalsutra/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra)
 [![npm](https://img.shields.io/npm/v/evalsutra.svg)](https://www.npmjs.com/package/evalsutra)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
@@ -195,6 +197,24 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 **Not claimed:** Sigstore keyless signing, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 
 **Unverified:** skill discovery inside live Cursor, Codex, Gemini CLI and Copilot; Linux and macOS results other than the public CI history.
+
+## Security at a glance
+
+Report a vulnerability privately with [this form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new): acknowledge in 3 days, fix plan in 14. The full list with proof links (SLSA level and what is missing, support policy, CVE path, Scorecard floor) is on [Security at a glance](documents/evalsutra/19-security-glance.md). No OpenSSF Best Practices badge is shown because the project is not registered.
+
+Check which workflow built a release:
+
+```bash
+gh release download v0.8.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.8.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+```
+
+Real output, 2026-12-24:
+
+```text
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.8.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.8.1
+```
 
 ## Security, privacy and legal
 

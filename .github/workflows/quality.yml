@@ -50,20 +50,26 @@ jobs:
       - name: Install the packed tarball in a clean folder and run it
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
-          mkdir "$RUNNER_TEMP/clean" && cd "$RUNNER_TEMP/clean"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund --ignore-scripts "$RUNNER_TEMP"/evalsutra-*.tgz
-          npx --no-install evalsutra demo
-          npx --no-install evalsutra audit
-          npx --no-install evalsutra validate --suite node_modules/evalsutra/suites/demo.json
-          test -f node_modules/evalsutra/schemas/suite.schema.json
-          test -f node_modules/evalsutra/schemas/observations.schema.json
-          test -f node_modules/evalsutra/schemas/trace.schema.json
-          test -f node_modules/evalsutra/schemas/report.schema.json
-          test -f node_modules/evalsutra/schemas/capsule.schema.json
-          test -f node_modules/evalsutra/schemas/policy.schema.json
-          set +e; npx --no-install evalsutra demo --bad; code=$?; set -e
+          mkdir "$RUNNER_TEMP/clean"
+          tar -xzf "$RUNNER_TEMP"/evalsutra-*.tgz -C "$RUNNER_TEMP/clean"
+          tgz=$(ls "$RUNNER_TEMP"/evalsutra-*.tgz)
+          cd "$RUNNER_TEMP/clean"
+          run() { npm exec --yes --offline --package="$tgz" -- evalsutra "$@"; }
+          run demo
+          run audit
+          run validate --suite package/suites/demo.json
+          for k in suite observations trace report capsule policy; do test -f "package/schemas/$k.schema.json"; done
+          set +e; run demo --bad; code=$?; set -e
           test "$code" -eq 2
+      - name: Security programme checks (offline, recorded fixtures)
+        run: |
+          node scripts/check-pinned-actions.mjs
+          node scripts/check-scorecard.mjs --result tests/fixtures/scorecard-recorded.json
+          node scripts/check-security-programme.mjs
+      - name: Property-based tests (locked tool, fixed seed)
+        run: |
+          npm ci --prefix fuzz --ignore-scripts --no-audit --no-fund
+          node fuzz/check.js
   coverage:
     name: Coverage floor
     runs-on: ubuntu-latest

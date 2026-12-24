@@ -6,6 +6,8 @@ import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, dirname, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { judgeSecurityPage } from './security-page-judge.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const HTML = join(ROOT, 'documents/evalsutra/html');
@@ -53,10 +55,29 @@ function localLinks() {
   return errors;
 }
 
-const playwright = await import('playwright').catch(() => null);
-if (!playwright) {
-  console.error('playwright is required for the headless visual contract');
+const tools = createRequire(join(ROOT, '.github/ci-tools/package.json'));
+let playwright;
+try { playwright = tools('playwright'); }
+catch {
+  console.error('playwright is required: npm ci --prefix .github/ci-tools --ignore-scripts');
   process.exit(1);
+}
+
+async function securityMetrics(page, width) {
+  return page.evaluate(viewport => {
+    const rows = [...document.querySelectorAll('#main table tbody tr')];
+    const name = r => r.cells[0].textContent.trim();
+    const shown = el => el.getBoundingClientRect().width > 0 && el.getBoundingClientRect().height > 0;
+    const edges = [...document.querySelectorAll('#main .tw, #main figure.dia, #main .codewrap, #main h1, #main p')];
+    return {
+      viewport,
+      scrollWidth: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+      items: rows.filter(shown).map(name),
+      itemsWithoutLink: rows.filter(r => !r.cells[r.cells.length - 1].querySelector('a[href]')).map(name),
+      figureVisible: [...document.querySelectorAll('#main figure.dia svg')].some(shown),
+      clipped: edges.filter(el => shown(el) && (el.getBoundingClientRect().right > viewport + 1 || el.getBoundingClientRect().left < -1)).map(el => el.className || el.tagName)
+    };
+  }, width);
 }
 
 mkdirSync(OUT, { recursive: true });
@@ -64,8 +85,8 @@ const errors = localLinks();
 const server = await startServer();
 const { port } = server.address();
 const browser = await playwright.chromium.launch({ headless: true });
-const axePath = join(ROOT, 'node_modules/axe-core/axe.min.js');
-const axeSrc = existsSync(axePath) ? readFileSync(axePath, 'utf8') : null;
+let axeSrc = null;
+try { axeSrc = readFileSync(tools.resolve('axe-core/axe.min.js'), 'utf8'); } catch { /* reported below */ }
 if (!axeSrc) errors.push('axe-core is required for the accessibility check');
 
 try {
@@ -88,6 +109,31 @@ try {
       await page.close();
     }
   }
+  for (const theme of ['light', 'dark']) {
+    for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
+      await page.goto(`http://127.0.0.1:${port}/html/19-security-glance.html`, { waitUntil: 'load' });
+      await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+      errors.push(...judgeSecurityPage(await securityMetrics(page, width)).map(e => `security page ${theme} ${width}: ${e}`));
+      await page.screenshot({ path: join(OUT, `security-${theme}-${width}.png`), fullPage: true });
+      if (axeSrc) {
+        await page.addScriptTag({ content: axeSrc });
+        const result = await page.evaluate(async () => window.axe.run());
+        const bad = (result.violations || []).filter(v => v.impact === 'serious' || v.impact === 'critical');
+        if (bad.length) errors.push(`security page ${theme} ${width}: axe ${bad.map(v => v.id).join(',')}`);
+      }
+      await page.close();
+    }
+  }
+  // Self-test: a planted bad page (overflow, one row, no link, no picture) must be rejected.
+  const planted = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  await planted.setContent('<main id="main"><h1 style="width:900px">x</h1><table><tbody><tr><td>CodeQL</td><td>none</td></tr></tbody></table></main>');
+  const caught = judgeSecurityPage(await securityMetrics(planted, 390)).join('\n');
+  for (const want of ['overflow', 'missing item', 'no proof link', 'picture', 'outside the viewport']) {
+    if (!caught.includes(want)) errors.push(`security page self-test did not detect: ${want}`);
+  }
+  await planted.close();
   const brand = await browser.newPage({ viewport: { width: 390, height: 900 }, javaScriptEnabled: false });
   await brand.goto(`http://127.0.0.1:${port}/html/17-brand.html`, { waitUntil: 'load' });
   const brandLogo = await brand.locator('.nav .logo-wrap svg').count();

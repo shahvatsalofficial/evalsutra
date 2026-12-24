@@ -51,7 +51,7 @@ test('E3 HTML report starts with summary, chart, filters, drill-down, JSON, CSP'
   assert.match(html, /Case drill-down/);
   assert.match(html, /Same data as JSON/);
   assert.match(html, /Content-Security-Policy/);
-  assert.doesNotMatch(html, /<script>/);
+  assert.doesNotMatch(html, /<script\b/i);
   const cmp = toCompareHtml({ verdict: 'PASS', baseline: 'a', candidate: 'b', changes: [{ id: 'c1', before: 'pass', after: 'pass', change: 'same' }] });
   assert.match(cmp, /Side-by-side/);
 });

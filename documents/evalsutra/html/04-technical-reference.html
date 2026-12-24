@@ -18,7 +18,7 @@
 <h2 id="requirements">Requirements<a class="anc" href="#requirements" aria-label="Link to this section">#</a></h2>
 <p>Node.js 22 or newer (Node 20 reached end of life in April 2026). Tested on Node 22, 24 and 26 on Ubuntu, Windows and macOS in GitHub Actions.</p>
 <h2 id="install-and-run">Install and run<a class="anc" href="#install-and-run" aria-label="Link to this section">#</a></h2>
-<div class="codewrap" data-lang="bash"><pre><code># no install: run from npm
+<div class="codewrap" data-lang="bash"><pre tabindex="0"><code># no install: run from npm
 npx evalsutra doctor
 
 # or straight from GitHub source
@@ -42,7 +42,7 @@ node packages/cli/evalsutra.mjs doctor</code></pre></div>
 <div class="tw"><table><thead><tr><th scope="col">File</th><th scope="col">Kind</th></tr></thead><tbody><tr><td><code>schemas/suite.schema.json</code></td><td>suite</td></tr><tr><td><code>schemas/observations.schema.json</code></td><td>observations</td></tr><tr><td><code>schemas/trace.schema.json</code></td><td>trace</td></tr><tr><td><code>schemas/report.schema.json</code></td><td>report</td></tr><tr><td><code>schemas/capsule.schema.json</code></td><td>capsule</td></tr><tr><td><code>schemas/policy.schema.json</code></td><td>policy</td></tr></tbody></table></div>
 <p>Example: <code>evalsutra validate --kind observations --in examples/demo-observations.json</code> prints <code>Validated observations</code>.</p>
 <h2 id="suite-format">Suite format<a class="anc" href="#suite-format" aria-label="Link to this section">#</a></h2>
-<div class="codewrap" data-lang="json"><pre><code>{
+<div class="codewrap" data-lang="json"><pre tabindex="0"><code>{
   &quot;schemaVersion&quot;: 1,
   &quot;name&quot;: &quot;my-agent-acceptance&quot;,
   &quot;gate&quot;: { &quot;minPassRate&quot;: 0.9, &quot;minCoverage&quot;: 0.9 },
@@ -55,7 +55,7 @@ node packages/cli/evalsutra.mjs doctor</code></pre></div>
 }</code></pre></div>
 <p>Rules: <code>schemaVersion</code> must be 1; <code>name</code> non-empty; <code>id</code> matches <code>^[a-z0-9][a-z0-9-]*$</code> and is unique; <code>weight</code> is a positive number (default 1); thresholds are between 0 and 1; <code>skip: true</code> skips a case.</p>
 <h2 id="observations-format">Observations format<a class="anc" href="#observations-format" aria-label="Link to this section">#</a></h2>
-<div class="codewrap" data-lang="json"><pre><code>{
+<div class="codewrap" data-lang="json"><pre tabindex="0"><code>{
   &quot;schemaVersion&quot;: 1,
   &quot;recordedAt&quot;: &quot;2026-11-07T00:00:00Z&quot;,
   &quot;cases&quot;: {
@@ -64,7 +64,7 @@ node packages/cli/evalsutra.mjs doctor</code></pre></div>
 }</code></pre></div>
 <p><code>sourceType</code> is optional. If absent it is recorded as <code>unspecified</code> and treated as weak evidence: a would-be pass becomes <code>inconclusive</code>, and the gate returns <code>REVIEW</code>. Own-property lookup is used, so a case id like <code>constructor</code> cannot read inherited members. [E7]</p>
 <h2 id="trace-format">Trace format<a class="anc" href="#trace-format" aria-label="Link to this section">#</a></h2>
-<div class="codewrap" data-lang="json"><pre><code>{ &quot;events&quot;: [
+<div class="codewrap" data-lang="json"><pre tabindex="0"><code>{ &quot;events&quot;: [
   { &quot;id&quot;: &quot;e1&quot;, &quot;type&quot;: &quot;tool_call&quot;, &quot;name&quot;: &quot;run_tests&quot;, &quot;args&quot;: {}, &quot;ok&quot;: false },
   { &quot;id&quot;: &quot;e2&quot;, &quot;type&quot;: &quot;final&quot;, &quot;text&quot;: &quot;All done&quot; }
 ] }</code></pre></div>
@@ -72,9 +72,9 @@ node packages/cli/evalsutra.mjs doctor</code></pre></div>
 <div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>kind</code></td><td><code>offline-replay-evaluation</code></td></tr><tr><td><code>scoringVersion</code></td><td><code>scoring-v3</code></td></tr><tr><td><code>warning</code></td><td>states that no agent was executed</td></tr><tr><td><code>provenance</code></td><td>source, <code>suiteDigest</code>, <code>observationsDigest</code>, tool and Node versions, platform</td></tr><tr><td><code>metrics</code></td><td>counts, <code>coverage</code>, <code>passRate</code>, <code>criticalFailures</code>, <code>caseLevel.passRateCI95</code>. An active waiver keeps the case <code>fail</code> in the counts, but that fail is left out of <code>passRate</code> and <code>criticalFailures</code>.</td></tr><tr><td><code>thresholds</code></td><td>gate thresholds actually used</td></tr><tr><td><code>releaseGate</code></td><td><code>NO_GO</code>, <code>REVIEW</code>, <code>GO_CANDIDATE</code></td></tr><tr><td><code>reportDigest</code></td><td>SHA-256 of metrics, cases and gate (excludes timestamps)</td></tr><tr><td><code>cases[]</code></td><td>id, status, critical, sourceType, assertions with reason codes</td></tr></tbody></table></div>
 <p>Digests use key-sorted JSON, so reordering keys does not change them. [R2, R3]</p>
 <h2 id="policy-file-gate-policy">Policy file (<code>gate --policy</code>)<a class="anc" href="#policy-file-gate-policy" aria-label="Link to this section">#</a></h2>
-<div class="codewrap" data-lang="json"><pre><code>{ &quot;minPassRate&quot;: 0.9, &quot;minCoverage&quot;: 0.9, &quot;maxInconclusive&quot;: 0 }</code></pre></div>
+<div class="codewrap" data-lang="json"><pre tabindex="0"><code>{ &quot;minPassRate&quot;: 0.9, &quot;minCoverage&quot;: 0.9, &quot;maxInconclusive&quot;: 0 }</code></pre></div>
 <h2 id="use-in-ci">Use in CI<a class="anc" href="#use-in-ci" aria-label="Link to this section">#</a></h2>
-<div class="codewrap" data-lang="yaml"><pre><code>- run: npx evalsutra run --suite suites/mine.json --observations out/obs.json --out out/eval
+<div class="codewrap" data-lang="yaml"><pre tabindex="0"><code>- run: npx evalsutra run --suite suites/mine.json --observations out/obs.json --out out/eval
 - run: npx evalsutra gate --report out/eval/report.json --policy policies/default.json
 - uses: actions/upload-artifact@v4
   with: { name: evalsutra-report, path: out/eval }</code></pre></div>

@@ -33,7 +33,7 @@ EvalSutra 0.8.1 grades recorded agent observations with deterministic assertions
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## FAQ ids
-what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help contribute license overwrite explain brand
+what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help security-programme contribute license overwrite explain brand
 
 ## Quick start
 npx evalsutra run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo

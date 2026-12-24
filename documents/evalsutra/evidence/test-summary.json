@@ -3,8 +3,8 @@
   "node": "v24.15.0",
   "platform": "win32",
   "exitCode": 0,
-  "tests": 195,
-  "pass": 193,
+  "tests": 210,
+  "pass": 208,
   "fail": 0,
   "skipped": 2,
   "cancelled": 0
