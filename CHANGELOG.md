@@ -8,6 +8,12 @@
 - Removed: the `SHA256SUMS.sig` plus `release.pub` check inside `verify-install`, which trusted a key found in the folder being checked. `evalsutra verify` is unchanged.
 - CI: kit install and tamper check (networking disabled on Linux), and a two-clean-copies byte comparison of the tarball, both required by the CI gate.
 - Fixed: `offline-kit.mjs` failed to start npm on Windows.
+- Security programme: a "Security at a glance" page with a proof link for every item, support and deprecation policy, CVE path, SLSA Build Level 2 with what is missing for Level 3, and README badges for CodeQL and OpenSSF Scorecard. No OpenSSF Best Practices badge is shown; `.bestpractices.json` holds draft answers for registration.
+- Fixed: `/.well-known/security.txt` returned 404 on Pages because the upload step dropped hidden folders.
+- New offline checks with planted-bad tests: pinned actions, Scorecard floor (recorded result), security promises. Live Scorecard, security.txt and registry reads are report-only in the weekly workflow.
+- Workflows: write permissions moved to job level, the packed tarball runs through `npm exec --offline`, browser-test tools install from a lockfile, and the next release attaches a provenance `.intoto.jsonl` file.
+- Property-based tests (`fuzz/`, fast-check as a locked CI-only tool). CodeQL findings in test regexes and one double-unescape in `check-seo` are fixed. No runtime dependency added.
+- Docs builder no longer rewrites absolute `https://.../*.md` proof links to `.html` (those GitHub blob URLs were 404s). Local relative docs still become `.html`.
 
 ## 0.8.1 (2026-12-23)
 

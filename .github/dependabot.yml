@@ -1,5 +1,18 @@
 version: 2
 updates:
+  - package-ecosystem: npm
+    directories: [/.github/ci-tools, /fuzz]
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: deps
+    groups:
+      tools:
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule:

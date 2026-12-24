@@ -31,6 +31,8 @@ Verified locally on Windows 11, Node 24 (`npm test`: 212 tests, 2 skipped symlin
 | Sigstore keyless signature of release `SHA256SUMS` | Configured, not yet run: first runs at the next tag | `release.yml`, `check-signing` (static) |
 | Single-file executable | Not shipped | |
 | Live IDE skill discovery, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; report signatures are Ed25519 |
+| Security programme: glance page, security.txt, pinned-action, Scorecard-floor and promise checks, property-based tests, job-level workflow permissions | Implemented; live Pages file and CI runs not yet observed for this change | `tests/security-programme.test.mjs`, `fuzz/`, `scripts/visual-browser.mjs` |
+| OpenSSF Best Practices badge | Not registered | `.github/bestpractices-status.json` |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
 | npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, and `0.8.1` with provenance | GitHub Actions runs on those release tags |
 

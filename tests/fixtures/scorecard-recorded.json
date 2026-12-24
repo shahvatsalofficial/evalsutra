@@ -1,0 +1,82 @@
+{
+    "date":  "2026-12-23T16:49:10Z",
+    "repo":  {
+                 "name":  "github.com/shahvatsalofficial/evalsutra",
+                 "commit":  "34c3f70d7d00fdf7b44d647a58a725d9945d1f7c"
+             },
+    "score":  5.7,
+    "checks":  [
+                   {
+                       "name":  "Maintained",
+                       "score":  0
+                   },
+                   {
+                       "name":  "Dependency-Update-Tool",
+                       "score":  10
+                   },
+                   {
+                       "name":  "Security-Policy",
+                       "score":  10
+                   },
+                   {
+                       "name":  "Token-Permissions",
+                       "score":  0
+                   },
+                   {
+                       "name":  "Binary-Artifacts",
+                       "score":  10
+                   },
+                   {
+                       "name":  "Code-Review",
+                       "score":  0
+                   },
+                   {
+                       "name":  "Dangerous-Workflow",
+                       "score":  10
+                   },
+                   {
+                       "name":  "Pinned-Dependencies",
+                       "score":  8
+                   },
+                   {
+                       "name":  "Vulnerabilities",
+                       "score":  10
+                   },
+                   {
+                       "name":  "CII-Best-Practices",
+                       "score":  0
+                   },
+                   {
+                       "name":  "SAST",
+                       "score":  10
+                   },
+                   {
+                       "name":  "Signed-Releases",
+                       "score":  0
+                   },
+                   {
+                       "name":  "Fuzzing",
+                       "score":  0
+                   },
+                   {
+                       "name":  "Packaging",
+                       "score":  10
+                   },
+                   {
+                       "name":  "License",
+                       "score":  10
+                   },
+                   {
+                       "name":  "Branch-Protection",
+                       "score":  4
+                   },
+                   {
+                       "name":  "Contributors",
+                       "score":  0
+                   },
+                   {
+                       "name":  "CI-Tests",
+                       "score":  10
+                   }
+               ]
+}

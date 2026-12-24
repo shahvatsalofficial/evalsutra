@@ -16,6 +16,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `report-only.yml` | weekly, manual | live GitHub settings and discoverability; never fails a pull request | no |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
+| `report-only.yml` | weekly, manual | Live Scorecard floor, security.txt and registry reads; opens one issue | no |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |

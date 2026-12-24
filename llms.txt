@@ -36,7 +36,7 @@ From the first tag after 0.8.1, releases carry an offline kit with a Sigstore-si
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## FAQ ids
-what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help contribute license overwrite explain brand
+what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help security-programme contribute license overwrite explain brand
 
 ## Quick start
 npx evalsutra run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo
