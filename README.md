@@ -214,11 +214,11 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.8.1):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.9.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
 **How this repo protects itself:** `main` accepts pull requests only. Live required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. This release also runs OSV scan and PR title lint; ruleset-as-code lists those as required and they are applied to live `main` after merge. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. OSV-Scanner skips `fixtures/` because those lockfiles are planted test data.
 
-**Not claimed:** Sigstore signing of evaluation reports (only release `SHA256SUMS` is signed that way, starting with the first tag after 0.8.1), a single-file executable, a separate public demo repository with a blocked pull request, OpenSSF Gold.
+**Not claimed:** Sigstore signing of evaluation reports (only release `SHA256SUMS` is signed that way, starting with 0.9.0), a single-file executable, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 
 **Unverified:** skill discovery inside live Cursor, Codex, Gemini CLI and Copilot; Linux and macOS results other than the public CI history.
 

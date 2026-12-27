@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+## 0.9.0 (2026-12-24)
+
 - Offline kit for releases: tarball, per-file manifest, CycloneDX SBOM and `SHA256SUMS`.
-- `release.yml` signs `SHA256SUMS` with Sigstore cosign (keyless). README and SECURITY.md print the certificate identity, issuer and verify command. The signing step first runs at the next tag.
+- `release.yml` signs `SHA256SUMS` with Sigstore cosign (keyless). README and SECURITY.md print the certificate identity, issuer and verify command. The signing step first runs at this tag.
 - Changed: `verify-install` now checks every installed file against `install-manifest.sha256` inside the package, or a trusted copy with `--manifest`. It names changed, missing, extra and symlinked files and exits 1 (was 4). With no manifest, such as in a source checkout, it now exits 1 instead of reporting success.
 - Removed: the `SHA256SUMS.sig` plus `release.pub` check inside `verify-install`, which trusted a key found in the folder being checked. `evalsutra verify` is unchanged.
 - CI: kit install and tamper check (networking disabled on Linux), and a two-clean-copies byte comparison of the tarball, both required by the CI gate.
@@ -11,9 +13,12 @@
 - Security programme: a "Security at a glance" page with a proof link for every item, support and deprecation policy, CVE path, SLSA Build Level 2 with what is missing for Level 3, and README badges for CodeQL and OpenSSF Scorecard. No OpenSSF Best Practices badge is shown; `.bestpractices.json` holds draft answers for registration.
 - Fixed: `/.well-known/security.txt` returned 404 on Pages because the upload step dropped hidden folders.
 - New offline checks with planted-bad tests: pinned actions, Scorecard floor (recorded result), security promises. Live Scorecard, security.txt and registry reads are report-only in the weekly workflow.
-- Workflows: write permissions moved to job level, the packed tarball runs through `npm exec --offline`, browser-test tools install from a lockfile, and the next release attaches a provenance `.intoto.jsonl` file.
+- Workflows: write permissions moved to job level, the packed tarball runs through `npm exec --offline`, browser-test tools install from a lockfile, and this release attaches a provenance `.intoto.jsonl` file.
 - Property-based tests (`fuzz/`, fast-check as a locked CI-only tool). CodeQL findings in test regexes and one double-unescape in `check-seo` are fixed. No runtime dependency added.
 - Docs builder no longer rewrites absolute `https://.../*.md` proof links to `.html` (those GitHub blob URLs were 404s). Local relative docs still become `.html`.
+- Fixed: git history scan buffer raised so a full clone still scans.
+- Golden demo report `0.9.0` is in `fixtures/reports/`.
+- Replay stays the default. Signatures of reports stay Ed25519. Sigstore covers release `SHA256SUMS` only. OpenSSF Gold is not claimed.
 
 ## 0.8.1 (2026-12-23)
 

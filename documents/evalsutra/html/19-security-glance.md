@@ -47,7 +47,7 @@ https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@re
 
 - The build, the tests and the signing run in the same workflow job. Level 3 needs the build in an isolated reusable workflow that repository code in the caller cannot change.
 - No published verification policy tells users which builder identity to require.
-- Releases up to 0.8.1 carry no provenance file among the release assets. The release workflow now attaches `evalsutra-<version>.intoto.jsonl` from the next tag on.
+- Releases up to 0.8.1 carry no provenance file among the release assets. The release workflow attaches `evalsutra-<version>.intoto.jsonl` from 0.9.0.
 
 This level is our own reading of GitHub's definition. Nobody outside the project has assessed it.
 

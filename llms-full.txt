@@ -6,10 +6,10 @@
 
 > Evidence-first, offline, keyless evaluation of AI agents. CLI plus 18 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Zero dependencies, Apache-2.0, created by Vatsal Shah.
 
-EvalSutra 0.8.1 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+EvalSutra 0.9.0 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
 
 ## Offline install
-From the first tag after 0.8.1, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `evalsutra verify-install` checks installed files with no network (exit 0 or 1).
+From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `evalsutra verify-install` checks installed files with no network (exit 0 or 1).
 
 ## Docs
 - [Live documentation site](https://shahvatsalofficial.github.io/evalsutra/): same pages as below, rendered
@@ -109,7 +109,7 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 
 ## Current maturity
 
-Version 0.8.1 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore signing of reports, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
+Version 0.9.0 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore signing of reports, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
 
 ## Who should read what
 
@@ -738,7 +738,7 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 
 ## The 18 skills and the CLI support behind each
 
-| Skill | Purpose | CLI support in v0.8.1 |
+| Skill | Purpose | CLI support in v0.9.0 |
 |---|---|---|
 | `evalsutra-prime` | Plan scoped evaluations, coordinate specialists, deliver a conservative gate | `run`, `gate`, `report`, `matrix` |
 | `evalsutra-bench` | Build controlled suites, version fixtures, validate ground truth | `init`, `validate` |
@@ -1254,7 +1254,7 @@ Small commits, imperative subject. Maintainer review is required before release.
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.8.1)
+## Status matrix (v0.9.0)
 
 | Capability | Status |
 |---|---|
@@ -1289,7 +1289,8 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 2. **0.7**: shipped. Offline proof, atomic writes, explain, FAQ source, Mix themes, threat model, brand page.
 3. **0.8**: shipped. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
 4. **0.8.1**: shipped. Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark. Live-host skill discovery and Sigstore stay unclaimed.
-5. **1.0**: only when live-host compatibility is tested and the report schema is stable.
+5. **0.9.0**: shipped. Offline kit, Sigstore-signed release `SHA256SUMS`, `verify-install` file manifest, security programme. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
+6. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
 
@@ -1625,7 +1626,7 @@ https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@re
 
 - The build, the tests and the signing run in the same workflow job. Level 3 needs the build in an isolated reusable workflow that repository code in the caller cannot change.
 - No published verification policy tells users which builder identity to require.
-- Releases up to 0.8.1 carry no provenance file among the release assets. The release workflow now attaches `evalsutra-<version>.intoto.jsonl` from the next tag on.
+- Releases up to 0.8.1 carry no provenance file among the release assets. The release workflow attaches `evalsutra-<version>.intoto.jsonl` from 0.9.0.
 
 This level is our own reading of GitHub's definition. Nobody outside the project has assessed it.
 
@@ -1671,7 +1672,7 @@ npx evalsutra migrate --in old.json
 npx evalsutra doctor --upgrade
 ```
 
-Golden demo reports for every released version from 0.3.0 through 0.8.1 live in `fixtures/reports/` and must verify.
+Golden demo reports for every released version from 0.3.0 through 0.9.0 live in `fixtures/reports/` and must verify.
 
 
 # Playground
