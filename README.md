@@ -229,15 +229,15 @@ Report a vulnerability privately with [this form](https://github.com/shahvatsalo
 Check which workflow built a release:
 
 ```bash
-gh release download v0.8.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
-gh attestation verify evalsutra-0.8.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+gh release download v0.9.0 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.9.0.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
 ```
 
-Real output, 2026-12-24:
+Real output, 2026-12-27:
 
 ```text
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.8.1
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.8.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.9.0
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.9.0
 ```
 
 ## Security, privacy and legal

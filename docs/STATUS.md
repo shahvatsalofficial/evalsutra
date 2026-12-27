@@ -28,12 +28,12 @@ Verified locally on Windows 11, Node 24 (`npm test`: 227 tests, 2 skipped symlin
 | Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark | Implemented | `check-brand`, brand-081 tests |
 | Offline kit, per-file manifest, `verify-install` exit 0/1 | Implemented | `tests/offline-release.test.mjs`, `scripts/offline-verify.mjs` |
 | Byte-identical tarball from two clean copies | Implemented (same OS and Node; cross-OS not claimed) | `scripts/reproducible-pack.mjs` |
-| Sigstore keyless signature of release `SHA256SUMS` | Configured, not yet run: first runs at the next tag | `release.yml`, `check-signing` (static) |
+| Sigstore keyless signature of release `SHA256SUMS` | Ran at tag `v0.9.0`. Release assets include `SHA256SUMS.sigstore.json` | https://github.com/shahvatsalofficial/evalsutra/releases/tag/v0.9.0 |
 | Single-file executable | Not shipped | |
 | Live IDE skill discovery, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; report signatures are Ed25519 |
-| Security programme: glance page, security.txt, pinned-action, Scorecard-floor and promise checks, property-based tests, job-level workflow permissions | Implemented; live Pages file and CI runs not yet observed for this change | `tests/security-programme.test.mjs`, `fuzz/`, `scripts/visual-browser.mjs` |
+| Security programme: glance page, security.txt, pinned-action, Scorecard-floor and promise checks, property-based tests, job-level workflow permissions | Implemented. Live Pages `security.txt` returned 200 on 2026-12-27. Best Practices badge is still not registered | `tests/security-programme.test.mjs`, `fuzz/`, `scripts/visual-browser.mjs` |
 | OpenSSF Best Practices badge | Not registered | `.github/bestpractices-status.json` |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
-| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, and `0.8.1` with provenance | GitHub Actions runs on those release tags |
+| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` with provenance | GitHub Actions runs on those release tags |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.

@@ -22,7 +22,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | Deprecation notice | At least one minor release and 90 days before removal | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [stability contract](20-stability.md) |
 | CVE path | GitHub Security Advisory, then Request CVE (GitHub assigns the number) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [GitHub docs](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/publishing-a-repository-security-advisory) |
 | Fuzzing | Property-based tests with a fixed seed on every pull request | [properties](https://github.com/shahvatsalofficial/evalsutra/blob/main/fuzz/properties.js) |
-| npm provenance | Trusted publishing on 0.5.2 through 0.8.1 | [npm](https://www.npmjs.com/package/evalsutra) |
+| npm provenance | Trusted publishing on 0.5.2 through 0.9.0 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Threat model | Written | [Threat model](16-threat-model.md) |
 | Offline default | Static check plus `evalsutra offline-check` | [check-offline](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-offline.mjs) |
 | Secret and dependency scans | gitleaks, OSV-Scanner, dependency review | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
@@ -32,15 +32,15 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 Download the release package and ask GitHub which workflow built it:
 
 ```bash
-gh release download v0.8.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
-gh attestation verify evalsutra-0.8.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+gh release download v0.9.0 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.9.0.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
 ```
 
-Real output, 2026-12-24:
+Real output, 2026-12-27:
 
 ```text
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.8.1
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.8.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.9.0
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.9.0
 ```
 
 ## SLSA: what is missing for Level 3
