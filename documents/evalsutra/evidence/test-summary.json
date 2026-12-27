@@ -1,10 +1,10 @@
 {
-  "version": "0.8.1",
+  "version": "0.9.0",
   "node": "v24.15.0",
   "platform": "win32",
   "exitCode": 0,
-  "tests": 195,
-  "pass": 193,
+  "tests": 227,
+  "pass": 225,
   "fail": 0,
   "skipped": 2,
   "cancelled": 0

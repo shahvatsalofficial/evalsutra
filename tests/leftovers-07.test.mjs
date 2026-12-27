@@ -104,12 +104,11 @@ test('F10 support-bundle redacts a planted key', () => {
   assert.match(body, /REDACTED/);
 });
 
-test('F2 verify-install hashes package files', () => {
+test('F2 verify-install in a source checkout has no manifest and does not claim success', () => {
   const result = verifyInstall({ dir: root });
-  assert.equal(result.ok, true);
-  assert.ok(result.files > 5);
-  const cliResult = run('verify-install');
-  assert.equal(cliResult.status, 0, cliResult.stderr);
+  assert.equal(result.ok, false);
+  assert.equal(result.mode, 'no-manifest');
+  assert.equal(run('verify-install').status, 1);
 });
 
 test('F14 a 0.6-shaped report without environment still verifies', () => {
@@ -161,6 +160,9 @@ test('F12 security glance page names proof links', () => {
   const body = readFileSync(join(root, 'documents/evalsutra/19-security-glance.md'), 'utf8');
   assert.match(body, /Security at a glance/);
   assert.match(body, /Gold is not claimed/);
+  assert.match(body, /Not registered/);
+  assert.match(body, /3 days/);
+  assert.match(body, /14 days/);
 });
 
 test('F3 threat model page names controls and tests', () => {

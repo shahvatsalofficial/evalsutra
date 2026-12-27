@@ -68,14 +68,59 @@ jobs:
           path: artifacts/audit
           if-no-files-found: error
 
+  offline-install:
+    name: Offline kit install
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node scripts/offline-kit.mjs
+      - name: Install and verify with networking disabled
+        if: runner.os == 'Linux'
+        # A fresh network namespace has no usable interface; the script fails if one is present.
+        run: sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" node scripts/offline-verify.mjs artifacts/offline-kit --require-no-network
+      - name: Install and verify from the kit (Windows runner keeps its network)
+        if: runner.os == 'Windows'
+        run: node scripts/offline-verify.mjs artifacts/offline-kit
+
+  reproducible-build:
+    name: Reproducible build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node scripts/reproducible-pack.mjs
+
   gate:
     name: CI gate
-    needs: [tests]
+    needs: [tests, offline-install, reproducible-build]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Require every Linux and Windows test job to pass
+      - name: Require every Linux and Windows test, offline and reproducible job to pass
         env:
-          RESULT: ${{ needs.tests.result }}
-        run: test "$RESULT" = "success"
+          TESTS: ${{ needs.tests.result }}
+          OFFLINE: ${{ needs.offline-install.result }}
+          REPRODUCIBLE: ${{ needs.reproducible-build.result }}
+        run: test "$TESTS" = "success" && test "$OFFLINE" = "success" && test "$REPRODUCIBLE" = "success"

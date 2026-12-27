@@ -1,0 +1,19 @@
+{
+  "note": "Lowest acceptable public OpenSSF Scorecard values, read from api.securityscorecards.dev. Raise it after a better score is read; do not lower it to hide a drop.",
+  "readAt": "2026-12-23T16:49:10Z",
+  "commit": "34c3f70d7d00fdf7b44d647a58a725d9945d1f7c",
+  "score": 5.7,
+  "checks": {
+    "Binary-Artifacts": 10,
+    "Branch-Protection": 4,
+    "CI-Tests": 10,
+    "Dangerous-Workflow": 10,
+    "Dependency-Update-Tool": 10,
+    "License": 10,
+    "Packaging": 10,
+    "Pinned-Dependencies": 8,
+    "SAST": 10,
+    "Security-Policy": 10,
+    "Vulnerabilities": 10
+  }
+}

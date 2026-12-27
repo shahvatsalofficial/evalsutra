@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findActionRefs } from './check-pinned-actions.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(ROOT, '.github/workflows');
@@ -14,12 +15,8 @@ for (const name of readdirSync(dir).filter(n => n.endsWith('.yml'))) {
   const body = readFileSync(join(dir, name), 'utf8');
   if (!/permissions:/.test(body)) errors.push(`${name}: missing permissions`);
   if (!/timeout-minutes:/.test(body) && name !== 'scorecard.yml') errors.push(`${name}: missing timeout-minutes`);
-  for (const m of body.matchAll(/uses:\s*([^\s]+)/g)) {
-    const spec = m[1];
-    if (spec.startsWith('./')) continue;
-    if (!/@[0-9a-f]{40}$/.test(spec)) errors.push(`${name}: action not SHA-pinned: ${spec}`);
-  }
 }
+for (const r of findActionRefs(ROOT)) if (!r.pinned) errors.push(`${r.file}: action not SHA-pinned: ${r.spec}`);
 const quality = readFileSync(join(dir, 'quality.yml'), 'utf8');
 if (!quality.includes('actionlint')) errors.push('quality.yml missing actionlint');
 if (!quality.includes('zizmor')) errors.push('quality.yml missing zizmor');

@@ -7,11 +7,12 @@ import { scanText, loadSecretRulesCached } from './secretscan.mjs';
 export function scanHistory(cwd, opts = {}) {
   const r = spawnSync('git', ['-c', 'safe.directory=*', '-C', cwd, 'log', '-p', '--all', '--no-color', '--max-count=200'], {
     encoding: 'utf8',
-    maxBuffer: 20_000_000,
-    timeout: 20000
+    maxBuffer: 64_000_000,
+    timeout: 60000
   });
   if (r.status !== 0) {
-    const err = new Error('scan --history needs a git checkout and a working git binary');
+    const detail = r.error?.code || r.signal || (r.stderr || '').trim().split('\n')[0] || `exit ${r.status}`;
+    const err = new Error(`scan --history needs a git checkout and a working git binary (${detail})`);
     err.exitCode = 1;
     throw err;
   }

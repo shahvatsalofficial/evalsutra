@@ -85,7 +85,7 @@ export const COMMAND_FLAGS = {
   docs: ['help', 'json'],
   explain: ['in', 'help', 'json'],
   'support-bundle': ['in', 'out', 'help', 'json', 'force'],
-  'verify-install': ['dir', 'help', 'json'],
+  'verify-install': ['dir', 'manifest', 'help', 'json'],
   completion: ['shell', 'help', 'json'],
   'offline-check': ['help', 'json']
 };

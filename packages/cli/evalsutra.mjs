@@ -60,7 +60,7 @@ const HELP = {
   docs: 'docs  Print the offline FAQ from docs/faq.json.',
   explain: 'explain --in report.json [--json]  Plain-language gate, reason, and next step.',
   'support-bundle': 'support-bundle --in file --out dir [--force]  Redacted diagnostic bundle. Never prints secret values.',
-  'verify-install': 'verify-install [--dir path]  Hash installed package files. Uses SHA256SUMS when present.',
+  'verify-install': 'verify-install [--dir path] [--manifest file]  Check installed files against install-manifest.sha256, or a trusted copy. Exit 0 or 1. No network.',
   completion: 'completion --shell bash|powershell  Print a shell completion script.',
   'offline-check': 'offline-check  Fail if default packages import network or process APIs.'
 };

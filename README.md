@@ -11,6 +11,8 @@
 *Test Intelligence. Measure Truth. Build Trust.*
 
 [![CI](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/evalsutra/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra)
 [![npm](https://img.shields.io/npm/v/evalsutra.svg)](https://www.npmjs.com/package/evalsutra)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
@@ -110,6 +112,30 @@ Re-create everything yourself: `npm test`, `node packages/cli/evalsutra.mjs audi
 - **Reports:** JSON, Markdown, accessible HTML (no scripts), JUnit.
 - **18 agent skills** for Claude Code, Cursor, Codex, Gemini CLI and Copilot, with safe `install` / `uninstall`.
 
+## Offline install
+
+From version 0.9.0, a GitHub Release carries an offline kit: the tarball, a per-file manifest, an SBOM, `SHA256SUMS` and a Sigstore bundle. Copy it to a machine with no network, then:
+
+```bash
+cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json --trusted-root trusted_root.json --certificate-identity https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z --certificate-oidc-issuer https://token.actions.githubusercontent.com
+sha256sum -c SHA256SUMS
+npm install --offline --ignore-scripts ./evalsutra-X.Y.Z.tgz
+npx --no-install evalsutra verify-install --manifest evalsutra-X.Y.Z.manifest.sha256
+```
+
+Real output from a kit built from this source (exit code 0; a changed file is named and the exit code is 1):
+
+```json
+{
+  "ok": true,
+  "mode": "trusted-manifest",
+  "files": 529,
+  "problems": []
+}
+```
+
+Signature identity: `https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z`, issuer `https://token.actions.githubusercontent.com`. Windows commands, how to get `trusted_root.json`, and limits: [Offline install](documents/evalsutra/22-offline-install.md).
+
 ## Commands
 
 ```text
@@ -188,13 +214,31 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.8.1):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.9.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
 **How this repo protects itself:** `main` accepts pull requests only. Live required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. This release also runs OSV scan and PR title lint; ruleset-as-code lists those as required and they are applied to live `main` after merge. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. OSV-Scanner skips `fixtures/` because those lockfiles are planted test data.
 
-**Not claimed:** Sigstore keyless signing, a separate public demo repository with a blocked pull request, OpenSSF Gold.
+**Not claimed:** Sigstore signing of evaluation reports (only release `SHA256SUMS` is signed that way, starting with 0.9.0), a single-file executable, a separate public demo repository with a blocked pull request, OpenSSF Gold.
 
 **Unverified:** skill discovery inside live Cursor, Codex, Gemini CLI and Copilot; Linux and macOS results other than the public CI history.
+
+## Security at a glance
+
+Report a vulnerability privately with [this form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new): acknowledge in 3 days, fix plan in 14. The full list with proof links (SLSA level and what is missing, support policy, CVE path, Scorecard floor) is on [Security at a glance](documents/evalsutra/19-security-glance.md). No OpenSSF Best Practices badge is shown because the project is not registered.
+
+Check which workflow built a release:
+
+```bash
+gh release download v0.8.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.8.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+```
+
+Real output, 2026-12-24:
+
+```text
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.8.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.8.1
+```
 
 ## Security, privacy and legal
 

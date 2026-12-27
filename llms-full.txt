@@ -6,7 +6,10 @@
 
 > Evidence-first, offline, keyless evaluation of AI agents. CLI plus 18 portable agent skills (Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot). Zero dependencies, Apache-2.0, created by Vatsal Shah.
 
-EvalSutra 0.8.1 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+EvalSutra 0.9.0 grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+
+## Offline install
+From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `evalsutra verify-install` checks installed files with no network (exit 0 or 1).
 
 ## Docs
 - [Live documentation site](https://shahvatsalofficial.github.io/evalsutra/): same pages as below, rendered
@@ -37,7 +40,7 @@ EvalSutra 0.8.1 grades recorded agent observations with deterministic assertions
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## FAQ ids
-what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help contribute license overwrite explain brand
+what who run-agent model data offline install os gates why-not-go evidence review suite ci exit compare trust-report share rivals limits help security-programme contribute license overwrite explain brand
 
 ## Quick start
 npx evalsutra run --suite suites/demo.json --observations examples/demo-observations.json --out artifacts/demo
@@ -106,7 +109,7 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 
 ## Current maturity
 
-Version 0.8.1 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore keyless signing, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
+Version 0.9.0 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore signing of reports, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
 
 ## Who should read what
 
@@ -422,7 +425,7 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | `docs` | print the offline FAQ from `docs/faq.json` |
 | `explain --in report.json` | plain-language gate, reason, and next step |
 | `support-bundle --in file --out dir` | redacted diagnostic bundle; never prints secret values |
-| `verify-install [--dir path]` | hash installed package files; uses `SHA256SUMS` when present |
+| `verify-install [--dir path] [--manifest file]` | check every installed file against the manifest; exit 0 or 1; no network |
 | `completion --shell bash\|powershell` | print a shell completion script |
 | `offline-check` | fail if default packages import network or process APIs |
 
@@ -735,7 +738,7 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 
 ## The 18 skills and the CLI support behind each
 
-| Skill | Purpose | CLI support in v0.8.1 |
+| Skill | Purpose | CLI support in v0.9.0 |
 |---|---|---|
 | `evalsutra-prime` | Plan scoped evaluations, coordinate specialists, deliver a conservative gate | `run`, `gate`, `report`, `matrix` |
 | `evalsutra-bench` | Build controlled suites, version fixtures, validate ground truth | `init`, `validate` |
@@ -1026,6 +1029,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `report-only.yml` | weekly, manual | live GitHub settings and discoverability; never fails a pull request | no |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
+| `report-only.yml` | weekly, manual | Live Scorecard floor, security.txt and registry reads; opens one issue | no |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
@@ -1055,7 +1059,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 4. Update `CHANGELOG.md`, `package.json` version, `.claude-plugin/plugin.json` version, `CITATION.cff`.
 5. Open a pull request; wait for the required checks; squash merge.
 6. Tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-7. `release.yml` creates the GitHub Release with the tarball, CycloneDX SBOM, and `SHA256SUMS`.
+7. `release.yml` builds the offline kit, installs it once, signs `SHA256SUMS` with Sigstore cosign, and creates the GitHub Release with the tarball, file manifest, CycloneDX SBOM, `SHA256SUMS` and `SHA256SUMS.sigstore.json`. See [Offline install](22-offline-install.md).
 8. `publish.yml` publishes to npm with trusted publishing and provenance. A GitHub Release created with `GITHUB_TOKEN` does not start that workflow; recreate the release with maintainer credentials if that happens.
 
 A stranger can check a GitHub Release with:
@@ -1137,6 +1141,8 @@ One source: docs/faq.json. evalsutra docs prints the same answers.
 **What does it not do?** It does not call a model by default. Live IDE skill discovery is unverified. Signatures are Ed25519, not Sigstore. OpenSSF Gold is not claimed. A CII badge is not claimed. GO_CANDIDATE is not deployment approval. The playground grades a documented assertion subset.
 
 **Where do I get help or report a security problem?** Open a GitHub issue for bugs and docs gaps. Report vulnerabilities through private reporting in SECURITY.md. Do not paste exploit details or live secrets into a public issue. The maintainer target is acknowledge in 3 days and a fix plan in 14 days when available.
+
+**How is the project itself secured?** The Security at a glance page lists each item with proof: private vulnerability reporting, security.txt, 3 and 14 day response targets, Scorecard, pinned actions, CodeQL, Dependabot, SLSA Build Level 2, support policy and CVE path. No OpenSSF Best Practices badge or Gold level is claimed.
 
 **How do I contribute?** Read CONTRIBUTING.md, run npm test, and open a pull request. Required checks must pass on Windows and Linux. Do not add a runtime dependency. Do not claim more than the tests prove. Keep replay offline by default. One pull request should stay focused.
 
@@ -1248,7 +1254,7 @@ Small commits, imperative subject. Maintainer review is required before release.
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.8.1)
+## Status matrix (v0.9.0)
 
 | Capability | Status |
 |---|---|
@@ -1283,7 +1289,8 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 2. **0.7**: shipped. Offline proof, atomic writes, explain, FAQ source, Mix themes, threat model, brand page.
 3. **0.8**: shipped. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
 4. **0.8.1**: shipped. Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark. Live-host skill discovery and Sigstore stay unclaimed.
-5. **1.0**: only when live-host compatibility is tested and the report schema is stable.
+5. **0.9.0**: shipped. Offline kit, Sigstore-signed release `SHA256SUMS`, `verify-install` file manifest, security programme. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
+6. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
 
@@ -1572,26 +1579,75 @@ Rival tools win on live runs and hosted dashboards. EvalSutra wins on offline, k
 
 # Security at a glance
 
-This page lists each public security item and where to check it. OpenSSF Gold is not claimed. A CII Best Practices badge is not claimed.
+This page lists each public security item and where to check it. OpenSSF Gold is not claimed. No OpenSSF Best Practices badge is claimed.
+
+<!--@diagram:disclosure-->
+
+## The list
 
 | Item | Status | Proof |
 |---|---|---|
-| Private vulnerability reporting | GitHub private reporting | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
-| Response target | Acknowledge in 3 days, fix plan in 14 days when the maintainer is available | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
+| Private vulnerability reporting | On, checked with the GitHub API on 2026-12-24 | [Report form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new) |
+| security.txt | Served at `/evalsutra/.well-known/security.txt` on the Pages site | [security.txt](https://shahvatsalofficial.github.io/evalsutra/.well-known/security.txt) |
+| Response times | Acknowledge in 3 days, fix plan in 14 days (a target of one maintainer, not a guarantee) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
+| OpenSSF Scorecard | Public Scorecard 5.7, read 2026-12-23; CI holds it as the floor | [Live score](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra), [floor file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/scorecard-floor.json) |
+| OpenSSF Best Practices badge | Not registered (read 2026-12-24). Draft answers are ready, no badge is shown | [Registry query](https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra), [answers file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.bestpractices.json) |
+| Pinned actions | Every action is pinned by commit SHA and CI fails otherwise | [check](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-pinned-actions.mjs), [workflows](https://github.com/shahvatsalofficial/evalsutra/tree/main/.github/workflows) |
+| CodeQL | On for JavaScript and workflows, every pull request and weekly | [codeql.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/codeql.yml), [runs](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml) |
+| Dependabot | Weekly, for actions and the locked build and test tools | [dependabot.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/dependabot.yml) |
+| SLSA level | Build Level 2 with GitHub artifact attestations. Level 3 is not claimed | [attestations](https://github.com/shahvatsalofficial/evalsutra/attestations), [GitHub definition](https://docs.github.com/en/actions/concepts/security/artifact-attestations) |
+| Supported Node versions | Node 22 or newer; CI tests Node 22, 24 and 26 | [ci.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/ci.yml) |
+| Releases that get security fixes | Only the latest 0.x release | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
+| Deprecation notice | At least one minor release and 90 days before removal | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [stability contract](20-stability.md) |
+| CVE path | GitHub Security Advisory, then Request CVE (GitHub assigns the number) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [GitHub docs](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/publishing-a-repository-security-advisory) |
+| Fuzzing | Property-based tests with a fixed seed on every pull request | [properties](https://github.com/shahvatsalofficial/evalsutra/blob/main/fuzz/properties.js) |
+| npm provenance | Trusted publishing on 0.5.2 through 0.8.1 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Threat model | Written | [Threat model](16-threat-model.md) |
-| Offline default | Static check plus `evalsutra offline-check` | `node scripts/check-offline.mjs` |
-| Actions pinned by commit | Yes | [workflows](https://github.com/shahvatsalofficial/evalsutra/tree/main/.github/workflows) |
-| CodeQL | On | [codeql.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/codeql.yml) |
-| Dependabot | Weekly, grouped | [dependabot.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/dependabot.yml) |
-| Secret scan | gitleaks | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
-| OSV | Scan of repository manifests | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
-| Scorecard | Runs; score is whatever the public Scorecard reports | [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra) |
-| SLSA | GitHub artifact attestation on the release tarball. Not a claimed SLSA level 3 | [release workflow](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/release.yml) |
-| npm provenance | Trusted publishing on published 0.5.2, 0.5.3, 0.5.4, 0.6.0, 0.7.0, 0.8.0, and 0.8.1 | [npm](https://www.npmjs.com/package/evalsutra) |
-| Support | Latest 0.x only. Node 22+ | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
-| CVE path | GitHub Security Advisory, then CVE if GitHub assigns one | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
+| Offline default | Static check plus `evalsutra offline-check` | [check-offline](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-offline.mjs) |
+| Secret and dependency scans | gitleaks, OSV-Scanner, dependency review | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
 
-`/.well-known/security.txt` is published with the Pages site.
+## Check a release yourself
+
+Download the release package and ask GitHub which workflow built it:
+
+```bash
+gh release download v0.8.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.8.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+```
+
+Real output, 2026-12-24:
+
+```text
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.8.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.8.1
+```
+
+## SLSA: what is missing for Level 3
+
+- The build, the tests and the signing run in the same workflow job. Level 3 needs the build in an isolated reusable workflow that repository code in the caller cannot change.
+- No published verification policy tells users which builder identity to require.
+- Releases up to 0.8.1 carry no provenance file among the release assets. The release workflow attaches `evalsutra-<version>.intoto.jsonl` from 0.9.0.
+
+This level is our own reading of GitHub's definition. Nobody outside the project has assessed it.
+
+## Support policy
+
+- Security fixes go into the next release of the latest 0.x line. Older releases get none: upgrade.
+- Node 22 or newer. CI tests Node 22, 24 and 26. Dropping a Node major counts as a deprecation.
+- A command, flag, schema field or Node major is announced as deprecated in the CHANGELOG at least one minor release and 90 days before removal. A security fix may remove unsafe behaviour at once; the release notes say so.
+
+## CVE path
+
+1. The reporter sends a private report with the form above.
+2. The maintainer acknowledges it and opens a draft GitHub Security Advisory.
+3. In the draft, press **Request CVE**. GitHub is a CVE Numbering Authority and assigns the number.
+4. Fix in the advisory's private fork, release, and publish to npm.
+5. Publish the advisory with the affected and fixed versions.
+
+## Known limits
+
+- The security.txt standard expects the file at the domain root. A project Pages site can only serve it under `/evalsutra/`.
+- Scorecard items that code cannot fix: Code-Review (one maintainer), Maintained (repository younger than 90 days), CII-Best-Practices (needs registration), and part of Branch-Protection (no required second approver).
 
 
 # Stability contract
@@ -1616,7 +1672,7 @@ npx evalsutra migrate --in old.json
 npx evalsutra doctor --upgrade
 ```
 
-Golden demo reports for every released version from 0.3.0 through 0.8.1 live in `fixtures/reports/` and must verify.
+Golden demo reports for every released version from 0.3.0 through 0.9.0 live in `fixtures/reports/` and must verify.
 
 
 # Playground
@@ -1641,22 +1697,106 @@ Use the search box in the header to filter documentation titles and FAQ question
 
 # Offline install
 
-Air-gapped machines can install from a USB copy of a GitHub Release. No registry is required after the files are copied.
+Copy five files to a machine with no network, check them, install, and verify. You need Node.js 22 or newer and npm on that machine. No registry is used.
 
-## Steps
+<!--@diagram:offline-->
 
-1. Copy `evalsutra-X.Y.Z.tgz` and `SHA256SUMS` from the GitHub Release.
-2. Check the hash: compare `SHA256SUMS` with the tarball.
-3. Optional online check: `gh attestation verify evalsutra-X.Y.Z.tgz --repo shahvatsalofficial/evalsutra`.
-4. If `SHA256SUMS.sig` and `release.pub` are present, `evalsutra verify-install` checks the Ed25519 signature. Report signatures stay Ed25519. This project does not claim Sigstore keyless signing of reports.
-5. Install the tarball with `npm install --offline ./evalsutra-X.Y.Z.tgz` or unpack it.
-6. Run `npx evalsutra verify-install` and `npx evalsutra demo`.
+## 1. Get the files (connected machine)
+
+From one GitHub Release (version 0.9.0 or newer; older releases have no signature bundle or file manifest):
+
+| File | What it is |
+|---|---|
+| `evalsutra-X.Y.Z.tgz` | the package |
+| `evalsutra-X.Y.Z.manifest.sha256` | SHA-256 of every file inside the package |
+| `evalsutra-X.Y.Z.cdx.json` | CycloneDX SBOM |
+| `SHA256SUMS` | SHA-256 of the three files above |
+| `SHA256SUMS.sigstore.json` | Sigstore bundle: the signature over `SHA256SUMS` |
+
+To check the signature offline, also carry the [cosign](https://github.com/sigstore/cosign/releases) binary and Sigstore's trusted root. Run `cosign initialize`, then copy `~/.sigstore/root/tuf-repo-cdn.sigstore.dev/targets/trusted_root.json`. Get both from Sigstore, not from the EvalSutra release.
+
+## 2. Check the signature
+
+Replace `X.Y.Z` with the release version.
+
+```bash
+cosign verify-blob SHA256SUMS --bundle SHA256SUMS.sigstore.json --trusted-root trusted_root.json --certificate-identity https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/vX.Y.Z --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+It must print `Verified OK`. There is no long-lived public key to copy: the certificate identity (this repository's `release.yml` at that tag) and the issuer are what you check.
+
+## 3. Check the sums
+
+Linux:
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+Windows PowerShell:
+
+```powershell
+Get-Content SHA256SUMS | ForEach-Object { $h,$f = $_ -split '  '; if ((Get-FileHash $f).Hash -ne $h) { "BAD $f" } else { "ok  $f" } }
+```
+
+## 4. Install, verify, run the demo
+
+```bash
+npm install --offline --ignore-scripts ./evalsutra-X.Y.Z.tgz
+npx --no-install evalsutra verify-install --manifest evalsutra-X.Y.Z.manifest.sha256
+npx --no-install evalsutra demo
+```
+
+Real output of `verify-install`, from a kit built from this source on Windows (exit code 0):
+
+```json
+{
+  "ok": true,
+  "mode": "trusted-manifest",
+  "files": 529,
+  "problems": []
+}
+```
+
+After one line was added to an installed file (exit code 1):
+
+```json
+{
+  "ok": false,
+  "mode": "trusted-manifest",
+  "files": 529,
+  "problems": [
+    "changed: packages/core/sign.mjs"
+  ]
+}
+```
+
+The demo then prints `GO_CANDIDATE: recorded evidence met the suite thresholds`.
+
+## What `verify-install` checks
+
+- Every file in the installed package is hashed. It reports `changed:`, `missing:`, `extra:` and `symlink:` entries. Exit code 0 or 1. It makes no network call.
+- With `--manifest`, the list comes from the release file you verified in steps 2 and 3. Use it.
+- Without `--manifest`, it uses `install-manifest.sha256` inside the package. That finds accidents and partial edits. It does **not** find someone who rewrites both a file and that manifest.
+- A source checkout has no manifest, so `verify-install` exits 1 there.
+- It is run by the code it checks. If you suspect the installed CLI itself, reinstall from a tarball you verified.
+
+## Build a kit yourself
+
+```bash
+node scripts/offline-kit.mjs
+node scripts/offline-verify.mjs artifacts/offline-kit
+```
+
+A kit you build is not signed. Signing happens only in `release.yml`.
 
 ## Honest limits
 
-- GitHub artifact attestation is the release signature path. A detached Ed25519 file is used only when those files are present.
-- Hash check still works with no network.
-- macOS install is not a required CI check.
+- CI installs from a freshly built kit on Linux with networking disabled, and on Windows with the runner's network still on.
+- The reproducible-build job packs two clean copies of the source on the same runner and compares the bytes. It does not claim Windows and Linux builds match each other.
+- There is no single-file executable. Node.js is required.
+- macOS is not checked.
+- Report signatures from `evalsutra sign` stay Ed25519. Sigstore signs release `SHA256SUMS` only.
 
 
 # Architecture overview
@@ -1672,6 +1812,6 @@ EvalSutra grades recorded evidence. Default replay reads local JSON and writes l
 
 ## Trust boundary
 
-`intel update --network` and `run --runner command --consent` are opt-in. Signatures are Ed25519, not Sigstore. OpenSSF Gold is not claimed.
+`intel update --network` and `run --runner command --consent` are opt-in. Report signatures are Ed25519; `release.yml` signs release `SHA256SUMS` with Sigstore. OpenSSF Gold is not claimed.
 
 Diagrams live in `docs/architecture/`. Decision records live in `docs/adr/`. Root overview: `ARCHITECTURE.md`.

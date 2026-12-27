@@ -7,13 +7,15 @@ on:
     types: [published]
 permissions:
   contents: read
-  id-token: write
-  attestations: write
 jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,10 +35,9 @@ jobs:
         run: |
           npm pack --pack-destination "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/clean" && cd "$RUNNER_TEMP/clean"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund --ignore-scripts "$RUNNER_TEMP"/evalsutra-*.tgz
-          npx --no-install evalsutra demo
-          npx --no-install evalsutra audit
+          tgz=$(ls "$RUNNER_TEMP"/evalsutra-*.tgz)
+          npm exec --yes --offline --package="$tgz" -- evalsutra demo
+          npm exec --yes --offline --package="$tgz" -- evalsutra audit
       - name: SBOM and checksums
         run: |
           mkdir -p "$RUNNER_TEMP/release"

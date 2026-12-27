@@ -45,5 +45,5 @@ test('HTML report carries logo, data-URI favicon, and print mark', () => {
   assert.match(html, /logo-mark/);
   assert.match(html, /data:image\/svg\+xml;base64,/);
   assert.match(html, /logo-print/);
-  assert.doesNotMatch(html, /<script>/);
+  assert.doesNotMatch(html, /<script\b/i);
 });

@@ -41,7 +41,7 @@ function inline(s) {
   const codes = [];
   s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(`<code>${esc(c)}</code>`); return `\u0000${codes.length - 1}\u0000`; });
   s = esc(s);
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => `<a href="${safeUrl(href.replace(/\.md(#|$)/, '.html$1').replace(/^evidence\//, '../evidence/'))}">${text}</a>`);
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => `<a href="${safeUrl(href.replace(/^(?!https?:).*\.md(#|$)/, m => m.replace(/\.md(#|$)/, '.html$1')).replace(/^evidence\//, '../evidence/'))}">${text}</a>`);
   s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, '$1<em>$2</em>');
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[+i]);
 }
@@ -63,7 +63,7 @@ export function mdToHtml(md, directive = () => '') {
     if (/^```/.test(l)) {
       const lang = l.slice(3).trim(), buf = []; i++;
       while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
-      i++; out.push(`<div class="codewrap"${lang && lang !== 'text' ? ` data-lang="${esc(lang)}"` : ''}><pre><code>${esc(buf.join('\n'))}</code></pre></div>`); continue;
+      i++; out.push(`<div class="codewrap"${lang && lang !== 'text' ? ` data-lang="${esc(lang)}"` : ''}><pre tabindex="0"><code>${esc(buf.join('\n'))}</code></pre></div>`); continue;
     }
     const h = /^(#{1,4})\s+(.*)$/.exec(l);
     if (h) {
@@ -167,6 +167,8 @@ function figures() {
       { q: 'Fewer than 5 scored pairs?', s: 'too little data', on: 'yes', out: 'INCONCLUSIVE', k: 'warn' }], 'PASS', 'How two runs are compared'),
     ci: () => flow([{ t: 'Pull request', s: 'agent changes', k: 'brand' }, { t: 'Run agent', s: 'record observations' }, { t: 'evalsutra run', s: 'grade' }, { t: 'Gate', s: 'exit 0, 2 or 3', k: 'warn' }, { t: 'Keep reports', s: 'upload artifact', k: 'ok' }], 'EvalSutra in a CI pipeline'),
     capsule: () => flow([{ t: 'Run', s: 'suite and evidence', k: 'brand' }, { t: 'Redact', s: 'known secret formats' }, { t: 'Hash', s: 'SHA-256 per file' }, { t: 'Share', s: 'capsule folder' }, { t: 'Verify', s: 'any edit is detected', k: 'ok' }], 'Reproducibility capsule (hashed, not signed)'),
+    offline: () => flow([{ t: 'Copy the kit', s: 'USB, no registry', k: 'brand' }, { t: 'Signature', s: 'cosign verify-blob' }, { t: 'Checksums', s: 'SHA256SUMS' }, { t: 'Install', s: 'npm --offline' }, { t: 'verify-install', s: 'exit 0 or 1', k: 'ok' }], 'Offline install in five steps'),
+    disclosure: () => flow([{ t: 'Report privately', s: 'GitHub form', k: 'brand' }, { t: 'Acknowledge', s: 'within 3 days' }, { t: 'Fix plan', s: 'within 14 days' }, { t: 'Release fix', s: 'latest 0.x' }, { t: 'Publish', s: 'advisory and CVE', k: 'ok' }], 'What happens to a vulnerability report'),
     install: () => flow([{ t: 'Preview', s: '--dry-run', k: 'brand' }, { t: 'Check path', s: 'inside project only' }, { t: 'Copy 18 skills', s: 'never overwrite' }, { t: 'Record hashes', s: 'lock file' }, { t: 'Uninstall', s: 'keeps your edits', k: 'ok' }], 'Safe skill installation')
   };
   const directive = (kind, name) => {
