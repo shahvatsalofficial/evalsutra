@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Public docs now record that tag `v0.9.0` signed `SHA256SUMS` with Sigstore, that `publish.yml` published `evalsutra@0.9.0` with provenance, and that the README and security glance attestation example use the 0.9.0 tarball.
+
 ## 0.9.0 (2026-12-24)
 
 - Offline kit for releases: tarball, per-file manifest, CycloneDX SBOM and `SHA256SUMS`.

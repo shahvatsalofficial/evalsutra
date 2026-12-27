@@ -1074,7 +1074,7 @@ npm audit signatures
 
 ## npm publish (maintainer action)
 
-Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, `evalsutra@0.8.0`, and `evalsutra@0.8.1` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, `evalsutra@0.8.0`, `evalsutra@0.8.1`, and `evalsutra@0.9.0` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
 
 ```bash
 npm test && node packages/cli/evalsutra.mjs audit   # must be green
@@ -1091,7 +1091,7 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, and `0.8.1` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
 
 
 # FAQ and glossary
@@ -1280,7 +1280,7 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
-| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, and `0.8.1` |
+| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` |
 | Signed releases, SBOM, Scorecard | SBOM, checksums, and GitHub artifact attestation on the GitHub Release; Scorecard runs; npm provenance is on the published tarball |
 
 ## Next milestones
@@ -1601,7 +1601,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | Deprecation notice | At least one minor release and 90 days before removal | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [stability contract](20-stability.md) |
 | CVE path | GitHub Security Advisory, then Request CVE (GitHub assigns the number) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [GitHub docs](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/publishing-a-repository-security-advisory) |
 | Fuzzing | Property-based tests with a fixed seed on every pull request | [properties](https://github.com/shahvatsalofficial/evalsutra/blob/main/fuzz/properties.js) |
-| npm provenance | Trusted publishing on 0.5.2 through 0.8.1 | [npm](https://www.npmjs.com/package/evalsutra) |
+| npm provenance | Trusted publishing on 0.5.2 through 0.9.0 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Threat model | Written | [Threat model](16-threat-model.md) |
 | Offline default | Static check plus `evalsutra offline-check` | [check-offline](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-offline.mjs) |
 | Secret and dependency scans | gitleaks, OSV-Scanner, dependency review | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
@@ -1611,15 +1611,15 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 Download the release package and ask GitHub which workflow built it:
 
 ```bash
-gh release download v0.8.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
-gh attestation verify evalsutra-0.8.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+gh release download v0.9.0 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.9.0.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
 ```
 
-Real output, 2026-12-24:
+Real output, 2026-12-27:
 
 ```text
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.8.1
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.8.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.9.0
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.9.0
 ```
 
 ## SLSA: what is missing for Level 3
