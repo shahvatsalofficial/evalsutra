@@ -3,6 +3,8 @@ description: After any EvalSutra change, update the local steering knowledge bas
 alwaysApply: true
 ---
 
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
+
 # Steering knowledge base
 
 `steering/` at the repo root is the living handoff. It is gitignored. Do not commit it. Do not copy it to JIRA. Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA. `artifacts/notes.md` is stale.
