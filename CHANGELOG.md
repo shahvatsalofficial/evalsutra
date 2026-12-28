@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record that OpenSSF Best Practices project 18885 earned the passing badge on 2026-12-28, and that `publish.yml` published `evalsutra@0.9.1` with provenance. Gold is not claimed.
+
 ## 0.9.1 (2026-12-28)
 
 - Register EvalSutra on OpenSSF Best Practices as project 18885. README and Security at a glance show the real in-progress badge. Passing is not claimed: the warning-flags criterion stays open until this linter is on `main`.

@@ -1,6 +1,6 @@
 # Security at a glance
 
-This page lists each public security item and where to check it. OpenSSF Gold is not claimed. The OpenSSF Best Practices project is registered; the passing badge is not earned yet.
+This page lists each public security item and where to check it. OpenSSF Gold is not claimed. The OpenSSF Best Practices passing badge is earned.
 
 <!--@diagram:disclosure-->
 
@@ -12,7 +12,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | security.txt | Served at `/evalsutra/.well-known/security.txt` on the Pages site | [security.txt](https://shahvatsalofficial.github.io/evalsutra/.well-known/security.txt) |
 | Response times | Acknowledge in 3 days, fix plan in 14 days (a target of one maintainer, not a guarantee) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
 | OpenSSF Scorecard | Public Scorecard 5.7, read 2026-12-23; CI holds it as the floor | [Live score](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra), [floor file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/scorecard-floor.json) |
-| OpenSSF Best Practices badge | Registered as project 18885 on 2026-12-28. Passing criteria 99 percent. Passing badge not earned: warning-flags criterion waits on the first-party linter in this release | [Project 18885](https://www.bestpractices.dev/projects/18885), [badge](https://www.bestpractices.dev/projects/18885/badge), [registry query](https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra) |
+| OpenSSF Best Practices badge | Passing badge earned on 2026-12-28 as project 18885. Passing criteria 100 percent. Gold is not claimed | [Project 18885](https://www.bestpractices.dev/projects/18885), [badge](https://www.bestpractices.dev/projects/18885/badge), [registry query](https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra) |
 | Pinned actions | Every action is pinned by commit SHA and CI fails otherwise | [check](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-pinned-actions.mjs), [workflows](https://github.com/shahvatsalofficial/evalsutra/tree/main/.github/workflows) |
 | CodeQL | On for JavaScript and workflows, every pull request and weekly | [codeql.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/codeql.yml), [runs](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml) |
 | Dependabot | Weekly, for actions and the locked build and test tools | [dependabot.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/dependabot.yml) |
@@ -22,7 +22,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | Deprecation notice | At least one minor release and 90 days before removal | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [stability contract](20-stability.md) |
 | CVE path | GitHub Security Advisory, then Request CVE (GitHub assigns the number) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [GitHub docs](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/publishing-a-repository-security-advisory) |
 | Fuzzing | Property-based tests with a fixed seed on every pull request | [properties](https://github.com/shahvatsalofficial/evalsutra/blob/main/fuzz/properties.js) |
-| npm provenance | Trusted publishing on 0.5.2 through 0.9.0 | [npm](https://www.npmjs.com/package/evalsutra) |
+| npm provenance | Trusted publishing on 0.5.2 through 0.9.1 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Threat model | Written | [Threat model](16-threat-model.md) |
 | Offline default | Static check plus `evalsutra offline-check` | [check-offline](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-offline.mjs) |
 | Secret and dependency scans | gitleaks, OSV-Scanner, dependency review | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
@@ -32,15 +32,15 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 Download the release package and ask GitHub which workflow built it:
 
 ```bash
-gh release download v0.9.0 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
-gh attestation verify evalsutra-0.9.0.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+gh release download v0.9.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.9.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
 ```
 
-Real output, 2026-12-27:
+Real output, 2026-12-28:
 
 ```text
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.9.0
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.9.0
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.9.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.9.1
 ```
 
 ## SLSA: what is missing for Level 3

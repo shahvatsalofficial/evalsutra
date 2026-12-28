@@ -28,7 +28,7 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
-| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` |
+| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, and `0.9.1` |
 | Signed releases, SBOM, Scorecard | SBOM, checksums, and GitHub artifact attestation on the GitHub Release; Scorecard runs; npm provenance is on the published tarball |
 
 ## Next milestones
@@ -38,7 +38,7 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 3. **0.8**: shipped. Playground subset, report charts, `doctor --upgrade` goldens, Drive brand files, architecture/compare/SEO checks. Live-host skill discovery and Sigstore stay unclaimed.
 4. **0.8.1**: shipped. Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark. Live-host skill discovery and Sigstore stay unclaimed.
 5. **0.9.0**: shipped. Offline kit, Sigstore-signed release `SHA256SUMS`, `verify-install` file manifest, security programme. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
-6. **0.9.1**: Best Practices project 18885 registered; first-party linter. Passing badge not earned until the warning-flags criterion is Met on the live BadgeApp form. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
+6. **0.9.1**: Best Practices project 18885 registered; first-party linter. Passing badge earned 2026-12-28. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
 7. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
