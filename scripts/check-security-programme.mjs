@@ -56,9 +56,11 @@ function checkPage(root, page, errors) {
 
 function checkBadges(root, page, readme, errors) {
   const status = JSON.parse(readFileSync(join(root, '.github/bestpractices-status.json'), 'utf8'));
-  const bp = [...`${readme}\n${page}`.matchAll(/https:\/\/(?:www\.)?bestpractices\.(?:dev|coreinfrastructure\.org)\/projects\/(\d+)\/badge/g)].map(m => Number(m[1]));
+  const badgeRe = /https:\/\/(?:www\.)?bestpractices\.(?:dev|coreinfrastructure\.org)\/projects\/(\d+)\/badge/g;
+  const bp = [...`${readme}\n${page}`.matchAll(badgeRe)].map(m => Number(m[1]));
+  const readmeBp = [...readme.matchAll(badgeRe)].map(m => Number(m[1]));
   if (status.registered) {
-    if (!bp.length || bp.some(id => id !== status.id)) errors.push(`Best Practices badge ${status.id} must be shown, and no other`);
+    if (!readmeBp.length || readmeBp.some(id => id !== status.id) || bp.some(id => id !== status.id)) errors.push(`Best Practices badge ${status.id} must be shown, and no other`);
   } else {
     if (bp.length) errors.push('Best Practices badge shown but the project is not registered');
     if (!/\| OpenSSF Best Practices badge \| Not registered/.test(page)) errors.push('page must say the Best Practices badge is not registered');

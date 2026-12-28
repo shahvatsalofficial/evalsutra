@@ -22,6 +22,8 @@ jobs:
           node-version: '24'
       - name: Syntax check every module
         run: find packages scripts tests documents/site -name '*.mjs' -print0 | xargs -0 -n1 node --check
+      - name: First-party JavaScript lint
+        run: node scripts/check-lint.mjs
       - run: node scripts/check-community.mjs
       - run: node scripts/check-root.mjs
       - run: node scripts/check-release.mjs

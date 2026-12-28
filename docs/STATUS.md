@@ -1,7 +1,7 @@
-# Feature status (v0.9.0)
+# Feature status (v0.9.1)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 227 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 231 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -31,8 +31,9 @@ Verified locally on Windows 11, Node 24 (`npm test`: 227 tests, 2 skipped symlin
 | Sigstore keyless signature of release `SHA256SUMS` | Ran at tag `v0.9.0`. Release assets include `SHA256SUMS.sigstore.json` | https://github.com/shahvatsalofficial/evalsutra/releases/tag/v0.9.0 |
 | Single-file executable | Not shipped | |
 | Live IDE skill discovery, separate demo blocked-PR repository | Unverified or not shipped | matrix stays unknown; report signatures are Ed25519 |
-| Security programme: glance page, security.txt, pinned-action, Scorecard-floor and promise checks, property-based tests, job-level workflow permissions | Implemented. Live Pages `security.txt` returned 200 on 2026-12-27. Best Practices badge is still not registered | `tests/security-programme.test.mjs`, `fuzz/`, `scripts/visual-browser.mjs` |
-| OpenSSF Best Practices badge | Not registered | `.github/bestpractices-status.json` |
+| Security programme: glance page, security.txt, pinned-action, Scorecard-floor and promise checks, property-based tests, job-level workflow permissions | Implemented. Live Pages `security.txt` returned 200 on 2026-12-27. Best Practices project 18885 registered 2026-12-28; passing badge not earned | `tests/security-programme.test.mjs`, `fuzz/`, `scripts/visual-browser.mjs` |
+| OpenSSF Best Practices badge | Registered, in progress (99 percent on 2026-12-28). Passing not earned | `.github/bestpractices-status.json`, https://www.bestpractices.dev/projects/18885 |
+| First-party JavaScript lint | Implemented | `scripts/check-lint.mjs`, `tests/lint.test.mjs` |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
 | npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` with provenance | GitHub Actions runs on those release tags |
 

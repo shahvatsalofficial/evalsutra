@@ -4,7 +4,7 @@ trigger: always_on
 
 # Steering knowledge base
 
-Read `steering/handoff.md` before changing EvalSutra. `steering/` is the local knowledge base. It is gitignored. Do not commit it. Do not copy it to ClickUp.
+Read `steering/handoff.md` before changing EvalSutra. `steering/` is the local knowledge base. It is gitignored. Do not commit it. Do not copy it to JIRA. Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA.
 
 Before you stop:
 

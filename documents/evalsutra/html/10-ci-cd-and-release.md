@@ -78,4 +78,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` with provenance. Still open: an OpenSSF Best Practices badge, a required second reviewer. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, and `0.9.0` with provenance. Best Practices project 18885 is registered and in progress. Passing badge and a required second reviewer stay open. Gold is not claimed.

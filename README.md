@@ -13,6 +13,7 @@
 [![CI](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/shahvatsalofficial/evalsutra/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18885/badge)](https://www.bestpractices.dev/projects/18885)
 [![npm](https://img.shields.io/npm/v/evalsutra.svg)](https://www.npmjs.com/package/evalsutra)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
@@ -214,7 +215,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.9.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.9.1):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
 **How this repo protects itself:** `main` accepts pull requests only. Live required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. This release also runs OSV scan and PR title lint; ruleset-as-code lists those as required and they are applied to live `main` after merge. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. OSV-Scanner skips `fixtures/` because those lockfiles are planted test data.
 
@@ -224,7 +225,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Security at a glance
 
-Report a vulnerability privately with [this form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new): acknowledge in 3 days, fix plan in 14. The full list with proof links (SLSA level and what is missing, support policy, CVE path, Scorecard floor) is on [Security at a glance](documents/evalsutra/19-security-glance.md). No OpenSSF Best Practices badge is shown because the project is not registered.
+Report a vulnerability privately with [this form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new): acknowledge in 3 days, fix plan in 14. The full list with proof links (SLSA level and what is missing, support policy, CVE path, Scorecard floor) is on [Security at a glance](documents/evalsutra/19-security-glance.md). The OpenSSF Best Practices project is [registered as 18885](https://www.bestpractices.dev/projects/18885). The passing badge is not earned yet. Gold is not claimed.
 
 Check which workflow built a release:
 

@@ -11,12 +11,12 @@ The public tree is the product. Claude, Cursor, Antigravity, Kiro, Codex, and Ge
 
 Delete a file in the same session if it was only a means to an end:
 
-- Scratch notes, one-off prompts, duplicate knowledge bases, ClickUp dumps, draft roadmaps, `notes*.md`, `TODO` dumps, unused assets, generated files that are not part of the shipped site.
+- Scratch notes, one-off prompts, duplicate knowledge bases, JIRA dumps, draft roadmaps, `notes*.md`, `TODO` dumps, unused assets, generated files that are not part of the shipped site.
 - A file you created, used, and that no command, test, or public page imports.
 
 Keep a file only when a user, a test, the CLI, the docs site, or the README still needs it.
 
-`steering/` is the local handoff. It is gitignored. Never copy it into the public tree or into ClickUp.
+`steering/` is the local handoff. It is gitignored. Never copy it into the public tree or into JIRA. Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA.
 
 ## Public surface
 

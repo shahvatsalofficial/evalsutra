@@ -1,0 +1,8 @@
+---
+description: JIRA OSC only. Two-person review from vatsalshah-ai and vatsalshah12. Do not claim Gold.
+alwaysApply: true
+---
+
+Track work in JIRA project `OSC` only. Do not use ClickUp.
+
+OpenSSF Gold needs a second unrelated contributor and two-person review. On every pull request, request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim Gold.

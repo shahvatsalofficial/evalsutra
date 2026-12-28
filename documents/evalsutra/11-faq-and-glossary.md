@@ -46,7 +46,7 @@ One source: docs/faq.json. evalsutra docs prints the same answers.
 
 **Where do I get help or report a security problem?** Open a GitHub issue for bugs and docs gaps. Report vulnerabilities through private reporting in SECURITY.md. Do not paste exploit details or live secrets into a public issue. The maintainer target is acknowledge in 3 days and a fix plan in 14 days when available.
 
-**How is the project itself secured?** The Security at a glance page lists each item with proof: private vulnerability reporting, security.txt, 3 and 14 day response targets, Scorecard, pinned actions, CodeQL, Dependabot, SLSA Build Level 2, support policy and CVE path. No OpenSSF Best Practices badge or Gold level is claimed.
+**How is the project itself secured?** The Security at a glance page lists each item with proof: private vulnerability reporting, security.txt, 3 and 14 day response targets, Scorecard, pinned actions, CodeQL, Dependabot, SLSA Build Level 2, support policy and CVE path. Best Practices project 18885 is registered; the passing badge is not earned yet. Gold is not claimed.
 
 **How do I contribute?** Read CONTRIBUTING.md, run npm test, and open a pull request. Required checks must pass on Windows and Linux. Do not add a runtime dependency. Do not claim more than the tests prove. Keep replay offline by default. One pull request should stay focused.
 

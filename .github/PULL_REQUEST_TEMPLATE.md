@@ -8,7 +8,9 @@
 - [ ] No secrets, no new runtime dependencies, claims match the code
 - [ ] `npm run check:community` and `npm run check:root` pass
 - [ ] Commits include `Signed-off-by`
-- [ ] Review requested from `vatsalshah-ai`
+- [ ] Review requested from `vatsalshah-ai` and `vatsalshah12`
 
 ## Required reviewers
-- `vatsalshah-ai` (requested automatically through CODEOWNERS; merge is gated by checks, not approvals)
+
+- Request review from `vatsalshah-ai` and `vatsalshah12`.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. Do not claim Gold.

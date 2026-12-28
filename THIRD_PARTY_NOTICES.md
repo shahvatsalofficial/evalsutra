@@ -1,6 +1,6 @@
 # Third-party notices
 
-EvalSutra AI v0.9.0 has **zero runtime dependencies** and **zero development dependencies**. It uses only the Node.js standard library (`node:fs`, `node:path`, `node:crypto`, `node:url`, `node:os`, `node:test`, and `node:child_process` only in tests plus the opt-in `packages/core/runner.mjs` and `packages/core/git-history.mjs`).
+EvalSutra AI v0.9.1 has **zero runtime dependencies**. The published package has no development dependencies. Property tests use locked `fast-check` under `fuzz/`, which is not shipped. It uses only the Node.js standard library (`node:fs`, `node:path`, `node:crypto`, `node:url`, `node:os`, `node:test`, and `node:child_process` only in tests plus the opt-in `packages/core/runner.mjs` and `packages/core/git-history.mjs`).
 
 | Component | Where | Licence |
 |---|---|---|
