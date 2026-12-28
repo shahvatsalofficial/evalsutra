@@ -1,6 +1,9 @@
 {
-  "registered": false,
-  "readAt": "2026-12-24",
+  "registered": true,
+  "id": 18885,
+  "readAt": "2026-12-28",
+  "badge_level": "in_progress",
+  "badge_percentage_0": 99,
   "source": "https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra",
-  "response": []
+  "project": "https://www.bestpractices.dev/projects/18885"
 }

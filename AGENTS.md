@@ -10,5 +10,10 @@
 - Document all supported host versions, run environments, and unverified behavior.
 - No external network or API keys are necessary for the core replay evaluator.
 - 0.8 commands: `scan`, `deps`, `expose`, `intel`, `import`, `export`, `sign`, `verify`, `map`, `pack`, `leak`, `case`, `baseline`, `judge`, `review`, `migrate`, `mcp`, `docs`, `explain`, `support-bundle`, `verify-install`, `completion`, `offline-check`, `doctor --upgrade`. Live runner needs `--consent`. Replay refuses silent report overwrite unless `--force`. Playground is a documented assertion subset. Sigstore covers release `SHA256SUMS` only (not reports). Do not claim more, or live IDE discovery, or OpenSSF Gold.
-- Before you stop, update `steering/` (local knowledge base). Add one line to `steering/handoff.md`. Do not copy it to ClickUp. `steering/` is gitignored. `artifacts/notes.md` is stale.
+- Before you stop, update `steering/` (local knowledge base). Add one line to `steering/handoff.md`. Do not copy it to JIRA. Track work in JIRA project `OSC` on `https://vatsalshahofficial.atlassian.net` only. Do not use ClickUp. Do not paste steering into JIRA. `steering/` is gitignored. `artifacts/notes.md` is stale.
 - Delete a file in the same session if it was only a scratch file. Public face is README, `assets/logo.svg`, `assets/brand/`, and `documents/evalsutra/`. Do not commit internal prompts or a second docs tree. Full rule: `.cursor/skills/repo-hygiene/SKILL.md`. Do not add a skill under `.agents/skills/` (audit requires 18).
+
+## Work tracker and review
+
+- Track work in JIRA project `OSC` only (`https://vatsalshahofficial.atlassian.net`). Do not create, comment, or transition ClickUp tasks. Old ClickUp IDs in history stay as history. Do not paste `steering/` into JIRA.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. On every pull request, request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim OpenSSF Gold. Requesting those two accounts does not by itself prove a second unrelated contributor.

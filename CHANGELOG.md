@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+## 0.9.1 (2026-12-28)
+
+- Register EvalSutra on OpenSSF Best Practices as project 18885. README and Security at a glance show the real in-progress badge. Passing is not claimed: the warning-flags criterion stays open until this linter is on `main`.
+- Add first-party `scripts/check-lint.mjs` with planted-bad and clean tests. CI runs it on every pull request. Site scripts now use `const`/`let`.
 - Public docs now record that tag `v0.9.0` signed `SHA256SUMS` with Sigstore, that `publish.yml` published `evalsutra@0.9.0` with provenance, and that the README and security glance attestation example use the 0.9.0 tarball.
+- OpenSSF Gold is not claimed.
 
 ## 0.9.0 (2026-12-24)
 

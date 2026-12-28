@@ -1,55 +1,57 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Vatsal Shah
 (function () {
-  var root = document.documentElement, body = document.body;
-  var order = ['light', 'dark', 'mix', 'auto'];
+  const root = document.documentElement, body = document.body;
+  const order = ['light', 'dark', 'mix', 'auto'];
   function resolved(choice) {
     if (choice !== 'auto') return choice;
     try { if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'; } catch (e) { /* stay light */ }
     return 'light';
   }
   function setTheme(choice) {
-    var t = resolved(choice);
+    const t = resolved(choice);
     root.setAttribute('data-theme', t);
     root.setAttribute('data-theme-choice', choice);
     try { localStorage.setItem('es-theme', choice); } catch (e) { /* ignore */ }
-    var b = document.getElementById('theme-btn');
+    const b = document.getElementById('theme-btn');
     if (b) {
       b.setAttribute('aria-pressed', t === 'dark');
       b.setAttribute('aria-label', 'Theme ' + choice + '. Switch theme');
     }
   }
-  var tb = document.getElementById('theme-btn');
+  const tb = document.getElementById('theme-btn');
   if (tb) {
     setTheme(root.getAttribute('data-theme-choice') || 'light');
     tb.addEventListener('click', function () {
-      var cur = root.getAttribute('data-theme-choice') || 'light';
+      const cur = root.getAttribute('data-theme-choice') || 'light';
       setTheme(order[(order.indexOf(cur) + 1) % order.length]);
     });
   }
 
-  var mb = document.getElementById('menu-btn');
+  const mb = document.getElementById('menu-btn');
   function menu(open) { body.classList.toggle('nav-open', open); if (mb) { mb.setAttribute('aria-expanded', String(open)); mb.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); } }
   if (mb) mb.addEventListener('click', function () { menu(!body.classList.contains('nav-open')); });
-  var scrim = document.querySelector('.scrim'); if (scrim) scrim.addEventListener('click', function () { menu(false); });
+  const scrim = document.querySelector('.scrim'); if (scrim) scrim.addEventListener('click', function () { menu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
   document.querySelectorAll('.side a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
   window.matchMedia('(min-width:960px)').addEventListener('change', function (m) { if (m.matches) menu(false); });
 
   function copy(text, btn) {
-    var done = function () { btn.classList.add('done'); var l = btn.querySelector('.lbl'); if (l) l.textContent = 'Copied'; setTimeout(function () { btn.classList.remove('done'); if (l) l.textContent = 'Copy'; }, 1600); };
+    const done = function () { btn.classList.add('done'); const l = btn.querySelector('.lbl'); if (l) l.textContent = 'Copied'; setTimeout(function () { btn.classList.remove('done'); if (l) l.textContent = 'Copy'; }, 1600); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
-    else { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ } t.remove(); }
+    else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ } t.remove(); }
   }
   document.querySelectorAll('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { copy(b.getAttribute('data-copy'), b); }); });
   document.querySelectorAll('.codewrap').forEach(function (w) {
-    var pre = w.querySelector('pre'); if (!pre) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.setAttribute('aria-label', 'Copy code');
-    var s = document.createElement('span'); s.className = 'lbl'; s.textContent = 'Copy'; b.appendChild(s); b.addEventListener('click', function () { copy(pre.innerText.replace(/\n$/, ''), b); }); w.appendChild(b);
+    const pre = w.querySelector('pre'); if (!pre) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'copy'; b.setAttribute('aria-label', 'Copy code');
+    const s = document.createElement('span'); s.className = 'lbl'; s.textContent = 'Copy'; b.appendChild(s); b.addEventListener('click', function () { copy(pre.innerText.replace(/\n$/, ''), b); }); w.appendChild(b);
   });
 
-  var search = document.getElementById('doc-search');
+  const search = document.getElementById('doc-search');
   if (search) {
     search.addEventListener('input', function () {
-      var q = String(search.value || '').trim().toLowerCase().slice(0, 80);
+      const q = String(search.value || '').trim().toLowerCase().slice(0, 80);
       document.querySelectorAll('.side a, .prose h2, .prose h3, .card').forEach(function (el) {
         if (!q) { el.hidden = false; return; }
         el.hidden = (el.textContent || '').toLowerCase().indexOf(q) === -1;
@@ -57,12 +59,12 @@
     });
   }
 
-  var links = document.querySelectorAll('.toc-r a');
+  const links = document.querySelectorAll('.toc-r a');
   if (links.length && 'IntersectionObserver' in window) {
-    var map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (l) { l.classList.remove('on'); }); var a = map[e.target.id]; if (a) a.classList.add('on'); } });
+    const map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    const io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (l) { l.classList.remove('on'); }); const a = map[e.target.id]; if (a) a.classList.add('on'); } });
     }, { rootMargin: '-80px 0px -70% 0px' });
-    Object.keys(map).forEach(function (id) { var h = document.getElementById(id); if (h) io.observe(h); });
+    Object.keys(map).forEach(function (id) { const h = document.getElementById(id); if (h) io.observe(h); });
   }
 })();

@@ -38,7 +38,7 @@ Do not add a 19th skill unless the audit count, catalog, and both skill trees ch
 
 ## Security checks
 
-`npm run check:pinned`, `npm run check:scorecard` and `npm run check:security` run offline. Property tests need their locked tool once: `npm ci --prefix fuzz --ignore-scripts`, then `npm run check:fuzz`.
+`npm run check:lint`, `npm run check:pinned`, `npm run check:scorecard` and `npm run check:security` run offline. Property tests need their locked tool once: `npm ci --prefix fuzz --ignore-scripts`, then `npm run check:fuzz`.
 
 ## Run the audit
 

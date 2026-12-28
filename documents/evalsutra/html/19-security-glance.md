@@ -1,6 +1,6 @@
 # Security at a glance
 
-This page lists each public security item and where to check it. OpenSSF Gold is not claimed. No OpenSSF Best Practices badge is claimed.
+This page lists each public security item and where to check it. OpenSSF Gold is not claimed. The OpenSSF Best Practices project is registered; the passing badge is not earned yet.
 
 <!--@diagram:disclosure-->
 
@@ -12,7 +12,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | security.txt | Served at `/evalsutra/.well-known/security.txt` on the Pages site | [security.txt](https://shahvatsalofficial.github.io/evalsutra/.well-known/security.txt) |
 | Response times | Acknowledge in 3 days, fix plan in 14 days (a target of one maintainer, not a guarantee) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
 | OpenSSF Scorecard | Public Scorecard 5.7, read 2026-12-23; CI holds it as the floor | [Live score](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra), [floor file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/scorecard-floor.json) |
-| OpenSSF Best Practices badge | Not registered (read 2026-12-24). Draft answers are ready, no badge is shown | [Registry query](https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra), [answers file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.bestpractices.json) |
+| OpenSSF Best Practices badge | Registered as project 18885 on 2026-12-28. Passing criteria 99 percent. Passing badge not earned: warning-flags criterion waits on the first-party linter in this release | [Project 18885](https://www.bestpractices.dev/projects/18885), [badge](https://www.bestpractices.dev/projects/18885/badge), [registry query](https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra) |
 | Pinned actions | Every action is pinned by commit SHA and CI fails otherwise | [check](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-pinned-actions.mjs), [workflows](https://github.com/shahvatsalofficial/evalsutra/tree/main/.github/workflows) |
 | CodeQL | On for JavaScript and workflows, every pull request and weekly | [codeql.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/codeql.yml), [runs](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml) |
 | Dependabot | Weekly, for actions and the locked build and test tools | [dependabot.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/dependabot.yml) |
