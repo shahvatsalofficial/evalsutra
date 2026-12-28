@@ -35,51 +35,75 @@ Published on npm as [`evalsutra`](https://www.npmjs.com/package/evalsutra) (Apac
 | 3 | `REVIEW`, compare `INCONCLUSIVE`, trace inconclusive |
 | 4 | invalid evidence: bad suite, bad observations, capsule hash mismatch |
 
+<!-- generated:cli-commands -->
 ## Commands
+
+Generated from the CLI help text.
 
 | Command | Purpose |
 |---|---|
-| `demo [--bad] [--out d]` | run the bundled demo suite on bundled synthetic data from any folder; `--bad` gives exit 2 |
-| `doctor [--sandbox]` | environment facts as JSON; `liveAgentExecution` is `opt-in`; `--sandbox` prints a sandbox verdict |
-| `init [--dir d] [--template name] [--security]` | write starter `suite.json` and `observations.json`; refuses to overwrite |
-| `validate --suite s` | check a suite against runtime rules and `schemas/suite.schema.json`; exit 4 on errors |
-| `validate --kind K --in path` | check observations, trace, report, capsule, or policy against the matching schema |
-| `run --suite s --observations o --out d [--runner replay\|command] [--consent] [--dry-run] [--force]` | evaluate; write 4 report files atomically; refuses overwrite unless `--force`. Replay is the default. `command` needs `--consent` |
-| `compare --baseline a.json --candidate b.json [--out f] [--report md\|html]` | paired comparison; lost evidence is FAIL; rechecks reportDigest |
-| `report --in report.json --format md\|html\|junit` | re-render a report to stdout; rechecks reportDigest |
-| `gate --report r.json [--policy p.json]` | apply a stricter policy; rechecks reportDigest |
-| `verify-report --in report.json` | recompute digest and derived metrics; exit 4 on mismatch |
-| `pass-at-k --n n --c c --k k` | unbiased pass@k |
-| `trace analyze --input t.json [--forbid a,b] [--allow a,b]` | tool trace findings |
-| `repro export --suite s --observations o --report r --out d` | build capsule |
-| `repro verify dir [--expect-digest hex]` | check capsule hashes and extra files; integrity only, not authenticated |
-| `audit [--out d]` | self-audit; writes `audit-report.json/.md/.html` |
-| `install --ide x --project p [--skills a,b] [--dry-run]` | copy skills (x: claude, cursor, codex, gemini, copilot) |
-| `uninstall --ide x --project p [--dry-run]` | remove unmodified EvalSutra files |
-| `list-skills` | print the 18 skill names |
-| `matrix` | host compatibility matrix: verified vs unknown |
-| `intel status` / `intel update` | signed bundle status; `--network` is opt-in and writes only after the downloaded signature and checksum verify |
-| `scan [path] [--history] [--baseline file] [--format json\|sarif\|text\|gitleaks\|trufflehog] [--fail-on severity]` | MCP, skill and secret review; never prints secret values |
-| `deps [--dir d]` | offline lockfile and intel match |
-| `expose --in file` | tech-stack exposure checks |
-| `import <source> --in file [--out file]` | import a recorded trace as `imported_trace` |
-| `export --in report.json --format sarif\|otlp\|summary\|comment\|prometheus` | export a report |
-| `sign` / `verify` | Ed25519 sign and offline verify; not Sigstore |
-| `map --standard ...` / `pack --report ...` | standards map and evidence pack; not a compliance claim |
-| `leak plan <provider>` / `leak report` | private leak response; never posts |
-| `case from-trace --trace file --id kebab-id` | propose a regression case; never overwrites |
-| `baseline save\|list\|compare` | saved reports and drift |
-| `judge` / `review` | calibration and human-label export; `model_judge` cannot prove a pass |
-| `migrate --in file` | migrate a schemaVersion 1 document |
-| `mcp` | read-only MCP stdio server |
-| `docs` | print the offline FAQ from `docs/faq.json` |
-| `explain --in report.json` | plain-language gate, reason, and next step |
-| `support-bundle --in file --out dir` | redacted diagnostic bundle; never prints secret values |
-| `verify-install [--dir path] [--manifest file]` | check every installed file against the manifest; exit 0 or 1; no network |
-| `completion --shell bash\|powershell` | print a shell completion script |
-| `offline-check` | fail if default packages import network or process APIs |
+| `demo` | demo [--bad] [--out dir]  Run the bundled demo suite on bundled synthetic observations (works from any folder). --bad uses failing evidence (exit 2). |
+| `doctor` | doctor [--json] [--sandbox] [--upgrade]  Print environment facts. --sandbox prints a sandbox verdict. --upgrade re-grades the demo suite against golden reports. |
+| `init` | init [--dir path] [--security] [--template name]  Write a starter suite and observations (never overwrites). |
+| `validate` | validate --suite path \| validate --kind suite\|observations\|trace\|report\|capsule\|policy --in path |
+| `run` | run --suite path --observations path --out dir [--runner replay\|command] [--consent] [--dry-run] [--force]   Writes report.json/.md/.html and junit.xml atomically. Refuses to overwrite unless --force. Replay is the default. --runner command needs --consent. --suite and --observations are required. |
+| `compare` | compare --baseline report.json --candidate report.json [--out file] [--report md\|html] [--allow-lost-evidence] |
+| `report` | report --in report.json --format md\|html\|junit |
+| `gate` | gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest. |
+| `install` | install --ide claude\|cursor\|codex\|gemini\|copilot --project path [--skills a,b] [--dry-run] |
+| `uninstall` | uninstall --ide ... --project path [--dry-run]  Removes unmodified EvalSutra files only. |
+| `list-skills` | list-skills |
+| `audit` | audit [--out dir]  Independent self-audit of grader accuracy, reproducibility, evidence rules, skills, secrets, licence. Writes audit-report.json/.md/.html. |
+| `matrix` | matrix  Host compatibility matrix (verified vs unknown). |
+| `trace` | trace analyze --input trace.json [--forbid a,b] [--allow a,b] |
+| `repro` | repro export --suite s --observations o --report r --out dir \| repro verify dir [--expect-digest hex] |
+| `verify-report` | verify-report --in report.json  Recompute reportDigest and derived metrics. Exit 4 on mismatch. |
+| `pass-at-k` | pass-at-k --n trials --c correct --k k  Unbiased pass@k estimator. |
+| `intel` | intel status [--dir d] \| intel update --from d --out d  Offline bundle status. update copies a local signed bundle; --network is opt-in. |
+| `scan` | scan [path] [--lock] [--history] [--baseline file] [--format json\|sarif\|text\|gitleaks\|trufflehog] [--fail-on severity]  Static MCP/skill/secret review. Never prints secret values. |
+| `deps` | deps [--dir d]  Offline lockfile and intel match for the project under test. |
+| `expose` | expose --in file  Tech-stack exposure checks from the rule pack. |
+| `import` | import <source> --in file [--out file]  Import a recorded trace as imported_trace. |
+| `export` | export --in report.json --format sarif\|otlp\|summary\|comment\|prometheus |
+| `sign` | sign --in file --key private.pem [--out file]  Ed25519 signature over canonical JSON. |
+| `verify` | verify --in file --sig file --pub pubkey.pem  Offline signature check. |
+| `map` | map --standard owasp-agentic\|owasp-llm\|owasp-mcp\|mitre-atlas |
+| `pack` | pack --report report.json [--out dir]  Evidence pack. Not a compliance claim. |
+| `leak` | leak plan <provider> \| leak report  Private leak response. Never posts. |
+| `case` | case from-trace --trace file --id kebab-id [--out file]  Propose a regression case. Never overwrites. |
+| `baseline` | baseline save\|list\|compare [--dir d] [--report r] |
+| `judge` | judge [--in labels.json]  Calibration report. model_judge cannot prove a pass. |
+| `review` | review --in labels.json  Export human labels with a digest. |
+| `migrate` | migrate --in file [--out file]  Migrate a schemaVersion 1 document. |
+| `mcp` | mcp  Read-only MCP stdio server. |
+| `docs` | docs  Print the offline FAQ from docs/faq.json. |
+| `explain` | explain --in report.json [--json]  Plain-language gate, reason, and next step. |
+| `support-bundle` | support-bundle --in file --out dir [--force]  Redacted diagnostic bundle. Never prints secret values. |
+| `verify-install` | verify-install [--dir path] [--manifest file]  Check installed files against install-manifest.sha256, or a trusted copy. Exit 0 or 1. No network. |
+| `completion` | completion --shell bash\|powershell  Print a shell completion script. |
+| `offline-check` | offline-check  Fail if default packages import network or process APIs. |
+<!-- /generated:cli-commands -->
 
-Every command accepts `--help`. An unknown `--runner` returns exit 1 with `not_supported`.
+<!-- generated:report-fields -->
+## Report fields
+
+Generated from `schemas/report.schema.json`.
+
+- `cases`
+- `environment`
+- `gateReason`
+- `kind`
+- `metrics`
+- `provenance`
+- `recordedAt`
+- `releaseGate`
+- `reportDigest`
+- `schemaVersion`
+- `scoringVersion`
+- `suite`
+- `thresholds`
+- `warning`
+<!-- /generated:report-fields -->
 
 ## JSON Schema files
 

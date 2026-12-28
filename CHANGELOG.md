@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add `pages.json`, generated CLI/report reference, skills catalog tables, and a changelog Pages page. `scripts/check-pages.mjs` fails if a listed page is missing, a CLI command or skill is absent, or the changelog page lacks the package version.
 - Record that OpenSSF Best Practices project 18885 earned the passing badge on 2026-12-28, and that `publish.yml` published `evalsutra@0.9.1` with provenance. Gold is not claimed.
 
 ## 0.9.1 (2026-12-28)

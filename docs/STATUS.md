@@ -1,7 +1,7 @@
 # Feature status (v0.9.1)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 231 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 234 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -25,6 +25,7 @@ Verified locally on Windows 11, Node 24 (`npm test`: 231 tests, 2 skipped symlin
 | Opt-in command runner, importers, exporters, reliability, policy v2, Action, Ed25519 sign/verify, baselines, judge calibration, cost, API, MCP, review labels, templates | Implemented | Epic D tests |
 | Offline proof, atomic writes, explain, support-bundle, verify-install, FAQ source, Mix themes, threat model | Implemented | leftovers-07 tests, `offline-check`, `docs/faq.json` |
 | Playground subset, report charts, doctor --upgrade goldens, Drive manifest icons, architecture/compare/SEO checks | Implemented | leftovers-08 tests, `check-seo`, `check-aeo`, `fixtures/reports` |
+| Pages inventory: `pages.json`, generated CLI/report reference, skills catalog, changelog page | Implemented | `tests/pages-inventory.test.mjs`, `scripts/check-pages.mjs` |
 | Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark | Implemented | `check-brand`, brand-081 tests |
 | Offline kit, per-file manifest, `verify-install` exit 0/1 | Implemented | `tests/offline-release.test.mjs`, `scripts/offline-verify.mjs` |
 | Byte-identical tarball from two clean copies | Implemented (same OS and Node; cross-OS not claimed) | `scripts/reproducible-pack.mjs` |

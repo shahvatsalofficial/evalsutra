@@ -43,6 +43,8 @@
     "check:hostile": "node scripts/hostile-fuzz.mjs",
     "check:golden": "node scripts/golden-benchmark.mjs",
     "check:no-external": "node scripts/check-no-external.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
+    "build:reference": "node scripts/build-reference.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:aeo": "node scripts/check-aeo.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
