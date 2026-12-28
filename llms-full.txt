@@ -34,7 +34,6 @@ From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `ev
 - [Brand](documents/evalsutra/17-brand.md)
 - [Compare](documents/evalsutra/18-compare.md)
 - [Benchmarks](documents/evalsutra/25-benchmarks.md): known-answer counts from benchmarks/results.json
-- [Benchmarks](documents/evalsutra/25-benchmarks.md): known-answer counts from benchmarks/results.json
 - [Security at a glance](documents/evalsutra/19-security-glance.md)
 - [Stability contract](documents/evalsutra/20-stability.md)
 - [Playground](documents/evalsutra/21-playground.md)
@@ -1855,7 +1854,6 @@ This page is generated from `CHANGELOG.md`. Current package version: **0.9.1**.
 
 ## Unreleased
 
-- Add a benchmarks Pages page generated only from `benchmarks/results.json`. Two known-answer runs keep the same counts. `scripts/check-benchmarks.mjs` fails if a page number drifts from that file.
 - Add a benchmarks Pages page generated only from `benchmarks/results.json`. Two known-answer runs keep the same counts. `scripts/check-benchmarks.mjs` fails if a page number drifts from that file.
 - Add `pages.json`, generated CLI/report reference, skills catalog tables, and a changelog Pages page. `scripts/check-pages.mjs` fails if a listed page is missing, a CLI command or skill is absent, or the changelog page lacks the package version.
 - Record that OpenSSF Best Practices project 18885 earned the passing badge on 2026-12-28, and that `publish.yml` published `evalsutra@0.9.1` with provenance. Gold is not claimed.
