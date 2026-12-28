@@ -1648,7 +1648,7 @@ This level is our own reading of GitHub's definition. Nobody outside the project
 ## Known limits
 
 - The security.txt standard expects the file at the domain root. A project Pages site can only serve it under `/evalsutra/`.
-- Scorecard items that code cannot fix: Code-Review (one maintainer), Maintained (repository younger than 90 days), CII-Best-Practices (needs registration), and part of Branch-Protection (no required second approver).
+- Scorecard items that code cannot fix: Code-Review (one maintainer), Maintained (repository younger than 90 days), and part of Branch-Protection (no required second approver). The Best Practices passing badge was earned on 2026-12-28; a later Scorecard refresh may still lag.
 
 
 # Stability contract
