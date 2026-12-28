@@ -3,6 +3,8 @@ description: Delete scratch files and keep the public EvalSutra repo at release 
 alwaysApply: true
 ---
 
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
+
 # Public repo hygiene
 
 Follow `.cursor/skills/repo-hygiene/SKILL.md`.
