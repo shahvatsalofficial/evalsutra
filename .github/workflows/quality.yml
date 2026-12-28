@@ -37,6 +37,8 @@ jobs:
       - run: node scripts/hostile-fuzz.mjs
       - run: node scripts/golden-benchmark.mjs
       - run: node scripts/check-no-external.mjs
+      - run: node scripts/build-reference.mjs --check
+      - run: node scripts/check-pages.mjs
       - run: node scripts/check-seo.mjs
       - run: node scripts/check-aeo.mjs
       - run: node scripts/check-architecture.mjs

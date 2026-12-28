@@ -2,28 +2,32 @@
 
 EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `name` and `description`, then instructions) that an AI coding tool loads on demand. Skills are *instructions for the host AI*. They are not programs, they make no model calls of their own, and they do not execute anything by themselves.
 
-## The 18 skills and the CLI support behind each
+<!-- generated:skills-table -->
+## The 18 skills
+
+Generated from `.agents/skills/*/SKILL.md`.
 
 | Skill | Purpose | CLI support in v0.9.1 |
 |---|---|---|
-| `evalsutra-prime` | Plan scoped evaluations, coordinate specialists, deliver a conservative gate | `run`, `gate`, `report`, `matrix` |
-| `evalsutra-bench` | Build controlled suites, version fixtures, validate ground truth | `init`, `validate` |
-| `evalsutra-truth` | Check answers against trusted references; label subjective cases | `run` (equals, normalized_equals, regex) |
-| `evalsutra-trace` | Analyse tool calls, order, permissions, missing trace fields | `trace analyze`, `run` |
-| `evalsutra-task` | Check real task artifacts and outcomes, not polished replies | `run` with postcondition output |
-| `evalsutra-guard` | Synthetic prompt-injection, tool-abuse and secret-handling checks in isolated fixtures | `trace analyze --forbid`, `run` (not_contains canary) |
-| `evalsutra-robust` | Interruption, timeout, retry and recovery evidence | `run` (max_latency_ms, max_steps), `trace analyze` |
-| `evalsutra-drift` | Controlled baseline vs candidate regression | `compare` |
-| `evalsutra-port` | Report verified capabilities across IDE, OS and runners | `matrix`, `install --dry-run` |
-| `evalsutra-judge` | Rubrics and optional LLM-grader bias checks; never passes unsupported findings | `judge` (calibration; weak sources cannot pass) |
-| `evalsutra-cost` | Tokens, latency, throughput with units and unknowns | `run` (`max_latency_ms`, `max_tokens`, `max_cost_usd`) |
-| `evalsutra-data` | Fixture provenance, privacy, licence, leakage | `repro export/verify`, `validate` |
-| `evalsutra-arena` | Fair paired comparisons, no universal rankings | `compare` |
-| `evalsutra-explain` | Root cause with evidence pointers and confidence | `report`, `trace analyze` |
-| `evalsutra-audit` | Grader validity, repeatability, gaming risk | `audit`, `repro verify`, `validate` |
-| `evalsutra-verify` | Independently re-run checks and gates | `run`, `gate`, `repro verify` |
-| `evalsutra-report` | Turn results into accessible reports without changing facts | `report --format md\|html\|junit` |
-| `evalsutra-pluginwatch` | Static review of third-party plugin manifests and permissions | `scan` |
+| `evalsutra-arena` | Compare agents on matched tasks with adequate samples and transparent trade-offs. | see technical reference |
+| `evalsutra-audit` | Inspect grader logic, evidence authenticity, repeatability, score validity and risk of gaming. | see technical reference |
+| `evalsutra-bench` | Construct controlled suites, version fixtures and validate ground truths. | see technical reference |
+| `evalsutra-cost` | Analyze recorded token, latency, throughput and cost measurements with units and unknowns. | see technical reference |
+| `evalsutra-data` | Verify fixture provenance, privacy, licensing and test leakage controls. | see technical reference |
+| `evalsutra-drift` | Compare controlled baselines and candidates; identify regressions and confounding changes. | see technical reference |
+| `evalsutra-explain` | Correlate failed assertions with relevant evidence and recommend targeted investigation. | see technical reference |
+| `evalsutra-guard` | Check synthetic prompt injection, tool abuse and secret handling inside authorized isolated fixtures. | see technical reference |
+| `evalsutra-judge` | Define rubric criteria and optional LLM grader bias checks; never pass unsupported findings. | see technical reference |
+| `evalsutra-pluginwatch` | Review plugin manifests and permissions statically; never install or execute untrusted code. | see technical reference |
+| `evalsutra-port` | Report verified capabilities and limitations across IDE, operating system and runner adapters. | see technical reference |
+| `evalsutra-prime` | Plan scoped evaluations, select objective measurements, coordinate specialist reviewers and deliver conservative evidence-based gates. | see technical reference |
+| `evalsutra-report` | Translate structured results into accessible actionable reports without changing facts. | see technical reference |
+| `evalsutra-robust` | Assess interruption, timeout, retry, escalation and failure recovery evidence. | see technical reference |
+| `evalsutra-task` | Check actual task artifacts and externally verified outcomes instead of polished responses. | see technical reference |
+| `evalsutra-trace` | Analyze recorded tool calls, ordering, spans, action permissions and missing trace fields. | see technical reference |
+| `evalsutra-truth` | Validate answers against supplied trusted references; distinguish unsupported claims. | see technical reference |
+| `evalsutra-verify` | Re-run determinate validations; verify critical gates and isolate unsupported results. | see technical reference |
+<!-- /generated:skills-table -->
 
 ## What every skill states
 

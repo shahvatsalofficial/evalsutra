@@ -24,10 +24,11 @@ const SITE = 'https://shahvatsalofficial.github.io/evalsutra/';
 const REPO = 'https://github.com/shahvatsalofficial/evalsutra';
 const VERSION = readJson(join(ROOT, 'package.json')).version;
 
-const GROUPS = [
+const PAGES = existsSync(join(ROOT, 'pages.json')) ? JSON.parse(readFileSync(join(ROOT, 'pages.json'), 'utf8')) : null;
+const GROUPS = PAGES?.groups?.map(g => [g.name, g.pages]) ?? [
   ['Start here', ['05-user-guide', '21-playground', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
   ['Concepts', ['02-functional-specification', '03-architecture', '23-architecture', '06-skills-catalog', '18-compare']],
-  ['Reference', ['04-technical-reference', '07-security-and-legal', '08-testing-and-evidence', '09-audit-and-trust', '16-threat-model', '19-security-glance', '20-stability', '22-offline-install']],
+  ['Reference', ['04-technical-reference', '24-changelog', '07-security-and-legal', '08-testing-and-evidence', '09-audit-and-trust', '16-threat-model', '19-security-glance', '20-stability', '22-offline-install']],
   ['Project', ['10-ci-cd-and-release', '11-faq-and-glossary', '12-contributor-handbook', '13-roadmap-and-status', '17-brand']]
 ];
 const ORDER = GROUPS.flatMap(g => g[1]);
@@ -180,7 +181,13 @@ function figures() {
 }
 
 // ---------- page shell ----------
-const NAV = [['index.html', 'Home'], ['21-playground.html', 'Playground'], ['05-user-guide.html', 'Docs'], ['14-real-world-scenarios.html', 'Scenarios'], ['../evidence/README.html', 'Evidence']];
+const NAV = (PAGES?.nav ?? [
+  { href: 'index.html', label: 'Home' },
+  { href: '21-playground.html', label: 'Playground' },
+  { href: '05-user-guide.html', label: 'Docs' },
+  { href: '14-real-world-scenarios.html', label: 'Scenarios' },
+  { href: '../evidence/README.html', label: 'Evidence' }
+]).map(n => [n.href, n.label]);
 const THEME = () => readFileSync(join(ROOT, 'documents/site/theme.js'), 'utf8').replace(/\r\n/g, '\n').replace(/\/\/.*\n/g, '\n');
 
 function shell({ file, title, desc, body, cur, docs, base = '', landing = false, toc = [], extraLd = '' }) {

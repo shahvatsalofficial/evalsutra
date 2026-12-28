@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.1",
+  "nav": [
+    {
+      "href": "index.html",
+      "label": "Home"
+    },
+    {
+      "href": "21-playground.html",
+      "label": "Playground"
+    },
+    {
+      "href": "05-user-guide.html",
+      "label": "Docs"
+    },
+    {
+      "href": "14-real-world-scenarios.html",
+      "label": "Scenarios"
+    },
+    {
+      "href": "../evidence/README.html",
+      "label": "Evidence"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Start here",
+      "pages": [
+        "05-user-guide",
+        "21-playground",
+        "14-real-world-scenarios",
+        "15-how-it-works",
+        "01-executive-summary"
+      ]
+    },
+    {
+      "name": "Concepts",
+      "pages": [
+        "02-functional-specification",
+        "03-architecture",
+        "23-architecture",
+        "06-skills-catalog",
+        "18-compare"
+      ]
+    },
+    {
+      "name": "Reference",
+      "pages": [
+        "04-technical-reference",
+        "24-changelog",
+        "07-security-and-legal",
+        "08-testing-and-evidence",
+        "09-audit-and-trust",
+        "16-threat-model",
+        "19-security-glance",
+        "20-stability",
+        "22-offline-install"
+      ]
+    },
+    {
+      "name": "Project",
+      "pages": [
+        "10-ci-cd-and-release",
+        "11-faq-and-glossary",
+        "12-contributor-handbook",
+        "13-roadmap-and-status",
+        "17-brand"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "index",
+      "file": "index.html",
+      "nav": true
+    },
+    {
+      "id": "05-user-guide",
+      "file": "05-user-guide.html",
+      "nav": true
+    },
+    {
+      "id": "21-playground",
+      "file": "21-playground.html",
+      "nav": true
+    },
+    {
+      "id": "14-real-world-scenarios",
+      "file": "14-real-world-scenarios.html",
+      "nav": true
+    },
+    {
+      "id": "15-how-it-works",
+      "file": "15-how-it-works.html",
+      "nav": true
+    },
+    {
+      "id": "01-executive-summary",
+      "file": "01-executive-summary.html",
+      "nav": true
+    },
+    {
+      "id": "02-functional-specification",
+      "file": "02-functional-specification.html",
+      "nav": true
+    },
+    {
+      "id": "03-architecture",
+      "file": "03-architecture.html",
+      "nav": true
+    },
+    {
+      "id": "23-architecture",
+      "file": "23-architecture.html",
+      "nav": true
+    },
+    {
+      "id": "06-skills-catalog",
+      "file": "06-skills-catalog.html",
+      "nav": true
+    },
+    {
+      "id": "18-compare",
+      "file": "18-compare.html",
+      "nav": true
+    },
+    {
+      "id": "04-technical-reference",
+      "file": "04-technical-reference.html",
+      "nav": true
+    },
+    {
+      "id": "24-changelog",
+      "file": "24-changelog.html",
+      "nav": true
+    },
+    {
+      "id": "07-security-and-legal",
+      "file": "07-security-and-legal.html",
+      "nav": true
+    },
+    {
+      "id": "08-testing-and-evidence",
+      "file": "08-testing-and-evidence.html",
+      "nav": true
+    },
+    {
+      "id": "09-audit-and-trust",
+      "file": "09-audit-and-trust.html",
+      "nav": true
+    },
+    {
+      "id": "16-threat-model",
+      "file": "16-threat-model.html",
+      "nav": true
+    },
+    {
+      "id": "19-security-glance",
+      "file": "19-security-glance.html",
+      "nav": true
+    },
+    {
+      "id": "20-stability",
+      "file": "20-stability.html",
+      "nav": true
+    },
+    {
+      "id": "22-offline-install",
+      "file": "22-offline-install.html",
+      "nav": true
+    },
+    {
+      "id": "10-ci-cd-and-release",
+      "file": "10-ci-cd-and-release.html",
+      "nav": true
+    },
+    {
+      "id": "11-faq-and-glossary",
+      "file": "11-faq-and-glossary.html",
+      "nav": true
+    },
+    {
+      "id": "12-contributor-handbook",
+      "file": "12-contributor-handbook.html",
+      "nav": true
+    },
+    {
+      "id": "13-roadmap-and-status",
+      "file": "13-roadmap-and-status.html",
+      "nav": true
+    },
+    {
+      "id": "17-brand",
+      "file": "17-brand.html",
+      "nav": true
+    },
+    {
+      "id": "faq-brand",
+      "file": "faq-brand.html",
+      "nav": false
+    },
+    {
+      "id": "faq-ci",
+      "file": "faq-ci.html",
+      "nav": false
+    },
+    {
+      "id": "faq-compare",
+      "file": "faq-compare.html",
+      "nav": false
+    },
+    {
+      "id": "faq-contribute",
+      "file": "faq-contribute.html",
+      "nav": false
+    },
+    {
+      "id": "faq-data",
+      "file": "faq-data.html",
+      "nav": false
+    },
+    {
+      "id": "faq-evidence",
+      "file": "faq-evidence.html",
+      "nav": false
+    },
+    {
+      "id": "faq-exit",
+      "file": "faq-exit.html",
+      "nav": false
+    },
+    {
+      "id": "faq-explain",
+      "file": "faq-explain.html",
+      "nav": false
+    },
+    {
+      "id": "faq-gates",
+      "file": "faq-gates.html",
+      "nav": false
+    },
+    {
+      "id": "faq-help",
+      "file": "faq-help.html",
+      "nav": false
+    },
+    {
+      "id": "faq-install",
+      "file": "faq-install.html",
+      "nav": false
+    },
+    {
+      "id": "faq-license",
+      "file": "faq-license.html",
+      "nav": false
+    },
+    {
+      "id": "faq-limits",
+      "file": "faq-limits.html",
+      "nav": false
+    },
+    {
+      "id": "faq-model",
+      "file": "faq-model.html",
+      "nav": false
+    },
+    {
+      "id": "faq-offline",
+      "file": "faq-offline.html",
+      "nav": false
+    },
+    {
+      "id": "faq-os",
+      "file": "faq-os.html",
+      "nav": false
+    },
+    {
+      "id": "faq-overwrite",
+      "file": "faq-overwrite.html",
+      "nav": false
+    },
+    {
+      "id": "faq-review",
+      "file": "faq-review.html",
+      "nav": false
+    },
+    {
+      "id": "faq-rivals",
+      "file": "faq-rivals.html",
+      "nav": false
+    },
+    {
+      "id": "faq-run-agent",
+      "file": "faq-run-agent.html",
+      "nav": false
+    },
+    {
+      "id": "faq-security-programme",
+      "file": "faq-security-programme.html",
+      "nav": false
+    },
+    {
+      "id": "faq-share",
+      "file": "faq-share.html",
+      "nav": false
+    },
+    {
+      "id": "faq-suite",
+      "file": "faq-suite.html",
+      "nav": false
+    },
+    {
+      "id": "faq-trust-report",
+      "file": "faq-trust-report.html",
+      "nav": false
+    },
+    {
+      "id": "faq-what",
+      "file": "faq-what.html",
+      "nav": false
+    },
+    {
+      "id": "faq-who",
+      "file": "faq-who.html",
+      "nav": false
+    },
+    {
+      "id": "faq-why-not-go",
+      "file": "faq-why-not-go.html",
+      "nav": false
+    },
+    {
+      "id": "verify",
+      "file": "verify.html",
+      "nav": false
+    },
+    {
+      "id": "review",
+      "file": "review.html",
+      "nav": false
+    },
+    {
+      "id": "evidence",
+      "file": "../evidence/README.html",
+      "nav": true
+    }
+  ]
+}

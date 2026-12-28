@@ -14,6 +14,7 @@ From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `ev
 - [Functional specification](documents/evalsutra/02-functional-specification.md)
 - [Architecture](documents/evalsutra/03-architecture.md)
 - [Technical reference](documents/evalsutra/04-technical-reference.md): commands, formats, exit codes
+- [Changelog](documents/evalsutra/24-changelog.md): generated from CHANGELOG.md
 - [User guide](documents/evalsutra/05-user-guide.md)
 - [Skills catalog](documents/evalsutra/06-skills-catalog.md)
 - [Security and legal](documents/evalsutra/07-security-and-legal.md)
