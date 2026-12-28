@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "version": "0.9.1",
+  "date": "2026-12-28",
+  "seed": 1,
+  "cases": 104,
+  "correct": 104,
+  "falsePass": 0,
+  "falseFail": 0,
+  "reviewRate": 0,
+  "environment": {
+    "node": "recorded-at-check",
+    "platform": "windows-and-linux-ci"
+  }
+}

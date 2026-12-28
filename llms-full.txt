@@ -33,6 +33,7 @@ From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `ev
 - [Threat model](documents/evalsutra/16-threat-model.md)
 - [Brand](documents/evalsutra/17-brand.md)
 - [Compare](documents/evalsutra/18-compare.md)
+- [Benchmarks](documents/evalsutra/25-benchmarks.md): known-answer counts from benchmarks/results.json
 - [Security at a glance](documents/evalsutra/19-security-glance.md)
 - [Stability contract](documents/evalsutra/20-stability.md)
 - [Playground](documents/evalsutra/21-playground.md)
@@ -1602,7 +1603,7 @@ EvalSutra is an offline evidence gate. Other tools often run live agents or host
 | Langfuse | hosted traces and dashboards | offline, keyless replay on recorded evidence |
 | Phoenix | observability UI | offline, keyless replay on recorded evidence |
 
-EvalSutra can import some recorded traces (`evalsutra import`). It does not replace a live runner. Numbers on this page are product facts from `data/compare.json`, dated 2026-12-23, not a speed benchmark. Download: `data/compare.json` and `data/compare.csv`.
+EvalSutra can import some recorded traces (`evalsutra import`). It does not replace a live runner. Numbers on this page are product facts from `data/compare.json`, dated 2026-12-23, not a speed benchmark. Download: `data/compare.json` and `data/compare.csv`. Known-answer grader counts live on the [benchmarks](25-benchmarks.md) page.
 
 Rival tools win on live runs and hosted dashboards. EvalSutra wins on offline, keyless replay and honest inconclusive results.
 
@@ -1853,6 +1854,7 @@ This page is generated from `CHANGELOG.md`. Current package version: **0.9.1**.
 
 ## Unreleased
 
+- Add a benchmarks Pages page generated only from `benchmarks/results.json`. Two known-answer runs keep the same counts. `scripts/check-benchmarks.mjs` fails if a page number drifts from that file.
 - Add `pages.json`, generated CLI/report reference, skills catalog tables, and a changelog Pages page. `scripts/check-pages.mjs` fails if a listed page is missing, a CLI command or skill is absent, or the changelog page lacks the package version.
 - Record that OpenSSF Best Practices project 18885 earned the passing badge on 2026-12-28, and that `publish.yml` published `evalsutra@0.9.1` with provenance. Gold is not claimed.
 
@@ -1994,3 +1996,37 @@ Breaking CLI and scoring changes. `scoringVersion` is now `scoring-v3`.
 
 ## 0.1.0
 - Starter: offline replay evaluator, Prime skill installer.
+
+
+# Benchmarks
+
+These numbers come only from `benchmarks/results.json`. They are not typed by hand.
+
+## Counts
+
+| Field | Value |
+|---|---|
+| Version | 0.9.1 |
+| Date | 2026-12-28 |
+| Seed | 1 |
+| Cases | 104 |
+| Correct | 104 |
+| False pass | 0 |
+| False fail | 0 |
+| Review rate | 0 |
+
+## Chart
+
+Correct 104 of 104. False pass 0. False fail 0.
+
+## Method
+
+The run grades the self-audit known-answer table twice with a fixed date and seed. Two runs must give the same counts on Windows and Linux. Timing is report only.
+
+Reproduce: `node scripts/run-benchmarks.mjs --check`.
+
+## Where we are weak
+
+- On this known-answer table the grader matched every listed row. That table is finite. It does not prove live agents, live IDEs, or other products.
+
+This page does not rank EvalSutra against other tools. See [Compare](18-compare.md).

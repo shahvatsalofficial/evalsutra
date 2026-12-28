@@ -39,6 +39,9 @@ jobs:
       - run: node scripts/check-no-external.mjs
       - run: node scripts/build-reference.mjs --check
       - run: node scripts/check-pages.mjs
+      - run: node scripts/run-benchmarks.mjs --check
+      - run: node scripts/build-benchmarks.mjs --check
+      - run: node scripts/check-benchmarks.mjs
       - run: node scripts/check-seo.mjs
       - run: node scripts/check-aeo.mjs
       - run: node scripts/check-architecture.mjs
