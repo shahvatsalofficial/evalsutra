@@ -4,3 +4,5 @@ After any change, update `steering/` before you stop and add one line to `steeri
 This repository is EvalSutra AI 0.9.1: offline replay evaluator, 18 skills, scan/intel, playground subset, `doctor --upgrade`, and an opt-in command runner behind `--consent`. Implement honest, small, testable milestones. Confirm installations and permissions; prefer project-local tooling. Use the host AI capabilities for code authoring; do not assume private inference APIs are accessible to `.sh` / `.ps1` launchers. Never self-approve release or silently deploy. Sigstore covers release `SHA256SUMS` only (not reports). Do not claim more, or live IDE discovery, or OpenSSF Gold.
 
 Track work in JIRA project `OSC` only. Do not use ClickUp. OpenSSF Gold needs a second unrelated contributor and two-person review. Request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim Gold.
+
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
