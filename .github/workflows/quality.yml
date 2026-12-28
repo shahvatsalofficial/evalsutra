@@ -46,6 +46,7 @@ jobs:
       - run: node scripts/check-aeo.mjs
       - run: node scripts/check-architecture.mjs
       - run: node scripts/check-compare.mjs
+      - run: node scripts/check-safety-net.mjs
       - run: node scripts/check-workflows.mjs
       - run: node scripts/check-brand.mjs
       - run: node scripts/check-ruleset.mjs
@@ -69,6 +70,17 @@ jobs:
           for k in suite observations trace report capsule policy; do test -f "package/schemas/$k.schema.json"; done
           set +e; run demo --bad; code=$?; set -e
           test "$code" -eq 2
+      - name: Pull request dry runs for publish pack list and Pages
+        run: |
+          node scripts/publish-dry-run.mjs
+          npm pack --dry-run --json > "$RUNNER_TEMP/pack.json"
+          node -e "const p=require(process.argv[1]); if(!p[0]||!p[0].files||p[0].files.length<10) process.exit(1)" "$RUNNER_TEMP/pack.json"
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp -r documents/evalsutra/html "$RUNNER_TEMP/pages/html"
+          cp -r documents/evalsutra/evidence "$RUNNER_TEMP/pages/evidence"
+          node scripts/pages-root.mjs "$RUNNER_TEMP/pages"
+          node scripts/pages-extra.mjs "$RUNNER_TEMP/pages"
+          test -f "$RUNNER_TEMP/pages/.well-known/security.txt"
       - name: Security programme checks (offline, recorded fixtures)
         run: |
           node scripts/check-pinned-actions.mjs

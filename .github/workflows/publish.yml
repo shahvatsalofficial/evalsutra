@@ -14,6 +14,7 @@ jobs:
     environment: npm-publish
     permissions:
       contents: read
+      checks: read
       id-token: write
       attestations: write
     steps:
@@ -25,6 +26,12 @@ jobs:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+      - name: Publish only after CI gate is green and the version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/publish-gate.mjs
       - name: Tag must equal package.json version
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
