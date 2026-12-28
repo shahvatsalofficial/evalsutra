@@ -41,7 +41,8 @@
         "03-architecture",
         "23-architecture",
         "06-skills-catalog",
-        "18-compare"
+        "18-compare",
+        "25-benchmarks"
       ]
     },
     {
@@ -123,6 +124,11 @@
     {
       "id": "18-compare",
       "file": "18-compare.html",
+      "nav": true
+    },
+    {
+      "id": "25-benchmarks",
+      "file": "25-benchmarks.html",
       "nav": true
     },
     {

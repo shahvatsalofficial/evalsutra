@@ -29,6 +29,8 @@ From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `ev
 - [Threat model](documents/evalsutra/16-threat-model.md)
 - [Brand](documents/evalsutra/17-brand.md)
 - [Compare](documents/evalsutra/18-compare.md)
+- [Benchmarks](documents/evalsutra/25-benchmarks.md): known-answer counts from benchmarks/results.json
+- [Benchmarks](documents/evalsutra/25-benchmarks.md): known-answer counts from benchmarks/results.json
 - [Security at a glance](documents/evalsutra/19-security-glance.md)
 - [Stability contract](documents/evalsutra/20-stability.md)
 - [Playground](documents/evalsutra/21-playground.md)

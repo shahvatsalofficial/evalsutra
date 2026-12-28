@@ -91,7 +91,7 @@ You get `report.html`, `report.md`, `report.json` and `junit.xml`. Open the HTML
 | Tests pass on Ubuntu, Windows, macOS × Node 22, 24, 26 | [GitHub Actions](https://github.com/shahvatsalofficial/evalsutra/actions) |
 | Raw test output and counts | [test-run.txt](documents/evalsutra/evidence/test-run.txt), [summary](documents/evalsutra/evidence/README.md) |
 | 29-check self-audit, expected vs observed | [audit-report.md](documents/evalsutra/evidence/samples/audit/audit-report.md), [HTML](documents/evalsutra/evidence/samples/audit/audit-report.html) |
-| Grader has 0 false positives and 0 false negatives on 104 known-answer cases | audit checks G1 to G3, [golden.json](documents/evalsutra/evidence/golden.json) |
+| Grader has 0 false positives and 0 false negatives on 104 known-answer cases | audit checks G1 to G3, [golden.json](documents/evalsutra/evidence/golden.json), [benchmarks](documents/evalsutra/25-benchmarks.md) |
 | Zero dependencies; default source has no network or process APIs | audit checks S4, S5 |
 | Sample reports in all four formats | [evidence/samples](documents/evalsutra/evidence/README.md) |
 | The audit can fail | `tests/audit.test.mjs` plants a token, removes a skill, adds a dependency and requires the audit to catch each |

@@ -78,7 +78,7 @@ export function pagesInventory() {
   const html = readdirSync(join(SRC, 'html')).filter(n => n.endsWith('.html')).sort();
   const groups = [
     ['Start here', ['05-user-guide', '21-playground', '14-real-world-scenarios', '15-how-it-works', '01-executive-summary']],
-    ['Concepts', ['02-functional-specification', '03-architecture', '23-architecture', '06-skills-catalog', '18-compare']],
+    ['Concepts', ['02-functional-specification', '03-architecture', '23-architecture', '06-skills-catalog', '18-compare', '25-benchmarks']],
     ['Reference', ['04-technical-reference', '24-changelog', '07-security-and-legal', '08-testing-and-evidence', '09-audit-and-trust', '16-threat-model', '19-security-glance', '20-stability', '22-offline-install']],
     ['Project', ['10-ci-cd-and-release', '11-faq-and-glossary', '12-contributor-handbook', '13-roadmap-and-status', '17-brand']]
   ];
