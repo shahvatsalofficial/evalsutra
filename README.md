@@ -225,7 +225,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Security at a glance
 
-Report a vulnerability privately with [this form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new): acknowledge in 3 days, fix plan in 14. The full list with proof links (SLSA level and what is missing, support policy, CVE path, Scorecard floor) is on [Security at a glance](documents/evalsutra/19-security-glance.md). The OpenSSF Best Practices project is [registered as 18885](https://www.bestpractices.dev/projects/18885). The passing badge is not earned yet. Gold is not claimed.
+Report a vulnerability privately with [this form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new): acknowledge in 3 days, fix plan in 14. The full list with proof links (SLSA level and what is missing, support policy, CVE path, Scorecard floor) is on [Security at a glance](documents/evalsutra/19-security-glance.md). The OpenSSF Best Practices [passing badge](https://www.bestpractices.dev/projects/18885) was earned on 2026-12-28 as project 18885. Gold is not claimed.
 
 Check which workflow built a release:
 
