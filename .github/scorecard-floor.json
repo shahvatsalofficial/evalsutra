@@ -3,6 +3,7 @@
   "readAt": "2026-12-23T16:49:10Z",
   "commit": "34c3f70d7d00fdf7b44d647a58a725d9945d1f7c",
   "score": 5.7,
+  "target": 8,
   "checks": {
     "Binary-Artifacts": 10,
     "Branch-Protection": 4,

@@ -47,7 +47,7 @@ export async function main(argv, { log = console.log, fetchImpl = globalThis.fet
     const result = parse(text);
     const problems = compareScorecard(floor, result);
     if (problems.length) { log(problems.join('\n')); return 1; }
-    log(`scorecard ok: ${result.score} (floor ${floor.score}), ${Object.keys(floor.checks).length} checks at or above floor`);
+    log(`scorecard ok: ${result.score} (floor ${floor.score}${Number.isFinite(floor.target) ? `, target ${floor.target}` : ''}), ${Object.keys(floor.checks).length} checks at or above floor`);
     return 0;
   } catch (err) {
     log(`NOT_RUN: ${err.message}`);

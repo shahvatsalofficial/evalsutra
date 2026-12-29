@@ -381,7 +381,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const llms = renderLlms(ROOT, productFacts(ROOT));
   const files = [
     ...Object.entries(buildDocs()).map(([n, c]) => [join(OUT, n), c]),
-    ...readdirSync(SRC).filter(f => f.endsWith('.md') && f !== 'README.md').map(f => [join(OUT, f), readFileSync(join(SRC, f), 'utf8').replace(/\r\n/g, '\n')]),
+    ...readdirSync(SRC).filter(f => f.endsWith('.md') && f !== 'README.md').map(f => [join(OUT, f), readFileSync(join(SRC, f), 'utf8').replace(/\r\n/g, '\n').replace(/\]\(evidence\//g, '](../evidence/')]),
     ...Object.entries(markdownMirrors()).map(([n, c]) => [join(OUT, n), c]),
     [join(ROOT, 'llms.txt'), llms],
     [join(ROOT, 'llms-full.txt'), ['# EvalSutra AI full docs', '', llms, ...readdirSync(SRC).filter(f => f.endsWith('.md')).sort().map(f => readFileSync(join(SRC, f), 'utf8'))].join('\n\n').replace(/\r\n/g, '\n')],

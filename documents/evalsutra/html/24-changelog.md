@@ -4,6 +4,7 @@ This page is generated from `CHANGELOG.md`. Current package version: **0.9.1**.
 
 ## Unreleased
 
+- Complete the quality pack: job-level permissions, timeouts and concurrency on every workflow, a high-severity dependency review with a licence allow-list, an offline lychee link check, a typo check, and a plain-language "How this repo protects itself" section.
 - Rebuild the comparison from dated, sourced facts in `data/compare.json`: benchmark result, licence, package size, offline use, last release, supported OS and features. The compare page adds a phone summary, JSON and CSV downloads and a reproduce box. A monthly workflow refreshes the facts and starts CI on its pull request.
 - Generate architecture diagrams from the code layout, enforce dependency rules in CI, render every Mermaid diagram with mermaid-cli, and add zoomable diagrams and decision record links to the architecture page.
 - Add per-page share images, clean URLs, a generated sitemap and 404 page, structured data that matches the visible text, an IndexNow ping after each Pages deploy, a report-only Lighthouse check, and Sutra family links. FAQ answers on Pages are now generated from `docs/faq.json`.

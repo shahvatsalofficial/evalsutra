@@ -10,14 +10,16 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `visual.yml` | push to main, pull request | Drive logo, favicon, viewport, README light/dark logos, headless screenshots at 390/1440 in light and dark, axe, local link check | yes |
 | `ci.yml` tests-macos | push to main, pull request | the same steps on macOS | no: hosted macOS runners have stayed queued until cancelled |
 | `quality.yml` | push to main, pull request | syntax check; community and root checks; types export check; offline playbook URL shape; offline-check; claims; FAQ sync; Node permission demo; hostile fuzz; golden benchmark; no-external HTML; SEO/AEO/architecture/compare/brand/ruleset checks; reproducible pack; `doctor --upgrade`; no-egress demo; coverage floor; mutation score; Alpine Node 22; packed tarball smoke test; actionlint; zizmor | yes |
-| `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review (pull requests only); OSV-Scanner, which skips `fixtures/` because those lockfiles are planted test data | OSV scan is required in ruleset-as-code; live classic protection currently requires Secret scan and Dependency review |
+| `security.yml` | push to main, pull request, weekly | gitleaks over the full history with `.gitleaks.toml` (synthetic canaries under `tests/`, `fixtures/`, and `examples/` are allowlisted); dependency review on pull requests (fails on high severity, licence allow-list); OSV-Scanner, which fails a pull request only on vulnerabilities it adds, reports the full scan weekly and skips `fixtures/` because those lockfiles are planted test data | OSV scan is required in ruleset-as-code; live classic protection currently requires Secret scan and Dependency review |
 | `dependabot-automerge.yml` | Dependabot pull request | auto-merge only when policy allows | no |
 | `pr-title.yml` | pull request | title lint | yes, in ruleset-as-code; applied to live `main` after this release |
-| `report-only.yml` | weekly, manual | live GitHub settings and discoverability; never fails a pull request | no |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
-| `report-only.yml` | weekly, manual | Live Scorecard floor, security.txt and registry reads; opens one issue | no |
-| `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
+| `report-only.yml` | weekly, manual | Live GitHub settings, Scorecard floor, security.txt, Lighthouse phone scores and external links; opens one issue and never fails a pull request | no |
+| `diagrams.yml` | push to main, pull request | architecture rules and a mermaid-cli render of every diagram | no |
+| `ci.yml` pack | push to main, pull request | checks that every security and quality control is still in place and every action is pinned | yes, through `CI gate` |
+| `ci.yml` links | push to main, pull request | offline lychee check of internal links and a typo check of README and docs | yes, through `CI gate` |
+| `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site and sends a report-only IndexNow ping | no |
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | CI gate check; tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
 | `safety-net.yml` | daily, manual | catch-up dispatch, scheduled red-main check, post-publish install check | no |
@@ -27,6 +29,16 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 ## How this repo is kept safe
 
 `main` accepts pull requests only. Publish runs only after `CI gate` is green for that commit and the version is not already on npm. Pull requests dry-run `npm publish --dry-run`, the pack file list, and a Pages assemble. If a bot merge leaves `main` with no gate result, the scheduled safety-net job dispatches CI and Pages. If `CI gate` fails on `main`, the CI workflow opens one issue. The daily safety-net job repeats that check. A bot merge can get a revert pull request that still needs a green gate. A human commit is never reverted by script. Never unpublish by script. Never force push. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. Manual commands are in `docs/maintaining.md`.
+
+## How this repo protects itself
+
+- Every change runs tests on Windows and Linux before it can merge.
+- CodeQL, a secret scan, dependency review and an OSV scan look for security problems.
+- Every action is pinned to a commit, every job has its own permissions and a time limit, and Linux jobs record their network use with harden-runner.
+- OpenSSF Scorecard runs weekly. The target is 8 or more.
+- Releases ship an SBOM, signed checksums and provenance.
+- Internal links and spelling in the docs are checked on every change. External links and Lighthouse scores are reported weekly and never block a merge.
+- `scripts/check-workflows.mjs` fails the CI gate if any of these controls is removed.
 
 ## Branch protection
 
@@ -43,7 +55,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 
 ## Documentation site
 
-`.github/workflows/pages.yml` deploys the generated HTML (`documents/evalsutra/html`) and evidence to GitHub Pages at https://shahvatsalofficial.github.io/evalsutra/ on every push to main that touches `documents/**`, `assets/**`, or the workflow file. Canonical page URLs use the `/html/` path that Pages actually serves. Pages source is set to **GitHub Actions** in repository settings. Always run `node scripts/build-docs.mjs` before committing docs, because the site publishes the committed HTML. The site is a light-first design with an optional dark theme; styles, scripts and figure code live in `documents/site/`. Pages add figures with comment directives such as `<!--@diagram:gate-->`, which stay invisible when the Markdown is read on GitHub.
+`.github/workflows/pages.yml` deploys the generated HTML (`documents/evalsutra/html`) and evidence to GitHub Pages at https://shahvatsalofficial.github.io/evalsutra/ on every push to main that touches `documents/**`, `assets/**`, or the workflow file. Canonical page URLs use the `/html/` path or a clean URL listed in `data/seo.json`. Pages source is set to **GitHub Actions** in repository settings. Always run `node scripts/build-docs.mjs` before committing docs, because the site publishes the committed HTML. The site is a light-first design with an optional dark theme; styles, scripts and figure code live in `documents/site/`. Pages add figures with comment directives such as `<!--@diagram:gate-->`, which stay invisible when the Markdown is read on GitHub.
 
 ## Release checklist
 

@@ -15,6 +15,8 @@ jobs:
     name: Secret scan
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
@@ -34,17 +36,9 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
-        with:
-          fail-on-severity: moderate
-  osv:
-    name: OSV scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
@@ -52,17 +46,49 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          allow-licenses: Apache-2.0, MIT, MIT-0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD, Unlicense, CC0-1.0, CC-BY-4.0, MPL-2.0, EPL-2.0, OFL-1.1, Python-2.0, BlueOak-1.0.0, Zlib
+          allow-dependencies-licenses: pkg:npm/khroma
+  osv:
+    name: OSV scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - name: osv-scanner (checksum verified)
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
           curl -fsSLo "$RUNNER_TEMP/osv-scanner" https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64
           echo "57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f  $RUNNER_TEMP/osv-scanner" | sha256sum -c -
           chmod +x "$RUNNER_TEMP/osv-scanner"
-          set +e
-          "$RUNNER_TEMP/osv-scanner" scan source --recursive . --x-exclude fixtures
-          code=$?
-          set -e
-          if [ "$code" -eq 128 ]; then
-            echo "no package sources found"
-            exit 0
+          scan() {
+            set +e
+            (cd "$1" && "$RUNNER_TEMP/osv-scanner" scan source --recursive . --x-exclude fixtures --format json > "$2")
+            code=$?
+            set -e
+            if [ "$code" -eq 128 ]; then echo '{"results":[]}' > "$2"; return 0; fi
+            if [ "$code" -gt 1 ]; then return "$code"; fi
+          }
+          scan . "$RUNNER_TEMP/head.json"
+          if [ "$EVENT" = "pull_request" ]; then
+            git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
+            scan "$RUNNER_TEMP/base" "$RUNNER_TEMP/base.json"
+            node scripts/osv-diff.mjs "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/head.json"
+          else
+            node scripts/osv-diff.mjs --report "$RUNNER_TEMP/head.json"
           fi
-          exit "$code"

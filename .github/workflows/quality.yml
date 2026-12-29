@@ -10,10 +10,15 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   package:
+    permissions:
+      contents: read
     name: Package smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -95,10 +100,15 @@ jobs:
           npm ci --prefix fuzz --ignore-scripts --no-audit --no-fund
           node fuzz/check.js
   coverage:
+    permissions:
+      contents: read
     name: Coverage floor
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -112,10 +122,15 @@ jobs:
           path: documents/evalsutra/evidence/coverage.json
           if-no-files-found: error
   mutation:
+    permissions:
+      contents: read
     name: Mutation score
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -129,10 +144,15 @@ jobs:
           path: documents/evalsutra/evidence/mutation.json
           if-no-files-found: error
   no-egress:
+    permissions:
+      contents: read
     name: No-egress demo
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -141,6 +161,8 @@ jobs:
           node-version: '24'
       - run: node scripts/check-no-egress.mjs
   alpine:
+    permissions:
+      contents: read
     name: Alpine Node 22
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -153,10 +175,15 @@ jobs:
       - run: npm test
       - run: npm run validate
   workflows:
+    permissions:
+      contents: read
     name: Workflow lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
