@@ -81,7 +81,7 @@ export function renderLlms(root, f) {
     '## FAQ',
     ...faq.items.map(i => `- [${i.q}](${f.site}html/faq-${i.id}.md): ${i.a}`), '',
     '## Compare',
-    ...compare.tools.filter(t => t.id !== 'evalsutra').map(t => `- ${t.name}: choose it for ${t.betterAt} (${t.date})`), '',
+    ...compare.tools.filter(t => t.id !== 'evalsutra').map(t => `- ${t.name}: choose it if ${t.chooseIf} (${compare.updated})`), '',
     '## Quick start', f.quickStart, '',
     '## Optional',
     '- [Changelog](CHANGELOG.md)',

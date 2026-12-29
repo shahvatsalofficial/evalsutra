@@ -1,68 +1,114 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
-// Generate compare Markdown and CSV from data/compare.json. --check fails on drift.
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// OSC-157: generate the README table, the compare page and the downloads from data/compare.json.
+import { REPO_ROOT, readText, readJsonFile, jsonText, replaceBlock, runGenerator, isMain, xml } from './gen-lib.mjs';
+import { FACTS, benchmarkFact } from './compare-facts.mjs';
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const data = JSON.parse(readFileSync(join(ROOT, 'data/compare.json'), 'utf8'));
+const REPO = 'https://github.com/shahvatsalofficial/evalsutra';
+const LABELS = { benchmark: 'Benchmark result', license: 'Licence', installSize: 'Package size', offline: 'Offline by default', lastRelease: 'Last release', os: 'Supported OS', features: 'Features' };
 
-export function compareRows(src = data) {
-  return (src.tools ?? []).filter(t => t.id !== 'evalsutra');
+export function syncCompare(data, bench) {
+  return { ...data, tools: data.tools.map(t => ({ ...t, facts: { ...t.facts, benchmark: benchmarkFact(t, bench, t.facts.benchmark?.date || bench.date) } })) };
 }
 
-export function renderCompareMarkdown(src = data) {
-  const rows = compareRows(src).map(t => {
-    const them = t.betterAt || 'their documented strengths';
-    return `| ${t.name} | ${them} | offline, keyless replay on recorded evidence |`;
-  });
+export const rivals = data => data.tools.filter(t => t.id !== 'evalsutra');
+export const self = data => data.tools.find(t => t.id === 'evalsutra');
+
+export function sizeText(bytes) {
+  if (!Number.isFinite(bytes)) return 'not stated';
+  return bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.round(bytes / 1e3)} KB`;
+}
+
+export function factText(data, key, value) {
+  if (key === 'installSize') return sizeText(value);
+  if (key === 'offline') return value ? 'yes' : 'no';
+  if (key === 'benchmark') return String(value).replace(' known-answer cases correct', '');
+  if (key === 'features') return value.map(f => data.features[f] || f).join(', ');
+  return String(value);
+}
+
+export function rivalWins(data, tool) {
+  const mine = new Set(self(data).facts.features.value);
+  return tool.facts.features.value.filter(f => !mine.has(f)).map(f => data.features[f] || f);
+}
+
+const cell = s => String(s).replace(/\|/g, '/');
+const sourceLink = s => (s.startsWith('https://') ? `[source](${s})` : `[${s}](${REPO}/blob/main/${s})`);
+
+export function renderReadmeTable(data) {
+  const rows = rivals(data).map(t => `| ${t.name} | ${cell(t.chooseIf)} | ${t.facts.license.value} | ${factText(data, 'offline', t.facts.offline.value)} | ${t.facts.lastRelease.value} |`);
+  const me = self(data);
   return [
-    '# How we compare',
-    '',
-    'EvalSutra is an offline evidence gate. Other tools often run live agents or host dashboards. Use them together when you need both.',
-    '',
-    '| Tool | Choose them if | Choose EvalSutra if |',
-    '|---|---|---|',
-    ...rows,
-    '',
-    `EvalSutra can import some recorded traces (\`evalsutra import\`). It does not replace a live runner. Numbers on this page are product facts from \`data/compare.json\`, dated ${src.updated}, not a speed benchmark. Download: \`data/compare.json\` and \`data/compare.csv\`. Known-answer grader counts live on the [benchmarks](25-benchmarks.md) page.`,
-    '',
-    'Rival tools win on live runs and hosted dashboards. EvalSutra wins on offline, keyless replay and honest inconclusive results.',
-    ''
+    '## How we compare', '',
+    `Choose EvalSutra if ${data.chooseUs}. EvalSutra: ${me.facts.license.value}, offline by default ${factText(data, 'offline', me.facts.offline.value)}, ${me.facts.benchmark.value}.`, '',
+    '| Tool | Choose them if | Licence | Offline by default | Last release |', '|---|---|---|---|---|', ...rows, '',
+    `Facts from \`data/compare.json\`, updated ${data.updated}. Full table, sources and downloads: [compare page](https://shahvatsalofficial.github.io/evalsutra/compare/).`
   ].join('\n');
 }
 
-export function renderReadmeTable(src = data) {
-  const rows = compareRows(src).map(t => `| ${t.name} | ${t.betterAt || 'their documented strengths'} | offline, keyless replay on recorded evidence |`);
-  return ['| Tool | Use it when | Use EvalSutra when |', '|---|---|---|', ...rows].join('\n');
+export function renderCompareMarkdown(data) {
+  const me = self(data);
+  const cols = FACTS.filter(k => k !== 'features');
+  const full = data.tools.map(t => `| ${t.name} | ${cols.map(k => cell(factText(data, k, t.facts[k].value))).join(' | ')} |`);
+  const feats = data.tools.map(t => `| ${t.name} | ${cell(factText(data, 'features', t.facts.features.value))} |`);
+  const wins = rivals(data).map(t => `| ${t.name} | ${cell(rivalWins(data, t).join(', ') || 'none listed')} | ${cell(t.chooseIf)} |`);
+  const sources = data.tools.flatMap(t => FACTS.map(k => `| ${t.name} | ${LABELS[k]} | ${sourceLink(t.facts[k].source)} | ${t.facts[k].date} |`));
+  return [
+    '# How we compare', '',
+    'EvalSutra is an offline evidence gate. Other tools often run live agents or host dashboards. Use them together when you need both.', '',
+    `Choose EvalSutra if ${data.chooseUs}. Benchmark result: ${me.facts.benchmark.value}.`, '',
+    '<!--@compare-->', '',
+    '## Where other tools win', '',
+    '| Tool | Has and EvalSutra does not | Choose them if |', '|---|---|---|', ...wins, '',
+    '## All facts', '',
+    `| Tool | ${cols.map(k => LABELS[k]).join(' | ')} |`, `|---|${cols.map(() => '---|').join('')}`, ...full, '',
+    data.note, '',
+    '## Features', '',
+    '| Tool | Features |', '|---|---|', ...feats, '',
+    '## Download the data', '',
+    `- [compare.json](assets/compare.json)`,
+    `- [compare.csv](assets/compare.csv)`, '',
+    '## How to reproduce', '',
+    '> The EvalSutra benchmark result comes from `benchmarks/results.json`. Run `node scripts/run-benchmarks.mjs --check` to recompute it, and `node scripts/build-compare.mjs --check` to confirm this page matches `data/compare.json`. See the [benchmarks](25-benchmarks.md) page for the method.', '',
+    '## Sources and dates', '',
+    `Updated ${data.updated}. A scheduled workflow refreshes these facts and opens a pull request. CI fails when a fact is more than ${data.maxAgeDays} days old.`, '',
+    '| Tool | Fact | Source | Checked |', '|---|---|---|---|', ...sources, ''
+  ].join('\n');
 }
 
-export function renderCompareCsv(src = data) {
-  const header = 'id,name,offline,keyless,license,runsLiveAgent,hostedDashboard,betterAt,source,date';
-  const lines = (src.tools ?? []).map(t => [
-    t.id, t.name, t.offline, t.keyless, t.license, t.runsLiveAgent, t.hostedDashboard,
-    JSON.stringify(t.betterAt ?? ''), JSON.stringify(t.source ?? ''), t.date
-  ].join(','));
-  return [header, ...lines, ''].join('\n');
+const csvCell = v => {
+  let s = String(v ?? '');
+  if (/^[=+\-@]/.test(s)) s = `'${s}`;
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+};
+
+export function renderCompareCsv(data) {
+  const lines = ['tool,fact,value,source,date'];
+  for (const t of data.tools) for (const k of FACTS) {
+    const f = t.facts[k];
+    lines.push([t.id, k, Array.isArray(f.value) ? f.value.join(';') : f.value, f.source, f.date].map(csvCell).join(','));
+  }
+  return `${lines.join('\n')}\n`;
 }
 
-const check = process.argv.includes('--check');
-const md = renderCompareMarkdown();
-const csv = renderCompareCsv();
-if (check) {
-  const page = readFileSync(join(ROOT, 'documents/evalsutra/18-compare.md'), 'utf8').replace(/\r\n/g, '\n');
-  const fileCsv = readFileSync(join(ROOT, 'data/compare.csv'), 'utf8').replace(/\r\n/g, '\n');
-  const readme = readFileSync(join(ROOT, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
-  const errors = [];
-  if (page !== md) errors.push('documents/evalsutra/18-compare.md drifted from data/compare.json');
-  if (fileCsv !== csv) errors.push('data/compare.csv drifted from data/compare.json');
-  if (!readme.includes(renderReadmeTable())) errors.push('README.md compare table drifted from data/compare.json');
-  if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-  console.log(`compare build ok: ${compareRows().length} rivals`);
-} else {
-  writeFileSync(join(ROOT, 'documents/evalsutra/18-compare.md'), md);
-  writeFileSync(join(ROOT, 'data/compare.csv'), csv);
-  console.log(`wrote compare page and csv for ${compareRows().length} rivals`);
+// One-screen summary shown on phones.
+export function compareSummary(data) {
+  const items = rivals(data).map(t => `<li><strong>${xml(t.name)}</strong>: choose it if ${xml(t.chooseIf)}.</li>`).join('');
+  return `<section class="cmp-phone" aria-label="Quick comparison"><h2>Quick pick</h2><ul>${items}</ul></section>`;
 }
+
+export function buildCompare(root = REPO_ROOT) {
+  const data = syncCompare(readJsonFile(root, 'data/compare.json'), readJsonFile(root, 'benchmarks/results.json'));
+  const json = jsonText(data), csv = renderCompareCsv(data);
+  return {
+    'data/compare.json': json,
+    'data/compare.csv': csv,
+    'documents/evalsutra/html/assets/compare.json': json,
+    'documents/evalsutra/html/assets/compare.csv': csv,
+    'documents/evalsutra/18-compare.md': renderCompareMarkdown(data),
+    'README.md': replaceBlock(readText(root, 'README.md'), 'compare', renderReadmeTable(data), { before: '## Why agent evaluation needs this' })
+  };
+}
+
+if (isMain(import.meta.url)) runGenerator('build-compare', buildCompare());

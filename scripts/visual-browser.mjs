@@ -175,6 +175,21 @@ try {
       await page.close();
     }
   }
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 844 } });
+    await page.goto(`http://127.0.0.1:${port}/html/18-compare.html`, { waitUntil: 'load' });
+    const summary = page.locator('.cmp-phone');
+    const full = page.locator('details.cmp-full').first();
+    const open = await full.evaluate(d => d.open);
+    if (width === 390) {
+      const box = await summary.boundingBox();
+      if (!box || box.height > 844) errors.push('compare page 390: phone summary missing or taller than one screen');
+      if (open) errors.push('compare page 390: full table should start folded');
+    } else if (await summary.isVisible() || !open) errors.push('compare page 1440: full table should be shown');
+    if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) errors.push(`compare page ${width}: sideways overflow`);
+    await page.screenshot({ path: join(OUT, `compare-${width}.png`), fullPage: true });
+    await page.close();
+  }
   // Self-test: a planted bad page (overflow, one row, no link, no picture) must be rejected.
   const planted = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await planted.setContent('<main id="main"><h1 style="width:900px">x</h1><table><tbody><tr><td>CodeQL</td><td>none</td></tr></tbody></table></main>');

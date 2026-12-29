@@ -21,6 +21,7 @@ import { seoConfig, canonicalUrl, cardName, renderSitemap, render404, verificati
 import { cardPng, cardMatches } from './page-card.mjs';
 import { parseMermaid, figure } from './flowchart.mjs';
 import { diagramMeta } from './build-architecture.mjs';
+import { compareSummary } from './build-compare.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'documents/evalsutra');
@@ -190,7 +191,7 @@ function figures() {
     return figure(parseMermaid(readFileSync(join(ROOT, `docs/architecture/${name}.mmd`), 'utf8')), { id: `arch-${name}`, ...meta });
   };
   const directive = (kind, name) => {
-    const f = kind === 'arch' ? () => archFigure(name) : kind === 'diagram' ? DIA[name] : kind === 'term' && t[name] ? () => `<div class="t-wrap">${terminal(t[name], 'real output, generated at build time')}</div>` : { layers, ladder, auditbars: auditBars, samplebars: sampleBars, samplesize: sampleSize, growth: growthBars }[kind];
+    const f = kind === 'arch' ? () => archFigure(name) : kind === 'diagram' ? DIA[name] : kind === 'term' && t[name] ? () => `<div class="t-wrap">${terminal(t[name], 'real output, generated at build time')}</div>` : { layers, ladder, auditbars: auditBars, samplebars: sampleBars, samplesize: sampleSize, growth: growthBars, compare: () => compareSummary(readJson(join(ROOT, 'data/compare.json'))) }[kind];
     if (!f) throw new Error(`unknown directive ${kind}:${name}`);
     return f();
   };
@@ -285,6 +286,9 @@ export function buildDocs() {
     let pageBody = body;
     if (k === '21-playground') {
       pageBody += `<form id="play-form"><label>Suite JSON<textarea id="play-suite" rows="10" maxlength="200000"></textarea></label><label>Observations JSON<textarea id="play-obs" rows="10" maxlength="200000"></textarea></label><button class="btn primary" type="submit">Grade</button></form><pre id="play-out" tabindex="0">Paste JSON and press Grade.</pre><script type="module" src="assets/playground.mjs"></script>`;
+    }
+    if (k === '18-compare') {
+      pageBody = pageBody.replace(/(<h2 id="(?:all-facts|features|sources-and-dates)"[\s\S]*?)(<div class="tw">[\s\S]*?<\/table><\/div>)/g, '$1<details class="cmp-full" open><summary>Show the full table</summary>$2</details>');
     }
     let extraLd = '';
     if (k === '11-faq-and-glossary') {

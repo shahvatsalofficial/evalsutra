@@ -12,4 +12,4 @@ Checked by `scripts/check-seo.mjs`. Each phrase must appear in every place liste
 
 ## Rival names
 
-People who search these phrases also look at promptfoo, DeepEval, Inspect AI, Ragas, Langfuse and Phoenix. Facts and sources are in `data/compare.json`.
+People who search these phrases also look at promptfoo, DeepEval, Inspect AI, lm-evaluation-harness, Ragas, Langfuse and Phoenix. Facts and sources are in `data/compare.json`.

@@ -1,0 +1,57 @@
+tool,fact,value,source,date
+evalsutra,benchmark,104 of 104 known-answer cases correct,benchmarks/results.json,2026-12-28
+evalsutra,license,Apache-2.0,https://www.npmjs.com/package/evalsutra,2026-12-29
+evalsutra,installSize,9108231,https://www.npmjs.com/package/evalsutra,2026-12-29
+evalsutra,offline,true,https://github.com/shahvatsalofficial/evalsutra,2026-12-29
+evalsutra,lastRelease,2026-12-28,https://www.npmjs.com/package/evalsutra,2026-12-29
+evalsutra,os,"Windows, macOS, Linux (Node.js)",https://www.npmjs.com/package/evalsutra,2026-12-29
+evalsutra,features,replay;releaseGate;regression;ci;skills,https://github.com/shahvatsalofficial/evalsutra,2026-12-29
+promptfoo,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+promptfoo,license,MIT,https://www.npmjs.com/package/promptfoo,2026-12-29
+promptfoo,installSize,36522845,https://www.npmjs.com/package/promptfoo,2026-12-29
+promptfoo,offline,false,https://www.promptfoo.dev/,2026-12-29
+promptfoo,lastRelease,2026-12-13,https://www.npmjs.com/package/promptfoo,2026-12-29
+promptfoo,os,"Windows, macOS, Linux (Node.js)",https://www.npmjs.com/package/promptfoo,2026-12-29
+promptfoo,features,liveRuns;modelJudge;hosted;ci;redTeam,https://www.promptfoo.dev/,2026-12-29
+deepeval,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+deepeval,license,Apache-2.0,https://pypi.org/project/deepeval/,2026-12-29
+deepeval,installSize,2686963,https://pypi.org/project/deepeval/,2026-12-29
+deepeval,offline,false,https://deepeval.com,2026-12-29
+deepeval,lastRelease,2026-12-01,https://pypi.org/project/deepeval/,2026-12-29
+deepeval,os,"Windows, macOS, Linux (Python)",https://pypi.org/project/deepeval/,2026-12-29
+deepeval,features,liveRuns;modelJudge;hosted;ci;rag,https://deepeval.com,2026-12-29
+inspect,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+inspect,license,MIT,https://pypi.org/project/inspect-ai/,2026-12-29
+inspect,installSize,36223586,https://pypi.org/project/inspect-ai/,2026-12-29
+inspect,offline,false,https://inspect.aisi.org.uk/,2026-12-29
+inspect,lastRelease,2026-12-16,https://pypi.org/project/inspect-ai/,2026-12-29
+inspect,os,"Windows, macOS, Linux (Python)",https://pypi.org/project/inspect-ai/,2026-12-29
+inspect,features,liveRuns;modelJudge;ci,https://inspect.aisi.org.uk/,2026-12-29
+lmeval,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+lmeval,license,MIT,https://pypi.org/project/lm-eval/,2026-12-29
+lmeval,installSize,9149387,https://pypi.org/project/lm-eval/,2026-12-29
+lmeval,offline,false,https://github.com/EleutherAI/lm-evaluation-harness,2026-12-29
+lmeval,lastRelease,2026-08-31,https://pypi.org/project/lm-eval/,2026-12-29
+lmeval,os,"Windows, macOS, Linux (Python)",https://pypi.org/project/lm-eval/,2026-12-29
+lmeval,features,liveRuns;benchmarks,https://github.com/EleutherAI/lm-evaluation-harness,2026-12-29
+ragas,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+ragas,license,Apache-2.0,https://pypi.org/project/ragas/,2026-12-29
+ragas,installSize,470516,https://pypi.org/project/ragas/,2026-12-29
+ragas,offline,false,https://docs.ragas.io,2026-12-29
+ragas,lastRelease,2026-11-14,https://pypi.org/project/ragas/,2026-12-29
+ragas,os,"Windows, macOS, Linux (Python)",https://pypi.org/project/ragas/,2026-12-29
+ragas,features,liveRuns;modelJudge;rag,https://docs.ragas.io,2026-12-29
+langfuse,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+langfuse,license,MIT,https://pypi.org/project/langfuse/,2026-12-29
+langfuse,installSize,713944,https://pypi.org/project/langfuse/,2026-12-29
+langfuse,offline,false,https://langfuse.com,2026-12-29
+langfuse,lastRelease,2026-12-02,https://pypi.org/project/langfuse/,2026-12-29
+langfuse,os,"Windows, macOS, Linux (Python)",https://pypi.org/project/langfuse/,2026-12-29
+langfuse,features,hosted;tracing;modelJudge,https://langfuse.com,2026-12-29
+phoenix,benchmark,not measured,scripts/compare-facts.mjs,2026-12-28
+phoenix,license,Elastic-2.0,https://pypi.org/project/arize-phoenix/,2026-12-29
+phoenix,installSize,9285176,https://pypi.org/project/arize-phoenix/,2026-12-29
+phoenix,offline,false,https://arize.com/docs/phoenix/,2026-12-29
+phoenix,lastRelease,2026-12-28,https://pypi.org/project/arize-phoenix/,2026-12-29
+phoenix,os,"Windows, macOS, Linux (Python)",https://pypi.org/project/arize-phoenix/,2026-12-29
+phoenix,features,tracing;hosted;modelJudge,https://arize.com/docs/phoenix/,2026-12-29
