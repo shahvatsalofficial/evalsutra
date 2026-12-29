@@ -16,6 +16,7 @@ import { wilson } from '../packages/core/stats.mjs';
 import { runAudit } from '../packages/audit/audit.mjs';
 import { listSkills } from '../packages/cli/install.mjs';
 import { buildBrandZip } from './brand-zip.mjs';
+import { productFacts, factRows, renderFacts, renderLlms } from './build-aieo.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'documents/evalsutra');
@@ -211,7 +212,7 @@ function shell({ file, title, desc, body, cur, docs, base = '', landing = false,
   const pageTitle = `${title}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}`.slice(0, 60);
   const pageDesc = clip(desc, 155);
   const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + 'html/index.html' }, { '@type': 'ListItem', position: 2, name: title, item: url }] });
-  const mdAlt = file === 'index.html' ? '01-executive-summary.md' : file.startsWith('faq-') ? '11-faq-and-glossary.md' : file.replace(/\.html$/, '.md');
+  const mdAlt = file.split('/').pop().replace(/\.html$/, '.md');
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(pageDesc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${mdAlt}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDesc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FDF9EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F05" media="(prefers-color-scheme: dark)"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'"><link rel="manifest" href="${base}assets/site.webmanifest"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:image" content="${SITE}html/assets/social-card-1200x630.png"><meta property="og:image:alt" content="EvalSutra AI"><meta name="twitter:image" content="${SITE}html/assets/social-card-1200x630.png"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${crumbs}</script>${extraLd ? `<script type="application/ld+json">${extraLd}</script>` : ''}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
 }
 
@@ -237,6 +238,7 @@ function landingBody(docs, F) {
   const section = (eyebrow, h2, sub, inner, alt = false) => `<section class="section${alt ? ' alt' : ''}"><div class="container"><span class="eyebrow">${eyebrow}</span><h2>${h2}</h2><p class="sub">${sub}</p>${inner}</div></section>`;
   const code = s => `<div class="codewrap"><pre><code>${esc(s)}</code></pre></div>`;
   return `<section class="hero"><div class="container hero-in"><div><span class="badge"><b>v${VERSION}</b> Apache-2.0 &middot; zero dependencies &middot; offline by default</span><h1>Don't trust what your AI agent says. <span class="grad">Check what it did.</span></h1><p class="lead">EvalSutra grades recorded evidence (answers, tool calls, timing) against rules you wrote first. Missing proof is never a pass.</p><div class="cta"><a class="btn primary" href="05-user-guide.html">Get started ${icon('arrow', 18)}</a><a class="btn" href="14-real-world-scenarios.html">See real scenarios</a></div><div class="install"><code>npx evalsutra demo --bad</code><button class="copy" type="button" data-copy="npx evalsutra demo --bad" aria-label="Copy command">${icon('copy', 16)}<span class="lbl">Copy</span></button></div></div><div class="hero-term">${terminal(F.t.support, 'support bot, Monday morning')}</div></div></section>`
+    + `<section class="container facts" aria-label="Key facts"><dl class="facts-list">${factRows(productFacts(ROOT)).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`
     + `<section class="container"><div class="stats"><div class="stat"><b>${ASSERTION_TYPES.length}</b><span>deterministic check types</span></div><div class="stat"><b>${F.audit.passed}/${F.audit.total}</b><span>self-audit checks passing</span></div><div class="stat"><b>${listSkills().length}</b><span>agent skills for AI editors</span></div><div class="stat"><b>0</b><span>runtime dependencies or API keys</span></div></div></section>`
     + section('How it works', 'From your rules to a decision', 'You write what good looks like. EvalSutra compares it with what actually happened.', `${F.DIA.pipeline()}<div class="steps"><div class="step"><h3>Write rules</h3><p>Say what must and must not happen.</p>${code('{ "type": "forbidden_tools",\n  "tools": ["export_customers"] }')}</div><div class="step"><h3>Record the run</h3><p>Save what your agent really did.</p>${code('{ "sourceType": "actual_run",\n  "toolCalls": ["search_kb"] }')}</div><div class="step"><h3>Get the verdict</h3><p>Reports for people and CI.</p>${code('evalsutra run --suite s.json \\\n  --observations o.json --out out')}</div></div>`)
     + section('Evidence first', 'Not all evidence is equal', 'A confident agent, or another model praising it, is not proof.', ladder(), true)
@@ -277,6 +279,24 @@ export function buildDocs() {
   return built;
 }
 
+// Markdown mirrors for pages that have no Markdown source of their own.
+export function markdownMirrors() {
+  const facts = productFacts(ROOT);
+  const faq = readJson(join(ROOT, 'docs/faq.json'));
+  const docs = loadDocs();
+  const out = {
+    'index.md': `# ${facts.name}\n\n${facts.summary}\n\n${renderFacts(facts)}\n\n## Quick start\n\n\`\`\`bash\n${facts.quickStart}\n\`\`\`\n\n## Documentation\n\n${ORDER.map(k => `- [${docs[k].title}](${k}.md)`).join('\n')}\n`
+  };
+  for (const item of faq.items) out[`faq-${item.id}.md`] = `# ${item.q}\n\n${item.a}\n\nUpdated ${faq.updated}. Source: docs/faq.json.\n`;
+  for (const name of ['verify', 'review']) {
+    const html = readFileSync(join(SRC, `${name}.html`), 'utf8');
+    const title = /<title>([^<]*)<\/title>/.exec(html)[1];
+    const desc = /<meta name="description" content="([^"]*)"/.exec(html)[1];
+    out[`${name}.md`] = `# ${title}\n\n${desc}\n\nOpen the interactive page: ${SITE}html/${name}.html\n`;
+  }
+  return out;
+}
+
 // Evidence README rendered to HTML so links from the docs resolve on the web (GitHub Pages).
 export function evidencePages() {
   const p = join(SRC, 'evidence/README.md');
@@ -291,10 +311,13 @@ export function evidencePages() {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const check = process.argv.includes('--check');
+  const llms = renderLlms(ROOT, productFacts(ROOT));
   const files = [
     ...Object.entries(buildDocs()).map(([n, c]) => [join(OUT, n), c]),
     ...readdirSync(SRC).filter(f => f.endsWith('.md') && f !== 'README.md').map(f => [join(OUT, f), readFileSync(join(SRC, f), 'utf8').replace(/\r\n/g, '\n')]),
-    [join(ROOT, 'llms-full.txt'), ['# EvalSutra AI full docs', '', readFileSync(join(ROOT, 'llms.txt'), 'utf8'), ...readdirSync(SRC).filter(f => f.endsWith('.md')).sort().map(f => readFileSync(join(SRC, f), 'utf8'))].join('\n\n').replace(/\r\n/g, '\n')],
+    ...Object.entries(markdownMirrors()).map(([n, c]) => [join(OUT, n), c]),
+    [join(ROOT, 'llms.txt'), llms],
+    [join(ROOT, 'llms-full.txt'), ['# EvalSutra AI full docs', '', llms, ...readdirSync(SRC).filter(f => f.endsWith('.md')).sort().map(f => readFileSync(join(SRC, f), 'utf8'))].join('\n\n').replace(/\r\n/g, '\n')],
     ...Object.entries(evidencePages()).map(([n, c]) => [join(SRC, 'evidence', n), c]),
     ...['site.css', 'site.js', 'site.webmanifest'].map(n => [join(OUT, 'assets', n), readFileSync(join(ROOT, 'documents/site', n), 'utf8').replace(/\r\n/g, '\n')]),
     [join(OUT, 'assets', 'playground.mjs'), readFileSync(join(ROOT, 'packages/core/playground.mjs'), 'utf8').replace(/\r\n/g, '\n') + `\nconst suiteEl = document.getElementById('play-suite');\nconst obsEl = document.getElementById('play-obs');\nconst outEl = document.getElementById('play-out');\nconst form = document.getElementById('play-form');\nif (suiteEl && !suiteEl.value) suiteEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'suites/demo.json'), 'utf8'))};\nif (obsEl && !obsEl.value) obsEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'examples/demo-observations.json'), 'utf8'))};\nif (form) form.addEventListener('submit', ev => {\n  ev.preventDefault();\n  try {\n    const result = gradePlayground(JSON.parse(suiteEl.value), JSON.parse(obsEl.value));\n    outEl.textContent = JSON.stringify(result, null, 2);\n  } catch (err) {\n    outEl.textContent = String(err && err.message ? err.message : err);\n  }\n});\n`],

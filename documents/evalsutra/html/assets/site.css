@@ -184,3 +184,8 @@ html,body{overflow-x:clip}
 .t-wrap{margin:20px 0}.scn-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 /* Phones: never split header words; wide tables scroll inside their own box; buttons stack. */
 @media(max-width:600px){.tw{overflow-x:auto}.tw th,.tw td{padding:9px 8px;overflow-wrap:normal}.tw th{font-size:.66rem;letter-spacing:.02em}.tw td code{overflow-wrap:anywhere}.cta .btn{flex:1 1 100%}}
+
+/* ---------- key facts ---------- */
+.facts-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.facts-list dt{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.facts-list dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:720px){.facts-list{grid-template-columns:1fr}}

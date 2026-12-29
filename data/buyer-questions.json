@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "questions": [
+    "What does EvalSutra do in one sentence?",
+    "Who is EvalSutra for: developers or QA?",
+    "Does EvalSutra run my agent?",
+    "Does it need an API key?",
+    "Does it send my data anywhere?",
+    "Does it work offline?",
+    "How do I install it?",
+    "Does it work on Windows?",
+    "What does GO_CANDIDATE mean?",
+    "What counts as strong evidence?",
+    "What does REVIEW mean?",
+    "How do I write a suite?",
+    "How do I use it in CI?",
+    "What do the exit codes mean?",
+    "How do I compare two runs?",
+    "Can I trust a report?",
+    "How is it different from other eval tools?",
+    "What are its limits?",
+    "What licence does it use?",
+    "How do I report a security problem?"
+  ]
+}

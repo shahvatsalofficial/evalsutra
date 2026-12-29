@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-28",
+  "method": "Local keyword overlap between each buyer question and docs/faq.json. No online calls.",
+  "answered": 18,
+  "total": 20,
+  "results": [
+    {
+      "question": "What does EvalSutra do in one sentence?",
+      "faq": "what",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Who is EvalSutra for: developers or QA?",
+      "faq": "who",
+      "score": 0.5,
+      "answered": true
+    },
+    {
+      "question": "Does EvalSutra run my agent?",
+      "faq": "run-agent",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it need an API key?",
+      "faq": "model",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it send my data anywhere?",
+      "faq": "data",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it work offline?",
+      "faq": "offline",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How do I install it?",
+      "faq": "install",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "Does it work on Windows?",
+      "faq": "os",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What does GO_CANDIDATE mean?",
+      "faq": "gates",
+      "score": 0.75,
+      "answered": true
+    },
+    {
+      "question": "What counts as strong evidence?",
+      "faq": "evidence",
+      "score": 0.67,
+      "answered": true
+    },
+    {
+      "question": "What does REVIEW mean?",
+      "faq": "gates",
+      "score": 0.75,
+      "answered": true
+    },
+    {
+      "question": "How do I write a suite?",
+      "faq": "suite",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How do I use it in CI?",
+      "faq": "ci",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What do the exit codes mean?",
+      "faq": "exit",
+      "score": 0.83,
+      "answered": true
+    },
+    {
+      "question": "How do I compare two runs?",
+      "faq": "compare",
+      "score": 0.33,
+      "answered": false
+    },
+    {
+      "question": "Can I trust a report?",
+      "faq": "trust-report",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How is it different from other eval tools?",
+      "faq": "rivals",
+      "score": 0.38,
+      "answered": false
+    },
+    {
+      "question": "What are its limits?",
+      "faq": "limits",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "What licence does it use?",
+      "faq": "license",
+      "score": 1,
+      "answered": true
+    },
+    {
+      "question": "How do I report a security problem?",
+      "faq": "help",
+      "score": 1,
+      "answered": true
+    }
+  ]
+}

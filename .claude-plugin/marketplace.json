@@ -1,11 +1,13 @@
 {
   "name": "evalsutra",
-  "owner": { "name": "Vatsal Shah" },
+  "owner": {
+    "name": "Vatsal Shah"
+  },
   "plugins": [
     {
       "name": "evalsutra",
       "source": "./",
-      "description": "Evidence-first agent evaluation skills for Claude Code. The offline CLI is separate."
+      "description": "Offline, keyless evaluation of recorded AI agent runs with honest release gates."
     }
   ]
 }

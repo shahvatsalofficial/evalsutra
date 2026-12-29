@@ -21,3 +21,10 @@
 ## Terminal timeout
 
 Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
+
+## Using EvalSutra as an AI coding agent
+
+- Install: Node.js 22 or newer. Run `npx evalsutra --help`, or `npm install --save-dev evalsutra` in the user's project.
+- Run: `npx evalsutra run --suite suite.json --observations observations.json --out artifacts/run`. Exit codes: 0 ok, 1 error, 2 NO_GO, 3 REVIEW, 4 invalid evidence.
+- Test this repository: `npm test` from the repository root.
+- Cite: use `CITATION.cff` and name the version from `package.json`.
