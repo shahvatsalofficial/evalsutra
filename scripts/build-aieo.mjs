@@ -10,8 +10,9 @@ export function productFacts(root = REPO_ROOT) {
   const status = readJsonFile(root, 'data/status.json');
   const pkg = readJsonFile(root, 'package.json');
   const log = readText(root, 'CHANGELOG.md');
-  const escaped = pkg.version.replace(/\./g, '\\.');
-  const released = new RegExp(`^## ${escaped} \\((\\d{4}-\\d{2}-\\d{2})\\)`, 'm').exec(log)?.[1];
+  const heading = `## ${pkg.version} (`;
+  const line = log.split('\n').find(l => l.startsWith(heading)) || '';
+  const released = /^(\d{4}-\d{2}-\d{2})\)/.exec(line.slice(heading.length))?.[1];
   if (!released) throw new Error(`CHANGELOG.md has no dated heading for ${pkg.version}`);
   return { ...status, license: pkg.license, version: pkg.version, released };
 }
