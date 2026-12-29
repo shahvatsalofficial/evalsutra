@@ -52,16 +52,23 @@ npx evalsutra explain --in artifacts/run/report.json
 
 FAQ source: [`docs/faq.json`](docs/faq.json). Offline check: `npx evalsutra offline-check`.
 
-## Use X when
+<!-- generated:compare -->
+## How we compare
 
-| Tool | Use it when | Use EvalSutra when |
-|---|---|---|
-| promptfoo | live prompt matrices and hosted UI | offline, keyless replay on recorded evidence |
-| DeepEval | Python metrics and live model calls | offline, keyless replay on recorded evidence |
-| Inspect AI | full eval harness that runs models | offline, keyless replay on recorded evidence |
-| Ragas | RAG scoring with model judges | offline, keyless replay on recorded evidence |
-| Langfuse | hosted traces and dashboards | offline, keyless replay on recorded evidence |
-| Phoenix | observability UI | offline, keyless replay on recorded evidence |
+Choose EvalSutra if you already have recorded runs and want an offline, keyless release gate. EvalSutra: Apache-2.0, offline by default yes, 104 of 104 known-answer cases correct.
+
+| Tool | Choose them if | Licence | Offline by default | Last release |
+|---|---|---|---|---|
+| promptfoo | you want to run live prompt and model matrices, red-team a model, or use a hosted UI | MIT | no | 2026-12-13 |
+| DeepEval | you work in Python and want ready-made metrics that call a model judge | Apache-2.0 | no | 2026-12-01 |
+| Inspect AI | you need a full harness that runs models and agents inside the evaluation | MIT | no | 2026-12-16 |
+| lm-evaluation-harness | you want to score a language model on standard academic benchmarks | MIT | no | 2026-08-31 |
+| Ragas | you mainly score retrieval-augmented answers with model judges | Apache-2.0 | no | 2026-11-14 |
+| Langfuse | you want hosted traces, prompt management and team dashboards | MIT | no | 2026-12-02 |
+| Phoenix | you want an observability UI to explore traces and embeddings | Elastic-2.0 | no | 2026-12-28 |
+
+Facts from `data/compare.json`, updated 2026-12-29. Full table, sources and downloads: [compare page](https://shahvatsalofficial.github.io/evalsutra/compare/).
+<!-- /generated:compare -->
 
 ## Why agent evaluation needs this
 

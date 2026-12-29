@@ -4,6 +4,7 @@
 // Scheduled data refresh. Live reads happen only here, from refresh-data.yml. Then opens one pull request.
 import { spawnSync } from 'node:child_process';
 import { REPO_ROOT, readJsonFile, jsonText, writeOutputs, isMain } from './gen-lib.mjs';
+import { registryUrl, refreshTool } from './compare-facts.mjs';
 
 const repo = process.env.GITHUB_REPOSITORY || 'shahvatsalofficial/evalsutra';
 
@@ -46,6 +47,31 @@ function trendingCounts(trending, date) {
   return counts;
 }
 
+async function reachable(url) {
+  try {
+    const res = await fetch(url, { headers: { 'user-agent': 'evalsutra-refresh' }, signal: AbortSignal.timeout(15000) });
+    await res.body?.cancel();
+    return res.ok || res.status === 403 || res.status === 429;
+  } catch { return false; }
+}
+
+// A failed lookup keeps the old fact and its old date, so staleness stays visible.
+export async function refreshCompare(data, { date, bench, getJson: load, reachable: up }) {
+  const tools = [];
+  for (const t of data.tools) {
+    let registry = null;
+    try { registry = await load(registryUrl(t.registry)); } catch (e) { console.log(`compare: ${t.id} registry skipped: ${e.message}`); }
+    const ok = await up(t.source);
+    let next;
+    try { next = refreshTool(t, { registry, reachable: ok, bench, date }); } catch (e) {
+      console.log(`compare: ${t.id} registry unreadable: ${e.message}`);
+      next = refreshTool(t, { registry: null, reachable: ok, bench, date });
+    }
+    tools.push(next);
+  }
+  return { ...data, updated: date, tools };
+}
+
 const JOBS = {
   async growth(date) {
     const growth = readJsonFile(REPO_ROOT, 'data/growth.json');
@@ -60,6 +86,15 @@ const JOBS = {
     const trending = readJsonFile(REPO_ROOT, 'data/trending.json');
     writeOutputs(REPO_ROOT, { 'data/trending.json': jsonText(refreshTrending(trending, date, trendingCounts(trending, date))) });
     node('scripts/build-launch.mjs');
+  },
+  async compare(date) {
+    node('scripts/run-benchmarks.mjs', '--check');
+    const data = readJsonFile(REPO_ROOT, 'data/compare.json');
+    const bench = readJsonFile(REPO_ROOT, 'benchmarks/results.json');
+    const next = await refreshCompare(data, { date, bench, getJson, reachable });
+    writeOutputs(REPO_ROOT, { 'data/compare.json': jsonText(next) });
+    node('scripts/build-compare.mjs');
+    node('scripts/build-aieo.mjs');
   },
   async visibility(date) {
     const vis = readJsonFile(REPO_ROOT, 'data/ai-visibility.json');
@@ -81,6 +116,9 @@ function openPullRequest(job, date) {
     return;
   }
   console.log(created.stdout.trim());
+  // A pull request opened by GITHUB_TOKEN starts no workflows, so start CI on the branch.
+  const ci = run('gh', ['workflow', 'run', 'ci.yml', '--repo', repo, '--ref', branch]);
+  if (ci.status !== 0) console.log(`::warning::${job}: CI not started: ${(ci.stderr || '').trim()}`);
 }
 
 if (isMain(import.meta.url)) {

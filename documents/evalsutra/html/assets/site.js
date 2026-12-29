@@ -71,6 +71,11 @@
     });
   });
 
+  const phone = window.matchMedia('(max-width:720px)');
+  const fold = function () { document.querySelectorAll('details.cmp-full').forEach(function (d) { d.open = !phone.matches; }); };
+  fold();
+  phone.addEventListener('change', fold);
+
   const links = document.querySelectorAll('.toc-r a');
   if (links.length && 'IntersectionObserver' in window) {
     const map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });

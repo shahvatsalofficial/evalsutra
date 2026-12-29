@@ -1,14 +1,435 @@
 {
-  "schemaVersion": 1,
-  "updated": "2026-12-23",
-  "note": "Product facts, not a speed benchmark. Rival rows say where the other tool is stronger.",
+  "schemaVersion": 2,
+  "updated": "2026-12-29",
+  "maxAgeDays": 120,
+  "note": "Public product facts. Package size is the size the registry reports for the package alone, without its dependencies. Offline means the default documented use needs no model provider or hosted service. Feature and offline facts are curated from each project site and rechecked by the scheduled refresh.",
+  "chooseUs": "you already have recorded runs and want an offline, keyless release gate",
+  "features": {
+    "replay": "Grades recorded runs",
+    "releaseGate": "Release gate",
+    "regression": "Regression comparison",
+    "ci": "CI use",
+    "skills": "AI editor skills",
+    "liveRuns": "Runs live models",
+    "modelJudge": "Model-as-judge scoring",
+    "hosted": "Hosted dashboard",
+    "redTeam": "Red teaming",
+    "rag": "RAG metrics",
+    "benchmarks": "Academic benchmarks",
+    "tracing": "Tracing"
+  },
   "tools": [
-    { "id": "evalsutra", "name": "EvalSutra AI", "offline": true, "keyless": true, "license": "Apache-2.0", "runsLiveAgent": false, "hostedDashboard": false, "source": "package.json", "date": "2026-12-23" },
-    { "id": "promptfoo", "name": "promptfoo", "offline": false, "keyless": false, "license": "MIT", "runsLiveAgent": true, "hostedDashboard": true, "betterAt": "live prompt matrices and hosted UI", "source": "https://www.promptfoo.dev/", "date": "2026-12-23" },
-    { "id": "deepeval", "name": "DeepEval", "offline": false, "keyless": false, "license": "Apache-2.0", "runsLiveAgent": true, "hostedDashboard": true, "betterAt": "Python metrics and live model calls", "source": "https://github.com/confident-ai/deepeval", "date": "2026-12-23" },
-    { "id": "inspect", "name": "Inspect AI", "offline": false, "keyless": false, "license": "MIT", "runsLiveAgent": true, "hostedDashboard": false, "betterAt": "full eval harness that runs models", "source": "https://inspect.ai-safety-institute.org.uk/", "date": "2026-12-23" },
-    { "id": "ragas", "name": "Ragas", "offline": false, "keyless": false, "license": "Apache-2.0", "runsLiveAgent": true, "hostedDashboard": false, "betterAt": "RAG scoring with model judges", "source": "https://github.com/explodinggradients/ragas", "date": "2026-12-23" },
-    { "id": "langfuse", "name": "Langfuse", "offline": false, "keyless": false, "license": "MIT", "runsLiveAgent": false, "hostedDashboard": true, "betterAt": "hosted traces and dashboards", "source": "https://langfuse.com/", "date": "2026-12-23" },
-    { "id": "phoenix", "name": "Phoenix", "offline": false, "keyless": false, "license": "Elastic-2.0", "runsLiveAgent": false, "hostedDashboard": true, "betterAt": "observability UI", "source": "https://github.com/Arize-ai/phoenix", "date": "2026-12-23" }
+    {
+      "id": "evalsutra",
+      "name": "EvalSutra AI",
+      "registry": {
+        "type": "npm",
+        "name": "evalsutra"
+      },
+      "source": "https://github.com/shahvatsalofficial/evalsutra",
+      "facts": {
+        "offline": {
+          "value": true,
+          "source": "https://github.com/shahvatsalofficial/evalsutra",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "replay",
+            "releaseGate",
+            "regression",
+            "ci",
+            "skills"
+          ],
+          "source": "https://github.com/shahvatsalofficial/evalsutra",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "Apache-2.0",
+          "source": "https://www.npmjs.com/package/evalsutra",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 9108231,
+          "source": "https://www.npmjs.com/package/evalsutra",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-12-28",
+          "source": "https://www.npmjs.com/package/evalsutra",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Node.js)",
+          "source": "https://www.npmjs.com/package/evalsutra",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "104 of 104 known-answer cases correct",
+          "source": "benchmarks/results.json",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "promptfoo",
+      "name": "promptfoo",
+      "registry": {
+        "type": "npm",
+        "name": "promptfoo"
+      },
+      "source": "https://www.promptfoo.dev/",
+      "chooseIf": "you want to run live prompt and model matrices, red-team a model, or use a hosted UI",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://www.promptfoo.dev/",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "liveRuns",
+            "modelJudge",
+            "hosted",
+            "ci",
+            "redTeam"
+          ],
+          "source": "https://www.promptfoo.dev/",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "MIT",
+          "source": "https://www.npmjs.com/package/promptfoo",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 36522845,
+          "source": "https://www.npmjs.com/package/promptfoo",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-12-13",
+          "source": "https://www.npmjs.com/package/promptfoo",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Node.js)",
+          "source": "https://www.npmjs.com/package/promptfoo",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "deepeval",
+      "name": "DeepEval",
+      "registry": {
+        "type": "pypi",
+        "name": "deepeval"
+      },
+      "source": "https://deepeval.com",
+      "chooseIf": "you work in Python and want ready-made metrics that call a model judge",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://deepeval.com",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "liveRuns",
+            "modelJudge",
+            "hosted",
+            "ci",
+            "rag"
+          ],
+          "source": "https://deepeval.com",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "Apache-2.0",
+          "source": "https://pypi.org/project/deepeval/",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 2686963,
+          "source": "https://pypi.org/project/deepeval/",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-12-01",
+          "source": "https://pypi.org/project/deepeval/",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Python)",
+          "source": "https://pypi.org/project/deepeval/",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect AI",
+      "registry": {
+        "type": "pypi",
+        "name": "inspect-ai"
+      },
+      "source": "https://inspect.aisi.org.uk/",
+      "chooseIf": "you need a full harness that runs models and agents inside the evaluation",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://inspect.aisi.org.uk/",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "liveRuns",
+            "modelJudge",
+            "ci"
+          ],
+          "source": "https://inspect.aisi.org.uk/",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "MIT",
+          "source": "https://pypi.org/project/inspect-ai/",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 36223586,
+          "source": "https://pypi.org/project/inspect-ai/",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-12-16",
+          "source": "https://pypi.org/project/inspect-ai/",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Python)",
+          "source": "https://pypi.org/project/inspect-ai/",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "lmeval",
+      "name": "lm-evaluation-harness",
+      "registry": {
+        "type": "pypi",
+        "name": "lm-eval"
+      },
+      "source": "https://github.com/EleutherAI/lm-evaluation-harness",
+      "chooseIf": "you want to score a language model on standard academic benchmarks",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://github.com/EleutherAI/lm-evaluation-harness",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "liveRuns",
+            "benchmarks"
+          ],
+          "source": "https://github.com/EleutherAI/lm-evaluation-harness",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "MIT",
+          "source": "https://pypi.org/project/lm-eval/",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 9149387,
+          "source": "https://pypi.org/project/lm-eval/",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-08-31",
+          "source": "https://pypi.org/project/lm-eval/",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Python)",
+          "source": "https://pypi.org/project/lm-eval/",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "ragas",
+      "name": "Ragas",
+      "registry": {
+        "type": "pypi",
+        "name": "ragas"
+      },
+      "source": "https://docs.ragas.io",
+      "chooseIf": "you mainly score retrieval-augmented answers with model judges",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://docs.ragas.io",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "liveRuns",
+            "modelJudge",
+            "rag"
+          ],
+          "source": "https://docs.ragas.io",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "Apache-2.0",
+          "source": "https://pypi.org/project/ragas/",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 470516,
+          "source": "https://pypi.org/project/ragas/",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-11-14",
+          "source": "https://pypi.org/project/ragas/",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Python)",
+          "source": "https://pypi.org/project/ragas/",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "registry": {
+        "type": "pypi",
+        "name": "langfuse"
+      },
+      "source": "https://langfuse.com",
+      "chooseIf": "you want hosted traces, prompt management and team dashboards",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://langfuse.com",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "hosted",
+            "tracing",
+            "modelJudge"
+          ],
+          "source": "https://langfuse.com",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "MIT",
+          "source": "https://pypi.org/project/langfuse/",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 713944,
+          "source": "https://pypi.org/project/langfuse/",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-12-02",
+          "source": "https://pypi.org/project/langfuse/",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Python)",
+          "source": "https://pypi.org/project/langfuse/",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "registry": {
+        "type": "pypi",
+        "name": "arize-phoenix"
+      },
+      "source": "https://arize.com/docs/phoenix/",
+      "chooseIf": "you want an observability UI to explore traces and embeddings",
+      "facts": {
+        "offline": {
+          "value": false,
+          "source": "https://arize.com/docs/phoenix/",
+          "date": "2026-12-29"
+        },
+        "features": {
+          "value": [
+            "tracing",
+            "hosted",
+            "modelJudge"
+          ],
+          "source": "https://arize.com/docs/phoenix/",
+          "date": "2026-12-29"
+        },
+        "license": {
+          "value": "Elastic-2.0",
+          "source": "https://pypi.org/project/arize-phoenix/",
+          "date": "2026-12-29"
+        },
+        "installSize": {
+          "value": 9285176,
+          "source": "https://pypi.org/project/arize-phoenix/",
+          "date": "2026-12-29"
+        },
+        "lastRelease": {
+          "value": "2026-12-28",
+          "source": "https://pypi.org/project/arize-phoenix/",
+          "date": "2026-12-29"
+        },
+        "os": {
+          "value": "Windows, macOS, Linux (Python)",
+          "source": "https://pypi.org/project/arize-phoenix/",
+          "date": "2026-12-29"
+        },
+        "benchmark": {
+          "value": "not measured",
+          "source": "scripts/compare-facts.mjs",
+          "date": "2026-12-28"
+        }
+      }
+    }
   ]
 }

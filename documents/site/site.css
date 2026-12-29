@@ -205,3 +205,13 @@ html,body{overflow-x:clip}
 .flow .fa{fill:var(--muted)}
 .flow details{margin-top:8px;font-size:.9rem}.flow summary{cursor:pointer;color:var(--brand);min-height:24px}
 @media (max-width:720px){.flow .zoom{justify-content:center}.flow .dia-v{max-width:none}}
+/* ---------- compare page ---------- */
+.cmp-phone{display:none}
+.cmp-full>summary{display:none}
+.cmp-full table{font-size:.82rem}.cmp-full th,.cmp-full td{padding:8px 8px;vertical-align:top}
+@media (max-width:720px){
+.cmp-phone{display:block;padding:4px 14px 8px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-size:.86rem;line-height:1.4}
+.prose .cmp-phone h2{font-size:1.05rem;margin:10px 0 6px;padding:0;border:0}
+.cmp-phone ul{margin:0;padding-left:18px}.cmp-phone li{margin:0 0 6px}
+.cmp-full>summary{display:list-item;cursor:pointer;color:var(--brand);padding:10px 0}
+}

@@ -78,12 +78,13 @@ From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `ev
 - [Where is the EvalSutra AI logo and brand kit?](https://shahvatsalofficial.github.io/evalsutra/html/faq-brand.md): The Drive amber kit lives in assets/brand with 67 files. Pages ships a /brand/ page with downloads, contrast numbers, geometry, and usage rules. The header logo is inline SVG and stays visible with JavaScript off. Mix uses a deep header and a paper reading area. Forks should use their own name.
 
 ## Compare
-- promptfoo: choose it for live prompt matrices and hosted UI (2026-12-23)
-- DeepEval: choose it for Python metrics and live model calls (2026-12-23)
-- Inspect AI: choose it for full eval harness that runs models (2026-12-23)
-- Ragas: choose it for RAG scoring with model judges (2026-12-23)
-- Langfuse: choose it for hosted traces and dashboards (2026-12-23)
-- Phoenix: choose it for observability UI (2026-12-23)
+- promptfoo: choose it if you want to run live prompt and model matrices, red-team a model, or use a hosted UI (2026-12-29)
+- DeepEval: choose it if you work in Python and want ready-made metrics that call a model judge (2026-12-29)
+- Inspect AI: choose it if you need a full harness that runs models and agents inside the evaluation (2026-12-29)
+- lm-evaluation-harness: choose it if you want to score a language model on standard academic benchmarks (2026-12-29)
+- Ragas: choose it if you mainly score retrieval-augmented answers with model judges (2026-12-29)
+- Langfuse: choose it if you want hosted traces, prompt management and team dashboards (2026-12-29)
+- Phoenix: choose it if you want an observability UI to explore traces and embeddings (2026-12-29)
 
 ## Quick start
 npx evalsutra demo

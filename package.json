@@ -46,7 +46,7 @@
     "check:no-external": "node scripts/check-no-external.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "check:benchmarks": "node scripts/check-benchmarks.mjs",
-    "build:benchmarks": "node scripts/run-benchmarks.mjs && node scripts/build-benchmarks.mjs",
+    "build:benchmarks": "node scripts/run-benchmarks.mjs && node scripts/build-benchmarks.mjs && node scripts/build-compare.mjs",
     "build:reference": "node scripts/build-reference.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:aeo": "node scripts/check-aeo.mjs",
