@@ -2,17 +2,17 @@
 
 > Offline, keyless evaluation of recorded AI agent runs. Apache-2.0, created by Vatsal Shah.
 
-EvalSutra AI 0.9.1, released 2026-12-28. EvalSutra grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+EvalSutra AI 0.10.0, released 2026-12-29. EvalSutra grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
 
 ## Facts
 
 - What: Offline, keyless evaluation of recorded AI agent runs
 - Who: Developers, QA, security reviewers and auditors
 - Licence: Apache-2.0
-- Version: 0.9.1
+- Version: 0.10.0
 - Offline: Yes on the default path; network use is opt-in
-- Last release: 2026-12-28
-- Grader check: 104 of 104 synthetic known-answer cases correct, 0 false passes (2026-12-28)
+- Last release: 2026-12-29
+- Grader check: 104 of 104 synthetic known-answer cases correct, 0 false passes (2026-12-29)
 
 ## Offline install
 From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `evalsutra verify-install` checks installed files with no network (exit 0 or 1).

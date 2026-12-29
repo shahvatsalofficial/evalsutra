@@ -6,8 +6,8 @@ These numbers come only from `benchmarks/results.json`. They are not typed by ha
 
 | Field | Value |
 |---|---|
-| Version | 0.9.1 |
-| Date | 2026-12-28 |
+| Version | 0.10.0 |
+| Date | 2026-12-29 |
 | Seed | 1 |
 | Cases | 104 |
 | Correct | 104 |

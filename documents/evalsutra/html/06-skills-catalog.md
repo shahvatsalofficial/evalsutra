@@ -7,7 +7,7 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 
 Generated from `.agents/skills/*/SKILL.md`.
 
-| Skill | Purpose | CLI support in v0.9.1 |
+| Skill | Purpose | CLI support in v0.10.0 |
 |---|---|---|
 | `evalsutra-arena` | Compare agents on matched tasks with adequate samples and transparent trade-offs. | see technical reference |
 | `evalsutra-audit` | Inspect grader logic, evidence authenticity, repeatability, score validity and risk of gaming. | see technical reference |

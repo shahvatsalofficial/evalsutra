@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { runAudit } from '../packages/audit/audit.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DATE = '2026-12-28';
+const DATE = '2026-12-29';
 const SEED = 1;
 
 export function benchmarkResult() {

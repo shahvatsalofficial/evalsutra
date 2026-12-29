@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.10.0 (2026-12-29)
+
+- Fixed: `evalsutra scan --history` failed on large repositories. It now reads the history in slices.
+- Refresh `examples/output/report.json` so the shipped sample report passes `evalsutra verify-report`.
+- Let `scripts/build-evidence.mjs` run tests in batches with `--batch i/n` and `--from-batches`.
 - Add a website data pack: `data/gaps.json` with quoted sources and issue links, five flows in `flows/` as SVG and numbered text, `data/scenarios.json` with runnable use cases, and `data/site/index.json`. README and a new flows and gaps page show the same content.
 - Complete the quality pack: job-level permissions, timeouts and concurrency on every workflow, a high-severity dependency review with a licence allow-list, an offline lychee link check, a typo check, and a plain-language "How this repo protects itself" section.
 - Rebuild the comparison from dated, sourced facts in `data/compare.json`: benchmark result, licence, package size, offline use, last release, supported OS and features. The compare page adds a phone summary, JSON and CSV downloads and a reproduce box. A monthly workflow refreshes the facts and starts CI on its pull request.

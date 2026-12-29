@@ -4,7 +4,7 @@
 // Regenerates documents/evalsutra/evidence/: real test run output, sample reports and the self-audit.
 // Every file is produced by running the shipped CLI; nothing is hand-written. Run: node scripts/build-evidence.mjs
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, copyFileSync, rmSync, existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from '../packages/core/evaluate.mjs';
@@ -17,6 +17,33 @@ const cli = join(ROOT, 'packages/cli/evalsutra.mjs');
 const node = process.execPath;
 const sh = (args, opts = {}) => spawnSync(node, args, { cwd: ROOT, encoding: 'utf8', ...opts });
 const ev = (...a) => sh([cli, ...a]);
+
+// Optional batches: --batch i/n records one slice of the test files; --from-batches joins every slice.
+const BATCHES = join(ROOT, 'artifacts/evidence-batches');
+const testFiles = readdirSync(join(ROOT, 'tests')).filter(f => f.endsWith('.test.mjs')).sort().map(f => `tests/${f}`);
+const runTests = files => sh(['--test', '--test-concurrency=1', '--test-reporter=spec', ...files]);
+const batchAt = process.argv.indexOf('--batch');
+if (batchAt > 0) {
+  const m = /^(\d+)\/(\d+)$/.exec(process.argv[batchAt + 1] ?? '');
+  const [i, n] = m ? [Number(m[1]), Number(m[2])] : [0, 0];
+  if (!(n >= 1 && n <= testFiles.length && i >= 1 && i <= n)) { console.error('usage: --batch i/n'); process.exit(1); }
+  const files = testFiles.filter((_, k) => k % n === i - 1);
+  const r = sh(['--test', '--test-concurrency=4', '--test-reporter=spec', ...files]);
+  mkdirSync(BATCHES, { recursive: true });
+  writeFileSync(join(BATCHES, `${i}.json`), JSON.stringify({ files, status: r.status, stdout: r.stdout }));
+  console.log(`evidence batch ${i}/${n}: ${files.length} files, exit ${r.status}`);
+  process.exit(r.status === 0 ? 0 : 1);
+}
+function joinedBatches() {
+  const parts = existsSync(BATCHES) ? readdirSync(BATCHES).filter(f => f.endsWith('.json')).map(f => JSON.parse(readFileSync(join(BATCHES, f), 'utf8'))) : [];
+  const seen = parts.flatMap(p => p.files).sort();
+  if (seen.join() !== testFiles.join()) { console.error('NOT_RUN: evidence batches do not cover every test file once'); process.exit(1); }
+  const keys = ['tests', 'suites', 'pass', 'fail', 'cancelled', 'skipped', 'todo'];
+  const total = k => parts.reduce((s, p) => s + Number(new RegExp(`ℹ ${k} (\\d+)`).exec(p.stdout)?.[1] ?? 0), 0);
+  const body = parts.map(p => p.stdout.replace(/^ℹ .*$/gm, '').trimEnd()).join('\n');
+  return { status: parts.some(p => p.status !== 0) ? 1 : 0, stdout: `${body}\n\n${keys.map(k => `ℹ ${k} ${total(k)}`).join('\n')}\n` };
+}
+const batched = process.argv.includes('--from-batches') ? joinedBatches() : null;
 
 const keep = {};
 for (const name of ['coverage.json', 'mutation.json', 'golden.json']) {
@@ -31,7 +58,7 @@ for (const [name, body] of Object.entries(keep)) writeFileSync(join(EV, name), b
 for (const f of ['README.md', 'test-run.txt', 'test-summary.json']) writeFileSync(join(EV, f), 'placeholder, overwritten below\n');
 mkdirSync(join(S, 'audit'), { recursive: true });
 for (const f of ['audit-report.md', 'audit-report.html', 'audit-report.json']) writeFileSync(join(S, 'audit', f), 'placeholder\n');
-const t = sh(['--test', '--test-concurrency=1', '--test-reporter=spec']);
+const t = batched ?? runTests([]);
 const clean = t.stdout.replace(/\u001b\[[0-9;]*m/g, '');
 const num = k => Number(new RegExp(`ℹ ${k} (\\d+)`).exec(clean)?.[1] ?? NaN);
 const summary = { tests: num('tests'), pass: num('pass'), fail: num('fail'), skipped: num('skipped'), cancelled: num('cancelled') };
