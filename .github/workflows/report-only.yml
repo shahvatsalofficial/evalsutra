@@ -5,7 +5,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  issues: write
 concurrency:
   group: report-only
   cancel-in-progress: false
@@ -39,6 +38,9 @@ jobs:
             echo 'LIGHTHOUSE_END'
           } >> "$GITHUB_OUTPUT"
   report:
+    permissions:
+      contents: read
+      issues: write
     name: Live settings and discoverability
     needs: lighthouse
     if: ${{ !cancelled() }}
