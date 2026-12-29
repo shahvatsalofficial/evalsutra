@@ -84,6 +84,7 @@ jobs:
           node scripts/pages-root.mjs "$RUNNER_TEMP/pages"
           node scripts/pages-extra.mjs "$RUNNER_TEMP/pages"
           test -f "$RUNNER_TEMP/pages/.well-known/security.txt"
+          node scripts/check-seo.mjs --site "$RUNNER_TEMP/pages"
       - name: Security programme checks (offline, recorded fixtures)
         run: |
           node scripts/check-pinned-actions.mjs

@@ -13,7 +13,6 @@ const html = readFileSync(join(ROOT, 'documents/evalsutra/html/index.html'), 'ut
   .replace(/(href|src)="(?!https?:|mailto:|#|data:)([^"]+)"/g, (_, attr, href) => {
     if (href.startsWith('../')) return `${attr}="${href.slice(3)}"`;
     return `${attr}="html/${href}"`;
-  })
-  .replace('href="https://shahvatsalofficial.github.io/evalsutra/html/index.html"', 'href="https://shahvatsalofficial.github.io/evalsutra/"');
+  });
 writeFileSync(join(site, 'index.html'), html);
 console.log('pages root: wrote real home from html/index.html');

@@ -16,7 +16,7 @@ One source: docs/faq.json. evalsutra docs prints the same answers.
 
 **Does it really work offline?** Yes for replay. Run evalsutra offline-check to confirm the default path. A hidden fetch in packages/ fails that check. CI also runs a no-egress demo. Optional network commands are named in doctor and stay off unless you pass the matching flag.
 
-**How do I install it and run the demo?** You need Node.js 22 or newer. Run npx evalsutra demo. No global install is required. For an air-gapped machine, copy a release tarball and SHA256SUMS from a USB stick, check the hash, then run verify-install and demo. See the offline install page.
+**How do I install it and run the demo?** You need Node.js 22 or newer. Run npx evalsutra demo. No global install is required. For an air-gapped machine, copy the release offline kit, check the signature and hashes, install the tarball with npm --offline, then run verify-install and demo. See the offline install page.
 
 **Does it work on Windows, Mac, and Linux?** Yes. The CLI is Node.js and CI tests Ubuntu and Windows on Node 22, 24, and 26. macOS jobs run and are not required to merge. Scripts use Node and path.join so they work in PowerShell and cmd. macOS is not claimed as a required check.
 
@@ -42,7 +42,7 @@ One source: docs/faq.json. evalsutra docs prints the same answers.
 
 **How is it different from promptfoo, DeepEval, Inspect, Ragas, or Langfuse?** Those tools often run live agents, call models, or host dashboards. EvalSutra is an offline evidence gate on recorded files. Use a live harness when you need to run the model. Use EvalSutra when missing proof must not become a pass. Import can read some of their traces.
 
-**What does it not do?** It does not call a model by default. Live IDE skill discovery is unverified. Signatures are Ed25519, not Sigstore. OpenSSF Gold is not claimed. A CII badge is not claimed. GO_CANDIDATE is not deployment approval. The playground grades a documented assertion subset.
+**What does it not do?** It does not call a model by default. Live IDE skill discovery is unverified. Report signatures are Ed25519; Sigstore signs only the release SHA256SUMS, from 0.9.0. OpenSSF Gold is not claimed. A CII badge is not claimed. GO_CANDIDATE is not deployment approval. The playground grades a documented assertion subset.
 
 **Where do I get help or report a security problem?** Open a GitHub issue for bugs and docs gaps. Report vulnerabilities through private reporting in SECURITY.md. Do not paste exploit details or live secrets into a public issue. The maintainer target is acknowledge in 3 days and a fix plan in 14 days when available.
 

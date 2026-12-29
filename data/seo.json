@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "site": "https://shahvatsalofficial.github.io/evalsutra/",
+  "indexNowId": "evalsutra-pages-2026",
+  "verification": {
+    "google": null,
+    "bing": null
+  },
+  "cleanUrls": {
+    "index.html": "",
+    "17-brand.html": "brand/",
+    "18-compare.html": "compare/",
+    "23-architecture.html": "architecture/",
+    "25-benchmarks.html": "benchmarks/",
+    "11-faq-and-glossary.html": "faq/"
+  },
+  "hub": ["25-benchmarks.html", "18-compare.html", "23-architecture.html", "11-faq-and-glossary.html"],
+  "family": [
+    { "name": "ArchSutra", "url": "https://github.com/shahvatsalofficial/archsutra-ai" },
+    { "name": "GovernSutra", "url": "https://github.com/shahvatsalofficial/governsutra-ai" },
+    { "name": "IntentSutra", "url": "https://github.com/shahvatsalofficial/intentsutra-ai" },
+    { "name": "PramanaSutra", "url": "https://github.com/shahvatsalofficial/pramanasutra-ai" },
+    { "name": "VigilSutra", "url": "https://github.com/shahvatsalofficial/vigilsutra" }
+  ],
+  "maxPageBytes": 307200
+}

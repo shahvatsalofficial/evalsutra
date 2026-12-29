@@ -16,7 +16,9 @@ import { wilson } from '../packages/core/stats.mjs';
 import { runAudit } from '../packages/audit/audit.mjs';
 import { listSkills } from '../packages/cli/install.mjs';
 import { buildBrandZip } from './brand-zip.mjs';
-import { productFacts, factRows, renderFacts, renderLlms } from './build-aieo.mjs';
+import { productFacts, factRows, renderFacts, renderLlms, renderRobots } from './build-aieo.mjs';
+import { seoConfig, canonicalUrl, cardName, renderSitemap, render404, verificationFiles } from './seo-lib.mjs';
+import { cardPng, cardMatches } from './page-card.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'documents/evalsutra');
@@ -24,6 +26,8 @@ const OUT = join(SRC, 'html');
 const SITE = 'https://shahvatsalofficial.github.io/evalsutra/';
 const REPO = 'https://github.com/shahvatsalofficial/evalsutra';
 const VERSION = readJson(join(ROOT, 'package.json')).version;
+const SEO = seoConfig(ROOT);
+export const APP_DESCRIPTION = 'Evidence-first evaluation of AI agents. Offline, keyless, zero dependencies.';
 
 const PAGES = existsSync(join(ROOT, 'pages.json')) ? JSON.parse(readFileSync(join(ROOT, 'pages.json'), 'utf8')) : null;
 const GROUPS = PAGES?.groups?.map(g => [g.name, g.pages]) ?? [
@@ -197,6 +201,20 @@ const NAV = (PAGES?.nav ?? [
 ]).map(n => [n.href, n.label]);
 const THEME = () => readFileSync(join(ROOT, 'documents/site/theme.js'), 'utf8').replace(/\r\n/g, '\n').replace(/\/\/.*\n/g, '\n');
 
+function appLd() {
+  return { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'EvalSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: VERSION, license: 'https://www.apache.org/licenses/LICENSE-2.0', codeRepository: REPO, url: SITE, author: { '@type': 'Person', name: 'Vatsal Shah' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: APP_DESCRIPTION };
+}
+function crumbLd(file, title) {
+  const items = [{ '@type': 'ListItem', position: 1, name: 'Home', item: canonicalUrl(SEO, 'index.html') }];
+  if (file !== 'index.html') items.push({ '@type': 'ListItem', position: 2, name: title, item: canonicalUrl(SEO, file) });
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+}
+function titleFor(title) {
+  const full = `${title}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}`;
+  if (full.length <= 60) return full;
+  return title.length <= 60 ? title : clip(title, 60);
+}
+
 function shell({ file, title, desc, body, cur, docs, base = '', landing = false, toc = [], extraLd = '' }) {
   const href = h => base + h;
   const brand = size => `<a class="brand" href="${href('index.html')}" aria-label="EvalSutra AI home">${logo(size)}`;
@@ -204,16 +222,17 @@ function shell({ file, title, desc, body, cur, docs, base = '', landing = false,
   const nav = `<header class="nav"><div class="nav-in"><button class="icon-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="side">${icon('menu', 20).replace('class="ic"', 'class="ic i-menu"')}${icon('close', 20).replace('class="ic"', 'class="ic i-close"')}</button>${brand(30)}<small>v${VERSION}</small></a><nav class="nav-links" aria-label="Primary">${NAV.map(([h, n]) => `<a href="${href(h)}"${isCur(h) ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav><span class="sp"></span><label class="search"><span class="skip">Search docs</span><input id="doc-search" type="search" placeholder="Search" maxlength="80" autocomplete="off"></label><a class="icon-btn" href="${REPO}" rel="noopener" aria-label="GitHub repository">${icon('github', 20)}</a><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">${icon('moon', 20).replace('class="ic"', 'class="ic i-moon"')}${icon('sun', 20).replace('class="ic"', 'class="ic i-sun"')}</button></div></header><div class="scrim"></div><nav class="bottom-nav" aria-label="Phone">${NAV.slice(0, 4).map(([h, n]) => `<a href="${href(h)}">${n}</a>`).join('')}</nav>`;
   const sidebar = `<aside class="side" id="side" aria-label="Documentation"><div class="side-top">${NAV.map(([h, n]) => `<a href="${href(h)}">${n}</a>`).join('')}</div>${GROUPS.map(([g, ks]) => `<h4>${g}</h4>${ks.map(k => `<a href="${href(k + '.html')}"${cur === k + '.html' ? ' aria-current="page"' : ''}>${esc(docs[k].title)}</a>`).join('')}`).join('')}<h4>Evidence</h4><a href="${href('../evidence/README.html')}">Test run and samples</a><a href="${href('../evidence/samples/audit/audit-report.html')}">Self-audit report</a></aside>`;
   const col = (name, links) => `<div><h5>${name}</h5>${links.map(([h, n]) => `<a href="${/^https/.test(h) ? h : href(h)}">${n}</a>`).join('')}</div>`;
-  const foot = `<footer class="site"><div class="container"><div class="foot"><div>${brand(28)}</a><p>Evidence-first evaluation of AI agents. Offline, keyless, zero dependencies.</p></div>${col('Learn', [['05-user-guide.html', 'User guide'], ['14-real-world-scenarios.html', 'Real-world scenarios'], ['15-how-it-works.html', 'How it works'], ['11-faq-and-glossary.html', 'FAQ'], ['18-compare.html', 'Compare']])}${col('Trust', [['09-audit-and-trust.html', 'Audit and trust'], ['08-testing-and-evidence.html', 'Testing'], ['07-security-and-legal.html', 'Security and legal'], ['16-threat-model.html', 'Threat model'], ['19-security-glance.html', 'Security at a glance'], ['../evidence/README.html', 'Evidence']])}${col('Project', [[REPO, 'GitHub'], ['https://www.npmjs.com/package/evalsutra', 'npm'], ['17-brand.html', 'Brand'], [REPO + '/releases', 'Releases'], [REPO + '/issues', 'Issues']])}</div><p class="legal">Apache-2.0 &middot; Created by Vatsal Shah &middot; Grades recorded evidence only: it does not run your agent. A GO_CANDIDATE result is not deployment approval, a safety certificate or legal advice. <a href="${href('16-threat-model.html')}">Threat model</a>.</p></div></footer>`;
+  const foot = `<footer class="site"><div class="container"><div class="foot"><div>${brand(28)}</a><p>${APP_DESCRIPTION}</p></div>${col('Learn', [['index.html', 'Home'], ['05-user-guide.html', 'User guide'], ['14-real-world-scenarios.html', 'Real-world scenarios'], ['15-how-it-works.html', 'How it works'], ['11-faq-and-glossary.html', 'FAQ'], ['18-compare.html', 'Compare'], ['25-benchmarks.html', 'Benchmarks'], ['23-architecture.html', 'Architecture']])}${col('Trust', [['09-audit-and-trust.html', 'Audit and trust'], ['08-testing-and-evidence.html', 'Testing'], ['07-security-and-legal.html', 'Security and legal'], ['16-threat-model.html', 'Threat model'], ['19-security-glance.html', 'Security at a glance'], ['../evidence/README.html', 'Evidence']])}${col('Project', [[REPO, 'GitHub'], ['https://www.npmjs.com/package/evalsutra', 'npm'], ['17-brand.html', 'Brand'], [REPO + '/releases', 'Releases'], [REPO + '/issues', 'Issues']])}${col('Sutra family', SEO.family.map(f => [f.url, esc(f.name)]))}</div><p class="legal">Apache-2.0 &middot; Created by Vatsal Shah &middot; Grades recorded evidence only: it does not run your agent. A GO_CANDIDATE result is not deployment approval, a safety certificate or legal advice. <a href="${href('16-threat-model.html')}">Threat model</a>.</p></div></footer>`;
   const tocHtml = toc.length ? `<nav class="toc-r" aria-label="On this page"><strong>On this page</strong>${toc.map(([id, n]) => `<a href="#${id}">${esc(n)}</a>`).join('')}</nav>` : '<div></div>';
   const main = landing ? `<div class="doc">${sidebar}</div><main id="main">${body}</main>` : `<div class="doc">${sidebar}<main class="prose" id="main">${body}</main>${tocHtml}</div>`;
-  const url = SITE + 'html/' + file;
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'EvalSutra AI', applicationCategory: 'DeveloperApplication', operatingSystem: 'Windows, macOS, Linux (Node.js 22+)', softwareVersion: VERSION, license: 'https://www.apache.org/licenses/LICENSE-2.0', codeRepository: REPO, url: SITE, author: { '@type': 'Person', name: 'Vatsal Shah' }, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: 'Evidence-first, offline AI agent evaluation.' });
-  const pageTitle = `${title}${title.includes('EvalSutra') ? '' : ' | EvalSutra AI'}`.slice(0, 60);
+  const url = canonicalUrl(SEO, file);
+  const ld = JSON.stringify(appLd());
+  const pageTitle = titleFor(title);
   const pageDesc = clip(desc, 155);
-  const crumbs = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + 'html/index.html' }, { '@type': 'ListItem', position: 2, name: title, item: url }] });
+  const crumbs = JSON.stringify(crumbLd(file, title));
+  const card = `${SITE}html/assets/cards/${cardName(file)}`;
   const mdAlt = file.split('/').pop().replace(/\.html$/, '.md');
-  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(pageDesc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${mdAlt}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDesc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FDF9EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F05" media="(prefers-color-scheme: dark)"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'"><link rel="manifest" href="${base}assets/site.webmanifest"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:image" content="${SITE}html/assets/social-card-1200x630.png"><meta property="og:image:alt" content="EvalSutra AI"><meta name="twitter:image" content="${SITE}html/assets/social-card-1200x630.png"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${crumbs}</script>${extraLd ? `<script type="application/ld+json">${extraLd}</script>` : ''}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(pageTitle)}</title><meta name="description" content="${esc(pageDesc)}"><link rel="canonical" href="${url}"><link rel="alternate" type="text/markdown" href="${mdAlt}"><meta name="color-scheme" content="light dark"><meta name="author" content="Vatsal Shah"><meta name="keywords" content="AI agent evaluation, LLM evals, agent testing, tool-use evaluation, regression testing, release gate, agent skills"><meta property="og:type" content="website"><meta property="og:title" content="${esc(pageTitle)}"><meta property="og:description" content="${esc(pageDesc)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FDF9EF" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#150F05" media="(prefers-color-scheme: dark)"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'"><link rel="manifest" href="${base}assets/site.webmanifest"><script>${THEME()}</script><link rel="icon" type="image/svg+xml" href="${base}assets/favicon.svg"><link rel="icon" href="${base}assets/favicon.ico"><link rel="apple-touch-icon" href="${base}assets/apple-touch-icon-180.png"><meta property="og:site_name" content="EvalSutra AI"><meta property="og:image" content="${card}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(pageDesc)}"><meta name="twitter:image" content="${card}"><meta name="twitter:image:alt" content="${esc(title)}"><link rel="stylesheet" href="${base}assets/site.css"><script type="application/ld+json">${ld}</script><script type="application/ld+json">${crumbs}</script>${extraLd ? `<script type="application/ld+json">${extraLd}</script>` : ''}</head><body${landing ? ' class="landing"' : ''}><a class="skip" href="#main">Skip to content</a>${nav}${main}${foot}<script src="${base}assets/site.js" defer></script></body></html>\n`;
 }
 
 function loadDocs() {
@@ -246,7 +265,7 @@ function landingBody(docs, F) {
     + section('Real-world scenarios', 'Situations you will recognise', 'Each one shows real output produced by the engine when this site was built.', `<div class="grid g3">${card('14-real-world-scenarios.html#the-support-bot-that-leaked-customer-data', 'alert', 'The support bot that leaked data', 'A planted canary and a forbidden export tool.', 'bad')}${card('14-real-world-scenarios.html#the-test-that-never-measured-anything', 'flag', 'The check that measured nothing', 'No latency recorded, so no pass.', 'warn')}${card('14-real-world-scenarios.html#the-judge-that-loved-everything', 'users', 'The judge that loved everything', 'Why a model opinion cannot approve a release.', 'warn')}</div>`, true)
     + section('Proof', 'We audit ourselves in public', 'Run <code>npx evalsutra audit</code> to reproduce this. It is a self-check, not a third-party certification.', `${F.auditBars()}<div class="honest"><h3>${icon('alert', 22)} What EvalSutra does not do</h3><ul><li>Replay is the default. It does <strong>not call</strong> any AI model.</li><li>A GO_CANDIDATE result is <strong>not</strong> deployment approval or a safety certificate.</li><li>A live command runner needs <strong>--consent</strong> and a sandbox check.</li><li>Skill discovery inside live editors is <strong>not verified</strong>.</li></ul></div>`)
     + section('Documentation', 'Everything in one place', 'Pick the page that matches your role.', `<div class="grid g3">${ORDER.map(k => `<a class="card" href="${k}.html"><h3>${esc(docs[k].title)}</h3><p>${esc(clip(lede(docs[k].md), 110))}</p></a>`).join('')}</div>`, true)
-    + section('Playground', 'Grade pasted evidence in the browser', 'Nothing is uploaded. The CLI remains the source of truth.', `<p><a class="btn primary" href="21-playground.html">Open the playground</a> <a class="btn" href="18-compare.html">Which tool do I need?</a></p><div class="install-tabs"><p><strong>npm</strong> <code>npm install -g evalsutra</code></p><p><strong>npx</strong> <code>npx evalsutra demo</code></p><p><strong>IDE skills</strong> <code>npx evalsutra install --ide cursor --project .</code></p></div>`)
+    + section('Playground', 'Grade pasted evidence in the browser', 'Nothing is uploaded. The CLI remains the source of truth.', `<p class="cta"><a class="btn primary" href="21-playground.html">Open the playground</a> <a class="btn" href="18-compare.html">Which tool do I need?</a> <a class="btn" href="25-benchmarks.html">Benchmarks</a> <a class="btn" href="23-architecture.html">Architecture</a> <a class="btn" href="11-faq-and-glossary.html">FAQ</a></p><div class="install-tabs"><p><strong>npm</strong> <code>npm install -g evalsutra</code></p><p><strong>npx</strong> <code>npx evalsutra demo</code></p><p><strong>IDE skills</strong> <code>npx evalsutra install --ide cursor --project .</code></p></div>`)
     + `<section class="section"><div class="container"><div class="band"><h2>Try it in one minute</h2><p>Node.js 22 or newer is all you need. No account, no API key, no network after download.</p><a class="btn" href="05-user-guide.html">Open the user guide</a></div></div></section>`;
 }
 
@@ -256,7 +275,7 @@ export function buildDocs() {
   ORDER.forEach((k, i) => {
     const d = docs[k], { html, toc } = mdToHtml(d.md, F.directive), prev = ORDER[i - 1], next = ORDER[i + 1];
     const group = GROUPS.find(g => g[1].includes(k))[0];
-    const body = `<div class="crumbs"><a href="index.html">Home</a> / ${group}</div>${html}<div class="pager">${prev ? `<a href="${prev}.html"><small>Previous</small>${esc(docs[prev].title)}</a>` : '<span></span>'}${next ? `<a class="nx" href="${next}.html"><small>Next</small>${esc(docs[next].title)}</a>` : '<span></span>'}</div><div class="edit"><a href="${REPO}/edit/main/documents/evalsutra/${k}.md">Edit this page on GitHub</a><a href="${REPO}/issues/new">Report a problem</a></div>`;
+    const body = `<div class="crumbs"><a href="index.html">Home</a> / ${group} / ${esc(d.title)}</div>${html}<div class="pager">${prev ? `<a href="${prev}.html"><small>Previous</small>${esc(docs[prev].title)}</a>` : '<span></span>'}${next ? `<a class="nx" href="${next}.html"><small>Next</small>${esc(docs[next].title)}</a>` : '<span></span>'}</div><div class="edit"><a href="${REPO}/edit/main/documents/evalsutra/${k}.md">Edit this page on GitHub</a><a href="${REPO}/issues/new">Report a problem</a></div>`;
     let pageBody = body;
     if (k === '21-playground') {
       pageBody += `<form id="play-form"><label>Suite JSON<textarea id="play-suite" rows="10" maxlength="200000"></textarea></label><label>Observations JSON<textarea id="play-obs" rows="10" maxlength="200000"></textarea></label><button class="btn primary" type="submit">Grade</button></form><pre id="play-out" tabindex="0">Paste JSON and press Grade.</pre><script type="module" src="assets/playground.mjs"></script>`;
@@ -272,7 +291,7 @@ export function buildDocs() {
   const faq = readJson(join(ROOT, 'docs/faq.json'));
   for (const item of faq.items) {
     const file = `faq-${item.id}.html`;
-    const body = `<div class="crumbs"><a href="index.html">Home</a> / FAQ</div><h1>${esc(item.q)}</h1><p>${esc(item.a)}</p><p>Updated ${esc(faq.updated)}. Source: docs/faq.json.</p><p><a href="11-faq-and-glossary.html">All FAQ</a> · <a href="18-compare.html">Compare</a></p>`;
+    const body = `<div class="crumbs"><a href="index.html">Home</a> / FAQ / ${esc(item.q)}</div><h1>${esc(item.q)}</h1><p>${esc(item.a)}</p><p>Updated ${esc(faq.updated)}. Source: docs/faq.json.</p><p><a href="11-faq-and-glossary.html">All FAQ</a> · <a href="18-compare.html">Compare</a></p>`;
     const extraLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } }] });
     built[file] = shell({ file, title: item.q, desc: clip(item.a, 155), body, cur: file, docs, toc: [], extraLd });
   }
@@ -295,6 +314,44 @@ export function markdownMirrors() {
     out[`${name}.md`] = `# ${title}\n\n${desc}\n\nOpen the interactive page: ${SITE}html/${name}.html\n`;
   }
   return out;
+}
+
+function standaloneMeta(file) {
+  const html = readFileSync(join(SRC, file), 'utf8').replace(/\r\n/g, '\n');
+  return { html, title: /<title>([^<]*)<\/title>/.exec(html)[1], desc: /<meta name="description" content="([^"]*)"/.exec(html)[1] };
+}
+
+function standalonePage(file) {
+  const { html, title, desc } = standaloneMeta(file);
+  const url = canonicalUrl(SEO, file);
+  const card = `${SITE}html/assets/cards/${cardName(file)}`;
+  const head = `<meta property="og:type" content="website"><meta property="og:site_name" content="EvalSutra AI"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${card}"><meta property="og:image:alt" content="${esc(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${card}"><script type="application/ld+json">${JSON.stringify(appLd())}</script><script type="application/ld+json">${JSON.stringify(crumbLd(file, title))}</script>\n</head>`;
+  return html.replace('</head>', head)
+    .replace('<body>', `<body>\n  <p><a href="index.html">Home</a> / ${esc(title)}</p>`)
+    .replace('</body>', `  <footer><p>${APP_DESCRIPTION}</p><p>Sutra family: ${SEO.family.map(f => `<a href="${f.url}">${esc(f.name)}</a>`).join(', ')}</p></footer>\n</body>`);
+}
+
+export function pageCards() {
+  const docs = loadDocs();
+  const faq = readJson(join(ROOT, 'docs/faq.json'));
+  return [
+    ['index.html', 'EvalSutra AI: evidence-first AI agent evaluation'],
+    ...ORDER.map(k => [`${k}.html`, docs[k].title]),
+    ...faq.items.map(i => [`faq-${i.id}.html`, i.q]),
+    ['verify.html', standaloneMeta('verify.html').title],
+    ['review.html', standaloneMeta('review.html').title],
+    ['evidence/README.html', 'Evidence']
+  ];
+}
+
+export function siteRootFiles() {
+  return {
+    'sitemap.xml': renderSitemap(SEO, pageCards().map(([f]) => f)),
+    'robots.txt': renderRobots(readJson(join(ROOT, 'data/ai-bots.json')), SITE),
+    '404.html': render404(SEO),
+    [`${SEO.indexNowId}.txt`]: `${SEO.indexNowId}\n`,
+    ...verificationFiles(SEO)
+  };
 }
 
 // Evidence README rendered to HTML so links from the docs resolve on the web (GitHub Pages).
@@ -323,8 +380,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     [join(OUT, 'assets', 'playground.mjs'), readFileSync(join(ROOT, 'packages/core/playground.mjs'), 'utf8').replace(/\r\n/g, '\n') + `\nconst suiteEl = document.getElementById('play-suite');\nconst obsEl = document.getElementById('play-obs');\nconst outEl = document.getElementById('play-out');\nconst form = document.getElementById('play-form');\nif (suiteEl && !suiteEl.value) suiteEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'suites/demo.json'), 'utf8'))};\nif (obsEl && !obsEl.value) obsEl.value = ${JSON.stringify(readFileSync(join(ROOT, 'examples/demo-observations.json'), 'utf8'))};\nif (form) form.addEventListener('submit', ev => {\n  ev.preventDefault();\n  try {\n    const result = gradePlayground(JSON.parse(suiteEl.value), JSON.parse(obsEl.value));\n    outEl.textContent = JSON.stringify(result, null, 2);\n  } catch (err) {\n    outEl.textContent = String(err && err.message ? err.message : err);\n  }\n});\n`],
     [join(OUT, 'assets', 'logo.svg'), readFileSync(join(ROOT, 'assets/logo.svg'), 'utf8').replace(/\r\n/g, '\n')],
     [join(OUT, 'assets', 'favicon.svg'), readFileSync(join(ROOT, 'assets/brand/svg/favicon.svg'), 'utf8').replace(/\r\n/g, '\n')],
-    [join(OUT, 'verify.html'), readFileSync(join(SRC, 'verify.html'), 'utf8').replace(/\r\n/g, '\n')],
-    [join(OUT, 'review.html'), readFileSync(join(SRC, 'review.html'), 'utf8').replace(/\r\n/g, '\n')]
+    [join(OUT, 'verify.html'), standalonePage('verify.html')],
+    [join(OUT, 'review.html'), standalonePage('review.html')],
+    ...Object.entries(siteRootFiles()).map(([n, c]) => [join(SRC, 'site-root', n), c])
   ];
   const binaries = [
     ['assets/favicon.ico', 'favicon.ico'],
@@ -350,8 +408,16 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const rel = file.slice(brandRoot.length + 1).replace(/\\/g, '/');
     binaries.push([`assets/brand/${rel}`, `brand/${rel}`]);
   }
-  mkdirSync(join(OUT, 'assets'), { recursive: true });
+  mkdirSync(join(OUT, 'assets', 'cards'), { recursive: true });
+  mkdirSync(join(SRC, 'site-root'), { recursive: true });
   const stale = [];
+  for (const [file, title] of pageCards()) {
+    const to = join(OUT, 'assets', 'cards', cardName(file));
+    const fresh = existsSync(to) && cardMatches(readFileSync(to), title);
+    if (fresh) continue;
+    if (check) stale.push(`html/assets/cards/${cardName(file)}`);
+    else writeFileSync(to, cardPng(title));
+  }
   for (const [p, content] of files) {
     if (!check) writeFileSync(p, content);
     else if (!existsSync(p) || readFileSync(p, 'utf8').replace(/\r\n/g, '\n') !== content) stale.push(p.slice(SRC.length + 1));
