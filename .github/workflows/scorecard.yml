@@ -6,6 +6,9 @@ on:
     - cron: '23 5 * * 3'
 permissions:
   contents: read
+concurrency:
+  group: scorecard-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   analysis:
     runs-on: ubuntu-latest

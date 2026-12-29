@@ -6,7 +6,7 @@ EvalSutra can audit itself with one command and show its working.
 evalsutra audit --out audit
 ```
 
-This writes `audit-report.md`, `audit-report.html` and `audit-report.json`. A pre-generated copy is in [evidence/samples/audit](evidence/samples/audit/audit-report.md).
+This writes `audit-report.md`, `audit-report.html` and `audit-report.json`. A pre-generated copy is in [evidence/samples/audit](../evidence/samples/audit/audit-report.md).
 
 <!--@auditbars-->
 

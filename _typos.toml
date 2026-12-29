@@ -1,0 +1,5 @@
+[default.extend-words]
+intoto = "intoto"
+
+[files]
+extend-exclude = ["documents/evalsutra/html/**", "documents/evalsutra/evidence/**", "documents/evalsutra/site-root/**"]

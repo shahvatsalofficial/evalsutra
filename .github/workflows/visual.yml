@@ -10,6 +10,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   visual:
+    permissions:
+      contents: read
     name: Visual contract
     strategy:
       fail-fast: false

@@ -224,6 +224,10 @@ EvalSutra reads your suite and observations, grades each rule on your machine an
 Diagrams, file locations and decision records: [ARCHITECTURE.md](ARCHITECTURE.md) and the [architecture page](https://shahvatsalofficial.github.io/evalsutra/architecture/).
 <!-- /generated:architecture -->
 
+## How this repo protects itself
+
+Every pull request runs tests on Windows and Linux, CodeQL, secret scanning, dependency review, an OSV scan, actionlint, zizmor, a visual check, a coverage floor, and link and typo checks on the docs. Actions are pinned by commit. OpenSSF Scorecard runs weekly and uploads SARIF. Release files get an SBOM, checksums, a Sigstore signature and a provenance attestation. The map is [docs/ci.md](docs/ci.md).
+
 ## Repository map
 
 - `packages/` — CLI, evaluator, reporters, self-audit
