@@ -189,3 +189,19 @@ html,body{overflow-x:clip}
 .facts-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
 .facts-list dt{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.facts-list dd{margin:0;overflow-wrap:anywhere}
 @media (max-width:720px){.facts-list{grid-template-columns:1fr}}
+/* ---------- zoomable flow diagrams ---------- */
+.flow .zoom{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px}
+.flow .zoom button{min-width:44px;min-height:44px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);font:600 1rem system-ui,sans-serif;cursor:pointer}
+.flow .zoom button:hover{background:var(--soft)}
+.flow-view{overflow:auto}
+.flow[data-scale]:not([data-scale="1"]) .flow-view{max-height:80vh}
+.flow .flow-svg{margin:0 auto;width:auto;max-width:100%}
+.flow .fb{fill:var(--bg);stroke:var(--brand);stroke-width:1.5}
+.flow .ft{fill:var(--text);font:600 14px system-ui,sans-serif}
+.flow .fm{fill:var(--muted);font:11px ui-monospace,monospace}
+.flow .fe{fill:none;stroke:var(--muted);stroke-width:1.5}
+.flow .fd{stroke-dasharray:5 4}
+.flow .fl{fill:var(--muted);font:11px system-ui,sans-serif}
+.flow .fa{fill:var(--muted)}
+.flow details{margin-top:8px;font-size:.9rem}.flow summary{cursor:pointer;color:var(--brand);min-height:24px}
+@media (max-width:720px){.flow .zoom{justify-content:center}.flow .dia-v{max-width:none}}

@@ -1,0 +1,13 @@
+{
+  "forbidden": [
+    { "name": "no-cycles", "severity": "error", "comment": "Modules must not import each other in a loop.", "from": {}, "to": { "circular": true } },
+    { "name": "core-not-to-cli-entry", "severity": "error", "comment": "Core code must not import the command line entry.", "from": { "path": "^packages/core" }, "to": { "path": "^packages/cli/evalsutra.mjs" } },
+    { "name": "core-not-to-cli-commands", "severity": "error", "comment": "Core code must not import CLI command handlers.", "from": { "path": "^packages/core" }, "to": { "path": "^packages/cli/more.mjs" } },
+    { "name": "core-not-to-reporters", "severity": "error", "comment": "Core code must not depend on report formats.", "from": { "path": "^packages/core" }, "to": { "path": "^packages/reporters" } },
+    { "name": "core-not-to-mcp", "severity": "error", "comment": "Core code must not depend on the MCP server.", "from": { "path": "^packages/core" }, "to": { "path": "^packages/mcp" } },
+    { "name": "core-not-to-audit", "severity": "error", "comment": "Core code must not depend on the self-audit.", "from": { "path": "^packages/core" }, "to": { "path": "^packages/audit" } },
+    { "name": "reporters-not-to-cli", "severity": "error", "comment": "Reporters only format results.", "from": { "path": "^packages/reporters" }, "to": { "path": "^packages/cli" } },
+    { "name": "reporters-not-to-core", "severity": "error", "comment": "Reporters receive a finished result and do not grade.", "from": { "path": "^packages/reporters" }, "to": { "path": "^packages/core" } },
+    { "name": "mcp-not-to-cli-entry", "severity": "error", "comment": "The MCP server uses core directly.", "from": { "path": "^packages/mcp" }, "to": { "path": "^packages/cli/evalsutra.mjs" } }
+  ]
+}

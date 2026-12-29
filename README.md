@@ -209,6 +209,14 @@ Choose `claude`, `cursor`, `codex`, `gemini` or `copilot`. It writes only inside
 
 Full table with CLI support per skill: [Skills catalog](documents/evalsutra/06-skills-catalog.md).
 
+<!-- generated:architecture -->
+## Architecture
+
+EvalSutra reads your suite and observations, grades each rule on your machine and writes reports to a local folder. What leaves the machine: nothing unless you opt in.
+
+Diagrams, file locations and decision records: [ARCHITECTURE.md](ARCHITECTURE.md) and the [architecture page](https://shahvatsalofficial.github.io/evalsutra/architecture/).
+<!-- /generated:architecture -->
+
 ## Repository map
 
 - `packages/` — CLI, evaluator, reporters, self-audit

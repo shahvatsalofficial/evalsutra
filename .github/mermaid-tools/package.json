@@ -1,0 +1,9 @@
+{
+  "name": "evalsutra-mermaid-tools",
+  "private": true,
+  "description": "Locked mermaid-cli for the CI diagram render check. Not part of the published package.",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0"
+  }
+}

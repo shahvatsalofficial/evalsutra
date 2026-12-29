@@ -1,4 +1,20 @@
 flowchart TB
-  local[Local JSON in] --> core[Default replay]
-  core --> disk[Local reports out]
-  optin[Opt-in intel --network or runner --consent] -.-> net[Network or process]
+  user["You run a command"]
+  input["Default: read local JSON"]
+  core["Replay on your machine"]
+  disk["Local reports on disk"]
+  intel_net["Opt-in: intel update --network"]
+  intel_net_out["Downloads a signed intel bundle"]
+  runner["Opt-in: run --runner command --consent"]
+  runner_out["Starts a command you name"]
+  git_history["Opt-in: scan --history"]
+  git_history_out["Runs git log in your repository"]
+  user --> input
+  input --> core
+  core --> disk
+  user -.-> intel_net
+  intel_net -.-> intel_net_out
+  user -.-> runner
+  runner -.-> runner_out
+  user -.-> git_history
+  git_history -.-> git_history_out

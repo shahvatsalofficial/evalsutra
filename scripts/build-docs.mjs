@@ -19,6 +19,8 @@ import { buildBrandZip } from './brand-zip.mjs';
 import { productFacts, factRows, renderFacts, renderLlms, renderRobots } from './build-aieo.mjs';
 import { seoConfig, canonicalUrl, cardName, renderSitemap, render404, verificationFiles } from './seo-lib.mjs';
 import { cardPng, cardMatches } from './page-card.mjs';
+import { parseMermaid, figure } from './flowchart.mjs';
+import { diagramMeta } from './build-architecture.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'documents/evalsutra');
@@ -183,8 +185,12 @@ function figures() {
     const total = Math.max(1, ...items.map(([, v]) => v));
     return bars(items.map(([label, value]) => ({ label, value, total, text: String(value), k: 'ok' })), `Public growth counts on ${last.date}, from data/growth.json.`);
   };
+  const archFigure = name => {
+    const meta = diagramMeta(readJson(join(ROOT, 'data/architecture.json')), name, ROOT);
+    return figure(parseMermaid(readFileSync(join(ROOT, `docs/architecture/${name}.mmd`), 'utf8')), { id: `arch-${name}`, ...meta });
+  };
   const directive = (kind, name) => {
-    const f = kind === 'diagram' ? DIA[name] : kind === 'term' && t[name] ? () => `<div class="t-wrap">${terminal(t[name], 'real output, generated at build time')}</div>` : { layers, ladder, auditbars: auditBars, samplebars: sampleBars, samplesize: sampleSize, growth: growthBars }[kind];
+    const f = kind === 'arch' ? () => archFigure(name) : kind === 'diagram' ? DIA[name] : kind === 'term' && t[name] ? () => `<div class="t-wrap">${terminal(t[name], 'real output, generated at build time')}</div>` : { layers, ladder, auditbars: auditBars, samplebars: sampleBars, samplesize: sampleSize, growth: growthBars }[kind];
     if (!f) throw new Error(`unknown directive ${kind}:${name}`);
     return f();
   };

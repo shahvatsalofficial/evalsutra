@@ -59,6 +59,18 @@
     });
   }
 
+  document.querySelectorAll('.flow').forEach(function (fig) {
+    let z = 1;
+    fig.querySelectorAll('[data-zoom]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const step = Number(b.getAttribute('data-zoom'));
+        z = step === 0 ? 1 : Math.min(3, Math.max(0.5, z + step * 0.25));
+        fig.setAttribute('data-scale', String(z));
+        fig.querySelectorAll('.flow-svg').forEach(function (s) { s.style.width = z === 1 ? '' : Math.round(z * 100) + '%'; s.style.maxWidth = z === 1 ? '' : 'none'; });
+      });
+    });
+  });
+
   const links = document.querySelectorAll('.toc-r a');
   if (links.length && 'IntersectionObserver' in window) {
     const map = {}; links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });

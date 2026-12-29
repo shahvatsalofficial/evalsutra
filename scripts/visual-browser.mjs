@@ -148,6 +148,33 @@ try {
       await page.close();
     }
   }
+  for (const theme of ['light', 'dark']) {
+    for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
+      await page.goto(`http://127.0.0.1:${port}/html/23-architecture.html`, { waitUntil: 'load' });
+      await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+      const figs = page.locator('figure.flow');
+      if (await figs.count() !== 4) errors.push(`architecture page ${theme} ${width}: expected 4 diagrams`);
+      const fig = figs.first();
+      const svg = fig.locator('svg.flow-svg:visible');
+      const before = (await svg.boundingBox())?.width || 0;
+      await fig.locator('[data-zoom="1"]').click();
+      const after = (await svg.boundingBox())?.width || 0;
+      if (!before || after <= before) errors.push(`architecture page ${theme} ${width}: zoom did not enlarge the diagram`);
+      await fig.locator('[data-zoom="0"]').click();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+      if (overflow) errors.push(`architecture page ${theme} ${width}: sideways overflow`);
+      await page.screenshot({ path: join(OUT, `architecture-${theme}-${width}.png`), fullPage: true });
+      if (axeSrc) {
+        await page.addScriptTag({ content: axeSrc });
+        const result = await page.evaluate(async () => window.axe.run());
+        const bad = (result.violations || []).filter(v => v.impact === 'serious' || v.impact === 'critical');
+        if (bad.length) errors.push(`architecture page ${theme} ${width}: axe ${bad.map(v => v.id).join(',')}`);
+      }
+      await page.close();
+    }
+  }
   // Self-test: a planted bad page (overflow, one row, no link, no picture) must be rejected.
   const planted = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await planted.setContent('<main id="main"><h1 style="width:900px">x</h1><table><tbody><tr><td>CodeQL</td><td>none</td></tr></tbody></table></main>');
