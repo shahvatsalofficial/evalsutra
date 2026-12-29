@@ -19,13 +19,11 @@ These have no public write API from this repo. Owner steps, not merge gates.
 
 ## Search Console
 
-Search Console and Bing verification need owner tokens. Do not commit a fake token.
+`verification.google` in `data/seo.json` is `googlebc7d94ae7963f4ac.html`. The build writes that file to the Pages root. Do not commit a fake token. `verification.bing` stays empty because Bing is imported from Search Console.
 
-1. Add the URL-prefix property `https://shahvatsalofficial.github.io/evalsutra/` in Google Search Console and choose the HTML file method.
-2. Put the file name, such as `google0123456789abcdef.html`, in `verification.google` in `data/seo.json`.
-3. In Bing Webmaster Tools, choose the XML file method and put the code from `BingSiteAuth.xml` in `verification.bing`.
-4. Run `node scripts/build-docs.mjs` and `node scripts/check-seo.mjs`, then open a pull request. The next Pages deploy serves both files.
-5. After the Pages deploy, press Verify in Google Search Console and in Bing Webmaster Tools.
-6. Submit `https://shahvatsalofficial.github.io/evalsutra/sitemap.xml` in both.
+1. Wait until `https://shahvatsalofficial.github.io/evalsutra/googlebc7d94ae7963f4ac.html` returns the verification line.
+2. In Google Search Console, open the URL-prefix property `https://shahvatsalofficial.github.io/evalsutra/` and press Verify.
+3. In Bing Webmaster Tools, import the verified property from Google. Do not add a separate `verification.bing` code.
+4. Submit `https://shahvatsalofficial.github.io/evalsutra/sitemap.xml` in both.
 
 IndexNow needs no owner step. Its key in `data/seo.json` is public by design.

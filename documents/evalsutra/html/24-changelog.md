@@ -4,6 +4,7 @@ This page is generated from `CHANGELOG.md`. Current package version: **0.10.0**.
 
 ## Unreleased
 
+- Serve the Google Search Console HTML file from the Pages root. Bing is imported from the verified Google property, so `verification.bing` stays empty.
 - Record that `publish.yml` published `evalsutra@0.10.0` with provenance.
 - Raise the OpenSSF Scorecard floor to 7.3. CI rejects a change that lowers the floor, and a weekly `refresh-data.yml` job raises it after a better public score. Gold is not claimed.
 - Switch every harden-runner job to block mode with an allow-list of hosts. `scripts/check-workflows.mjs` enforces it.
