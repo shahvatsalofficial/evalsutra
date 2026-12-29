@@ -129,7 +129,40 @@ jobs:
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node scripts/check-workflows.mjs
+      - run: node scripts/check-pinned-actions.mjs
+      - name: Scorecard floor may stay or rise, never drop
+        run: |
+          git show HEAD^1:.github/scorecard-floor.json > "$RUNNER_TEMP/floor-base.json"
+          node scripts/check-scorecard.mjs --base "$RUNNER_TEMP/floor-base.json"
+          node scripts/check-scorecard.mjs --result tests/fixtures/scorecard-recorded.json
+
+  diagrams:
+    name: Diagram render
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+            registry.npmjs.org:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -137,8 +170,9 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: node scripts/check-workflows.mjs
-      - run: node scripts/check-pinned-actions.mjs
+      - run: node scripts/check-architecture.mjs
+      - run: npm ci --prefix .github/mermaid-tools --ignore-scripts --no-audit --no-fund
+      - run: node scripts/render-diagrams.mjs
 
   links:
     name: Internal links and typos
@@ -149,7 +183,13 @@ jobs:
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+            objects.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -170,14 +210,17 @@ jobs:
     permissions:
       contents: read
     name: CI gate
-    needs: [tests, offline-install, reproducible-build, links, pack]
+    needs: [tests, offline-install, reproducible-build, diagrams, links, pack]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
       - name: Require every Linux and Windows test, offline and reproducible job to pass
         env:
           TESTS: ${{ needs.tests.result }}
@@ -185,7 +228,8 @@ jobs:
           REPRODUCIBLE: ${{ needs.reproducible-build.result }}
           PACK: ${{ needs.pack.result }}
           LINKS: ${{ needs.links.result }}
-        run: test "$TESTS" = "success" && test "$OFFLINE" = "success" && test "$REPRODUCIBLE" = "success" && test "$PACK" = "success" && test "$LINKS" = "success"
+          DIAGRAMS: ${{ needs.diagrams.result }}
+        run: test "$TESTS" = "success" && test "$OFFLINE" = "success" && test "$REPRODUCIBLE" = "success" && test "$PACK" = "success" && test "$LINKS" = "success" && test "$DIAGRAMS" = "success"
 
   redmain:
     name: Red main safety net
@@ -203,7 +247,11 @@ jobs:
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            github.com:443
+            uploads.github.com:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

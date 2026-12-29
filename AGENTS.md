@@ -18,6 +18,11 @@
 - Track work in JIRA project `OSC` only (`https://vatsalshahofficial.atlassian.net`). Do not create, comment, or transition ClickUp tasks. Old ClickUp IDs in history stay as history. Do not paste `steering/` into JIRA.
 - OpenSSF Gold needs a second unrelated contributor and two-person review. On every pull request, request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim OpenSSF Gold. Requesting those two accounts does not by itself prove a second unrelated contributor.
 
+## Scorecard and CI egress
+
+- Keep or improve the OpenSSF Scorecard in every change. Never lower `.github/scorecard-floor.json` or weaken a control in `scripts/check-workflows.mjs`.
+- harden-runner jobs use block mode. Add a new host to that job's `allowed-endpoints` only when the job needs it.
+
 ## Terminal timeout
 
 Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.

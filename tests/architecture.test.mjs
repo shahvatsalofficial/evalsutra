@@ -9,7 +9,7 @@ import { dependencyErrors } from '../scripts/check-architecture.mjs';
 import { toMermaid, parseMermaid, toSvg, chartText, figure } from '../scripts/flowchart.mjs';
 import { diagramFiles, findBrowser } from '../scripts/render-diagrams.mjs';
 
-const PATHS = ['ARCHITECTURE.md', 'data/architecture.json', 'docs/architecture', 'docs/adr', 'packages', 'README.md', 'documents/evalsutra/23-architecture.md', 'documents/evalsutra/html/23-architecture.html', '.github/workflows/diagrams.yml'];
+const PATHS = ['ARCHITECTURE.md', 'data/architecture.json', 'docs/architecture', 'docs/adr', 'packages', 'README.md', 'documents/evalsutra/23-architecture.md', 'documents/evalsutra/html/23-architecture.html', '.github/workflows/ci.yml'];
 
 test('OSC-144 architecture check passes clean and fails on planted faults', () => {
   const clean = runScript('scripts/check-architecture.mjs');

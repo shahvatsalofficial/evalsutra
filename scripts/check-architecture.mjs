@@ -65,7 +65,7 @@ export function dependencyErrors(graph, rules, data) {
 
 export function checkArchitecture(root) {
   const errors = [];
-  const need = ['ARCHITECTURE.md', 'data/architecture.json', RULES, 'packages', 'README.md', 'docs/adr/000-template.md', ...ADRS.map(a => `docs/adr/${a}`), ...DIAGRAMS.map(d => `docs/architecture/${d}.mmd`), 'documents/evalsutra/23-architecture.md', 'documents/evalsutra/html/23-architecture.html', '.github/workflows/diagrams.yml'];
+  const need = ['ARCHITECTURE.md', 'data/architecture.json', RULES, 'packages', 'README.md', 'docs/adr/000-template.md', ...ADRS.map(a => `docs/adr/${a}`), ...DIAGRAMS.map(d => `docs/architecture/${d}.mmd`), 'documents/evalsutra/23-architecture.md', 'documents/evalsutra/html/23-architecture.html', '.github/workflows/ci.yml'];
   for (const f of need) if (!existsSync(join(root, f))) errors.push(`missing ${f}`);
   if (errors.length) return errors;
   const data = readJsonFile(root, 'data/architecture.json');
@@ -100,7 +100,7 @@ export function checkArchitecture(root) {
   for (const a of ADRS) if (!html.includes(`docs/adr/${a}"`)) errors.push(`architecture page missing link to ${a}`);
   if (!html.includes('nothing unless the user opts in')) errors.push('architecture page missing trust statement');
   if (!readText(root, 'README.md').includes('evalsutra/architecture/')) errors.push('README missing architecture page link');
-  if (!readText(root, '.github/workflows/diagrams.yml').includes('scripts/render-diagrams.mjs')) errors.push('diagrams.yml missing mermaid-cli render');
+  if (!readText(root, '.github/workflows/ci.yml').includes('scripts/render-diagrams.mjs')) errors.push('ci.yml missing mermaid-cli render');
 
   if (!errors.length) for (const s of staleOutputs(root, buildArchitecture(root))) errors.push(`stale ${s}`);
   return errors;

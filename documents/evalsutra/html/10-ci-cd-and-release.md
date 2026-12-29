@@ -16,14 +16,14 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
 | `report-only.yml` | weekly, manual | Live GitHub settings, Scorecard floor, security.txt, Lighthouse phone scores and external links; opens one issue and never fails a pull request | no |
-| `diagrams.yml` | push to main, pull request | architecture rules and a mermaid-cli render of every diagram | no |
-| `ci.yml` pack | push to main, pull request | checks that every security and quality control is still in place and every action is pinned | yes, through `CI gate` |
+| `ci.yml` diagrams | push to main, pull request | architecture rules and a mermaid-cli render of every diagram | yes, through `CI gate` |
+| `ci.yml` pack | push to main, pull request | checks that every security and quality control is still in place, every action is pinned, and the Scorecard floor was not lowered | yes, through `CI gate` |
 | `ci.yml` links | push to main, pull request | offline lychee check of internal links and a typo check of README and docs | yes, through `CI gate` |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site and sends a report-only IndexNow ping | no |
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | CI gate check; tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
 | `safety-net.yml` | daily, manual | catch-up dispatch, scheduled red-main check, post-publish install check | no |
-| `refresh-data.yml` | weekly, monthly, manual | refreshes public data files and opens a pull request | no |
+| `refresh-data.yml` | weekly, monthly, manual | refreshes public data files, raises the Scorecard floor after a better score, and opens a pull request | no |
 | `ci.yml` red-main job | after CI gate on main | one red-main issue, bot-only revert pull request | no |
 
 ## How this repo is kept safe
@@ -34,8 +34,10 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 
 - Every change runs tests on Windows and Linux before it can merge.
 - CodeQL, a secret scan, dependency review and an OSV scan look for security problems.
-- Every action is pinned to a commit, every job has its own permissions and a time limit, and Linux jobs record their network use with harden-runner.
-- OpenSSF Scorecard runs weekly. The target is 8 or more.
+- Every action is pinned to a commit, and every job has its own permissions and a time limit.
+- Ubuntu-only jobs use harden-runner in block mode, so each job reaches only the hosts on its allow-list. The Scorecard workflow, the Alpine container job and the mixed Windows and Linux jobs are the exceptions.
+- OpenSSF Scorecard runs weekly. The target is 8 or more. CI rejects a change that lowers the recorded floor, and a weekly job raises the floor after a better score.
+- Every architecture diagram must render before a change can merge.
 - Releases ship an SBOM, signed checksums and provenance.
 - Internal links and spelling in the docs are checked on every change. External links and Lighthouse scores are reported weekly and never block a merge.
 - `scripts/check-workflows.mjs` fails the CI gate if any of these controls is removed.
@@ -80,7 +82,7 @@ npm audit signatures
 
 ## npm publish (maintainer action)
 
-Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, `evalsutra@0.8.0`, `evalsutra@0.8.1`, `evalsutra@0.9.0`, and `evalsutra@0.9.1` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, `evalsutra@0.8.0`, `evalsutra@0.8.1`, `evalsutra@0.9.0`, `evalsutra@0.9.1`, and `evalsutra@0.10.0` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
 
 ```bash
 npm test && node packages/cli/evalsutra.mjs audit   # must be green
@@ -97,4 +99,4 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, and `0.9.1` with provenance. Best Practices passing badge earned as project 18885. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, `0.9.1`, and `0.10.0` with provenance. harden-runner block mode, a required diagram render, and a Scorecard floor that only rises are in place. Best Practices passing badge earned as project 18885. Gold is not claimed.

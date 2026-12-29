@@ -1,7 +1,7 @@
 # Feature status (v0.10.0)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 263 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 266 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -42,7 +42,8 @@ Verified locally on Windows 11, Node 24 (`npm test`: 263 tests, 2 skipped symlin
 | OpenSSF Best Practices badge | Passing (100 percent on 2026-12-28). Gold not claimed | `.github/bestpractices-status.json`, https://www.bestpractices.dev/projects/18885 |
 | First-party JavaScript lint | Implemented | `scripts/check-lint.mjs`, `tests/lint.test.mjs` |
 | Windows CI / macOS CI | Configured; see GitHub Actions for real results | |
-| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, and `0.9.1` with provenance | GitHub Actions runs on those release tags |
+| Scorecard floor that only rises, harden-runner block mode, required diagram render | Implemented | `tests/workflows.test.mjs`, `tests/scorecard-ratchet.test.mjs` |
+| npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, `0.9.1`, and `0.10.0` with provenance | GitHub Actions runs on those release tags |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.
 

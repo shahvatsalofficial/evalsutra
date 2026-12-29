@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Record that `publish.yml` published `evalsutra@0.10.0` with provenance.
+- Raise the OpenSSF Scorecard floor to 7.3. CI rejects a change that lowers the floor, and a weekly `refresh-data.yml` job raises it after a better public score. Gold is not claimed.
+- Switch every harden-runner job to block mode with an allow-list of hosts. `scripts/check-workflows.mjs` enforces it.
+- Move the diagram render into `ci.yml` so `CI gate` requires it before a merge.
+
 ## 0.10.0 (2026-12-29)
 
 - Fixed: `evalsutra scan --history` failed on large repositories. It now reads the history in slices.

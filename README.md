@@ -226,7 +226,7 @@ Diagrams, file locations and decision records: [ARCHITECTURE.md](ARCHITECTURE.md
 
 ## How this repo protects itself
 
-Every pull request runs tests on Windows and Linux, CodeQL, secret scanning, dependency review, an OSV scan, actionlint, zizmor, a visual check, a coverage floor, and link and typo checks on the docs. Actions are pinned by commit. OpenSSF Scorecard runs weekly and uploads SARIF. Release files get an SBOM, checksums, a Sigstore signature and a provenance attestation. The map is [docs/ci.md](docs/ci.md).
+Every pull request runs tests on Windows and Linux, CodeQL, secret scanning, dependency review, an OSV scan, actionlint, zizmor, a visual check, a coverage floor, link and typo checks on the docs, and a render of every diagram. Actions are pinned by commit. Ubuntu-only jobs reach only the network hosts on their allow-list. OpenSSF Scorecard runs weekly and uploads SARIF. Its recorded floor only rises. Release files get an SBOM, checksums, a Sigstore signature and a provenance attestation. The map is [docs/ci.md](docs/ci.md).
 
 <!-- generated:flows-and-gaps -->
 ## Flows and known gaps
