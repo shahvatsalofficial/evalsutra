@@ -1,0 +1,9 @@
+How it works
+
+EvalSutra checks your flags, scans the inputs for secrets, grades each rule, computes the gate and writes redacted reports.
+
+1. Check flags leads to Scan inputs for secrets
+2. Scan inputs for secrets leads to Grade rules and compute gate
+3. Grade rules and compute gate leads to Render report formats
+4. Render report formats leads to Redact secrets
+5. Redact secrets leads to Write files atomically

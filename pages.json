@@ -31,6 +31,7 @@
         "21-playground",
         "14-real-world-scenarios",
         "15-how-it-works",
+        "27-flows-and-gaps",
         "01-executive-summary"
       ]
     },
@@ -95,6 +96,11 @@
     {
       "id": "15-how-it-works",
       "file": "15-how-it-works.html",
+      "nav": true
+    },
+    {
+      "id": "27-flows-and-gaps",
+      "file": "27-flows-and-gaps.html",
       "nav": true
     },
     {

@@ -1,7 +1,7 @@
 # Feature status (v0.9.1)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 257 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 263 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -30,6 +30,8 @@ Verified locally on Windows 11, Node 24 (`npm test`: 257 tests, 2 skipped symlin
 | Hands-off safety net: publish gate, catch-up, red main, post-publish check, manual path | Implemented | `tests/safety-net.test.mjs`, `scripts/check-safety-net.mjs` |
 | Launch kit, share cards, demo GIF, growth page, opt-in badge | Implemented | `tests/launch.test.mjs`, `scripts/check-launch.mjs` |
 | Generated llms files, Markdown mirrors, facts block, AI crawler rules, visibility score | Implemented. MCP Registry entry is prepared and not yet published | `tests/aieo.test.mjs`, `scripts/check-aieo.mjs` |
+| SEO share cards and sitemap, generated architecture diagrams, sourced comparison, quality workflow pack | Implemented | `tests/seo.test.mjs`, `tests/architecture.test.mjs`, `tests/compare.test.mjs`, `tests/workflows.test.mjs` |
+| Website data pack: gaps, five flows, scenarios, site index | Implemented | `tests/flows.test.mjs`, `scripts/check-flows.mjs` |
 | Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark | Implemented | `check-brand`, brand-081 tests |
 | Offline kit, per-file manifest, `verify-install` exit 0/1 | Implemented | `tests/offline-release.test.mjs`, `scripts/offline-verify.mjs` |
 | Byte-identical tarball from two clean copies | Implemented (same OS and Node; cross-OS not claimed) | `scripts/reproducible-pack.mjs` |
@@ -43,3 +45,10 @@ Verified locally on Windows 11, Node 24 (`npm test`: 257 tests, 2 skipped symlin
 | npm trusted publishing | Implemented. `publish.yml` published `evalsutra@0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, and `0.9.1` with provenance | GitHub Actions runs on those release tags |
 
 `GO_CANDIDATE` is a recommendation on recorded evidence, not deployment approval. No target agent is run by EvalSutra.
+
+## Limits
+
+- Skill discovery inside a live IDE has not been verified.
+- EvalSutra ships no single-file executable and needs Node.js.
+- There is no separate public demo repository that shows a blocked pull request.
+- Trace analysis uses fixed heuristics and can miss or over-report problems.

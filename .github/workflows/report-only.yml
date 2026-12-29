@@ -78,6 +78,7 @@ jobs:
           node scripts/check-discoverability.mjs --live | tee "$RUNNER_TEMP/discover.txt"
           node scripts/check-scorecard.mjs --live | tee -a "$RUNNER_TEMP/discover.txt" || echo "scorecard: reported above"
           node scripts/check-security-programme.mjs --live | tee -a "$RUNNER_TEMP/discover.txt"
+          node scripts/check-flows.mjs --live | tee -a "$RUNNER_TEMP/discover.txt"
           printf '%s\n' "${LIGHTHOUSE:-lighthouse: NOT_RUN}" | tee -a "$RUNNER_TEMP/discover.txt"
       - name: Open or update one report issue
         env:

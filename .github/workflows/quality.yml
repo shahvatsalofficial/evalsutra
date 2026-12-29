@@ -51,6 +51,8 @@ jobs:
       - run: node scripts/check-aeo.mjs
       - run: node scripts/check-architecture.mjs
       - run: node scripts/check-compare.mjs
+      - run: node scripts/build-flows.mjs --check
+      - run: node scripts/check-flows.mjs
       - run: node scripts/check-safety-net.mjs
       - run: node scripts/build-launch.mjs --check
       - run: node scripts/check-launch.mjs

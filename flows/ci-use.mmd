@@ -1,0 +1,16 @@
+flowchart TB
+  pr["A pull request changes the agent"]
+  record["Your pipeline runs the agent and records observations"]
+  validate["evalsutra validate --suite evals/suite.json"]
+  run["evalsutra run --suite evals/suite.json --observations out/observations.json --out out/eval"]
+  gate["evalsutra gate --report out/eval/report.json --policy evals/policy.json"]
+  ok["Exit code 0: the job passes"]
+  block["Exit code 2, 3 or 4: the job fails and blocks the merge"]
+  upload["Upload out/eval so reviewers see the failing case"]
+  pr --> record
+  record --> validate
+  validate --> run
+  run --> gate
+  gate --> ok
+  gate --> block
+  block --> upload

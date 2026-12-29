@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { REPO_ROOT, isMain } from './gen-lib.mjs';
 
-export const DIRS = ['docs/architecture'];
+export const DIRS = ['docs/architecture', 'flows'];
 
 export function diagramFiles(root) {
   return DIRS.flatMap(d => (existsSync(join(root, d)) ? readdirSync(join(root, d)).filter(n => n.endsWith('.mmd')).sort().map(n => `${d}/${n}`) : []));

@@ -1,0 +1,14 @@
+Setup and what to do when a step fails
+
+Install Node.js, check the environment, try the demo, create a starter suite, validate it and run it.
+
+1. Install Node.js 22 or newer leads to Run evalsutra doctor
+2. Install Node.js 22 or newer optionally leads to If it fails: upgrade Node.js
+3. Run evalsutra doctor leads to Run evalsutra demo
+4. Run evalsutra doctor optionally leads to If it fails: run evalsutra verify-install
+5. Run evalsutra demo leads to Run evalsutra init --dir evals
+6. Run evalsutra demo optionally leads to If it fails: read the error and run evalsutra audit
+7. Run evalsutra init --dir evals leads to Run evalsutra validate --suite evals/suite.json
+8. Run evalsutra init --dir evals optionally leads to If it fails: pick an empty folder
+9. Run evalsutra validate --suite evals/suite.json leads to Run evalsutra run --suite evals/suite.json --observations evals/observations.json
+10. Run evalsutra validate --suite evals/suite.json optionally leads to If it fails: fix the listed schema errors

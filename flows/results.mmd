@@ -1,0 +1,22 @@
+flowchart TB
+  result["Read the result of evalsutra run"]
+  c0["Exit code 0: GO_CANDIDATE"]
+  n0["Next: review it as a recommendation, not deployment approval"]
+  c1["Exit code 1: usage or runtime error"]
+  n1["Next: check the flags with --help or run evalsutra doctor"]
+  c2["Exit code 2: NO_GO or FAIL"]
+  n2["Next: fix the failing case and run again"]
+  c3["Exit code 3: REVIEW or INCONCLUSIVE"]
+  n3["Next: run evalsutra explain and record the missing evidence"]
+  c4["Exit code 4: invalid evidence"]
+  n4["Next: run evalsutra validate or evalsutra verify-report"]
+  result --> c0
+  c0 --> n0
+  result --> c1
+  c1 --> n1
+  result --> c2
+  c2 --> n2
+  result --> c3
+  c3 --> n3
+  result --> c4
+  c4 --> n4

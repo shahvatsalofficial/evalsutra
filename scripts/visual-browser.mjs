@@ -175,6 +175,31 @@ try {
       await page.close();
     }
   }
+  for (const theme of ['light', 'dark']) {
+    for (const width of [390, 1440]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme });
+      await page.addInitScript(t => { try { localStorage.setItem('es-theme', t); } catch { /* blocked */ } }, theme);
+      await page.goto(`http://127.0.0.1:${port}/html/27-flows-and-gaps.html`, { waitUntil: 'load' });
+      await page.evaluate(t => document.documentElement.setAttribute('data-theme', t), theme);
+      const measureFlows = () => ({
+        figures: [...document.querySelectorAll('figure.flow svg.flow-svg')].filter(s => s.getBoundingClientRect().width > 0).length,
+        overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+        gaps: document.querySelectorAll('main a[href*="/evalsutra/issues/"]').length
+      });
+      const judgeFlows = m => [m.figures !== 5 && 'expected 5 flows', m.overflow && 'sideways overflow', m.gaps < 1 && 'no gap issues'].filter(Boolean);
+      errors.push(...judgeFlows(await page.evaluate(measureFlows)).map(e => `flows page ${theme} ${width}: ${e}`));
+      await page.screenshot({ path: join(OUT, `flows-${theme}-${width}.png`), fullPage: true });
+      if (axeSrc) {
+        await page.addScriptTag({ content: axeSrc });
+        const result = await page.evaluate(async () => window.axe.run());
+        const bad = (result.violations || []).filter(v => v.impact === 'serious' || v.impact === 'critical');
+        if (bad.length) errors.push(`flows page ${theme} ${width}: axe ${bad.map(v => v.id).join(',')}`);
+      }
+      await page.evaluate(() => { for (const f of document.querySelectorAll('figure.flow')) f.remove(); });
+      if (!judgeFlows(await page.evaluate(measureFlows)).length) errors.push(`flows page ${theme} ${width}: planted defect not detected`);
+      await page.close();
+    }
+  }
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 844 } });
     await page.goto(`http://127.0.0.1:${port}/html/18-compare.html`, { waitUntil: 'load' });

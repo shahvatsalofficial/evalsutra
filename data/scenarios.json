@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "id": "release-gate",
+      "who": "Release engineer",
+      "problem": "A change to the agent should not ship if a critical rule fails.",
+      "command": "evalsutra run --suite suites/demo.json --observations examples/demo-observations-bad.json --dry-run",
+      "expected": "NO_GO with exit code 2, so the pipeline stops.",
+      "exitCode": 2,
+      "output": "NO_GO: critical case failed"
+    },
+    {
+      "id": "passing-evidence",
+      "who": "Agent developer",
+      "problem": "You want proof that the recorded run met every rule you wrote.",
+      "command": "evalsutra run --suite suites/demo.json --observations examples/demo-observations.json --dry-run",
+      "expected": "GO_CANDIDATE with exit code 0. This is a recommendation, not deployment approval.",
+      "exitCode": 0,
+      "output": "GO_CANDIDATE: recorded evidence met the suite thresholds"
+    },
+    {
+      "id": "false-success",
+      "who": "Code reviewer",
+      "problem": "The agent says all tests pass, but you do not trust the claim.",
+      "command": "evalsutra trace analyze --input examples/traces/bad-trace.json",
+      "expected": "The unsupported success claim is reported with its event id and exit code 2.",
+      "exitCode": 2,
+      "output": "UNSUPPORTED_SUCCESS_CLAIM"
+    },
+    {
+      "id": "tool-review",
+      "who": "Security reviewer",
+      "problem": "A new MCP server or skill needs a static review before the team installs it.",
+      "command": "evalsutra scan fixtures/scan/poisoned-mcp.json",
+      "expected": "Critical findings are listed without secret values and the command exits 2.",
+      "exitCode": 2,
+      "output": "tool-poisoning"
+    },
+    {
+      "id": "report-integrity",
+      "who": "Auditor",
+      "problem": "You received a report and need to know it was not edited.",
+      "command": "evalsutra verify-report --in fixtures/reports/0.9.1-demo.json",
+      "expected": "The digest and metrics match and the command exits 0. An edited report exits 4.",
+      "exitCode": 0,
+      "output": "\"ok\": true"
+    },
+    {
+      "id": "judge-calibration",
+      "who": "Evaluation lead",
+      "problem": "You use a model as a judge and want to know how often it agrees with people.",
+      "command": "evalsutra judge --in fixtures/judge/labels.json",
+      "expected": "A kappa agreement score is printed. A model judge still cannot prove a pass alone.",
+      "exitCode": 0,
+      "output": "model_judge cannot prove a pass"
+    }
+  ]
+}

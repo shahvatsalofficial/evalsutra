@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "flows": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "description": "EvalSutra checks your flags, scans the inputs for secrets, grades each rule, computes the gate and writes redacted reports.",
+      "source": "docs/architecture/data-flow.mmd"
+    },
+    {
+      "id": "architecture",
+      "title": "What runs offline and what leaves the machine",
+      "description": "Default replay runs on your machine. Only the opt-in commands use the network or start a process.",
+      "source": "docs/architecture/trust.mmd"
+    },
+    {
+      "id": "setup",
+      "title": "Setup and what to do when a step fails",
+      "description": "Install Node.js, check the environment, try the demo, create a starter suite, validate it and run it.",
+      "source": "flows/setup.mmd"
+    },
+    {
+      "id": "ci-use",
+      "title": "Use in CI and what blocks a merge",
+      "description": "Your pipeline records observations, EvalSutra grades them, and any exit code other than 0 fails the job.",
+      "source": "flows/ci-use.mmd"
+    },
+    {
+      "id": "results",
+      "title": "Results, exit codes and next steps",
+      "description": "Each exit code has one meaning and one next step.",
+      "source": "flows/results.mmd"
+    }
+  ]
+}

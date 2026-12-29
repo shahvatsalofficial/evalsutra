@@ -1,0 +1,11 @@
+Use in CI and what blocks a merge
+
+Your pipeline records observations, EvalSutra grades them, and any exit code other than 0 fails the job.
+
+1. A pull request changes the agent leads to Your pipeline runs the agent and records observations
+2. Your pipeline runs the agent and records observations leads to evalsutra validate --suite evals/suite.json
+3. evalsutra validate --suite evals/suite.json leads to evalsutra run --suite evals/suite.json --observations out/observations.json --out out/eval
+4. evalsutra run --suite evals/suite.json --observations out/observations.json --out out/eval leads to evalsutra gate --report out/eval/report.json --policy evals/policy.json
+5. evalsutra gate --report out/eval/report.json --policy evals/policy.json leads to Exit code 0: the job passes
+6. evalsutra gate --report out/eval/report.json --policy evals/policy.json leads to Exit code 2, 3 or 4: the job fails and blocks the merge
+7. Exit code 2, 3 or 4: the job fails and blocks the merge leads to Upload out/eval so reviewers see the failing case
