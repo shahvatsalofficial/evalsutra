@@ -6,17 +6,17 @@
 
 > Offline, keyless evaluation of recorded AI agent runs. Apache-2.0, created by Vatsal Shah.
 
-EvalSutra AI 0.9.1, released 2026-12-28. EvalSutra grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
+EvalSutra AI 0.10.0, released 2026-12-29. EvalSutra grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.
 
 ## Facts
 
 - What: Offline, keyless evaluation of recorded AI agent runs
 - Who: Developers, QA, security reviewers and auditors
 - Licence: Apache-2.0
-- Version: 0.9.1
+- Version: 0.10.0
 - Offline: Yes on the default path; network use is opt-in
-- Last release: 2026-12-28
-- Grader check: 104 of 104 synthetic known-answer cases correct, 0 false passes (2026-12-28)
+- Last release: 2026-12-29
+- Grader check: 104 of 104 synthetic known-answer cases correct, 0 false passes (2026-12-29)
 
 ## Offline install
 From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `evalsutra verify-install` checks installed files with no network (exit 0 or 1).
@@ -158,7 +158,7 @@ Teams ship AI agents and judge them by reading the agent's own words. An agent t
 
 ## Current maturity
 
-Version 0.9.1 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore signing of reports, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
+Version 0.10.0 is an early release (0.x). The evaluator, reports, installer, trace analysis, repro capsule, self-audit, scan, intel, sandbox doctor, and opt-in command runner are implemented and tested. A hosted server, a dashboard, Sigstore signing of reports, and live IDE skill discovery are **planned** or unverified. See [Roadmap and status](13-roadmap-and-status.md).
 
 ## Who should read what
 
@@ -814,7 +814,7 @@ EvalSutra ships 18 specialist **skills**. A skill is a `SKILL.md` file (YAML `na
 
 Generated from `.agents/skills/*/SKILL.md`.
 
-| Skill | Purpose | CLI support in v0.9.1 |
+| Skill | Purpose | CLI support in v0.10.0 |
 |---|---|---|
 | `evalsutra-arena` | Compare agents on matched tasks with adequate samples and transparent trade-offs. | see technical reference |
 | `evalsutra-audit` | Inspect grader logic, evidence authenticity, repeatability, score validity and risk of gaming. | see technical reference |
@@ -1350,7 +1350,7 @@ Small commits, imperative subject. Maintainer review is required before release.
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.9.1)
+## Status matrix (v0.10.0)
 
 | Capability | Status |
 |---|---|
@@ -1387,7 +1387,8 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 4. **0.8.1**: shipped. Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark. Live-host skill discovery and Sigstore stay unclaimed.
 5. **0.9.0**: shipped. Offline kit, Sigstore-signed release `SHA256SUMS`, `verify-install` file manifest, security programme. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
 6. **0.9.1**: Best Practices project 18885 registered; first-party linter. Passing badge earned 2026-12-28. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
-7. **1.0**: only when live-host compatibility is tested and the report schema is stable.
+7. **0.10.0**: shipped. Generated reference pages, benchmarks, safety net, launch kit, AI search files, SEO, architecture diagrams, sourced comparison, quality workflow pack, and the website data pack. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
+8. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
 
@@ -1877,7 +1878,7 @@ npx evalsutra migrate --in old.json
 npx evalsutra doctor --upgrade
 ```
 
-Golden demo reports for every released version from 0.3.0 through 0.9.1 live in `fixtures/reports/` and must verify.
+Golden demo reports for every released version from 0.3.0 through 0.10.0 live in `fixtures/reports/` and must verify.
 
 
 # Playground
@@ -2099,10 +2100,16 @@ Source: [ARCHITECTURE.md](https://github.com/shahvatsalofficial/evalsutra/blob/m
 
 # Changelog
 
-This page is generated from `CHANGELOG.md`. Current package version: **0.9.1**.
+This page is generated from `CHANGELOG.md`. Current package version: **0.10.0**.
 
 ## Unreleased
 
+## 0.10.0 (2026-12-29)
+
+- Fixed: `evalsutra scan --history` failed on large repositories. It now reads the history in slices.
+- Fixed: the Pages content security policy blocked the web manifest. The home page heading order is corrected.
+- Refresh `examples/output/report.json` so the shipped sample report passes `evalsutra verify-report`.
+- Let `scripts/build-evidence.mjs` run tests in batches with `--batch i/n` and `--from-batches`.
 - Add a website data pack: `data/gaps.json` with quoted sources and issue links, five flows in `flows/` as SVG and numbered text, `data/scenarios.json` with runnable use cases, and `data/site/index.json`. README and a new flows and gaps page show the same content.
 - Complete the quality pack: job-level permissions, timeouts and concurrency on every workflow, a high-severity dependency review with a licence allow-list, an offline lychee link check, a typo check, and a plain-language "How this repo protects itself" section.
 - Rebuild the comparison from dated, sourced facts in `data/compare.json`: benchmark result, licence, package size, offline use, last release, supported OS and features. The compare page adds a phone summary, JSON and CSV downloads and a reproduce box. A monthly workflow refreshes the facts and starts CI on its pull request.
@@ -2263,8 +2270,8 @@ These numbers come only from `benchmarks/results.json`. They are not typed by ha
 
 | Field | Value |
 |---|---|
-| Version | 0.9.1 |
-| Date | 2026-12-28 |
+| Version | 0.10.0 |
+| Date | 2026-12-29 |
 | Seed | 1 |
 | Cases | 104 |
 | Correct | 104 |
@@ -2307,7 +2314,7 @@ Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm AP
 
 One card for the release and one for each report type. Each shows 104 of 104 known-answer cases from `benchmarks/results.json`.
 
-- [Release 0.9.1 card](assets/cards/release.svg)
+- [Release 0.10.0 card](assets/cards/release.svg)
 - [JSON report card](assets/cards/json.svg)
 - [Markdown report card](assets/cards/markdown.svg)
 - [HTML report card](assets/cards/html.svg)

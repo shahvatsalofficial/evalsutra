@@ -25,9 +25,9 @@
 | What | Offline, keyless evaluation of recorded AI agent runs |
 | Who | Developers, QA, security reviewers and auditors |
 | Licence | Apache-2.0 |
-| Version | 0.9.1 |
+| Version | 0.10.0 |
 | Offline | Yes on the default path; network use is opt-in |
-| Last release | 2026-12-28 |
+| Last release | 2026-12-29 |
 
 Offline, keyless evaluation of recorded AI agent runs with honest release gates.
 <!-- /generated:facts -->
@@ -472,7 +472,7 @@ Host files cannot move into one `agents/` folder: Cursor, Claude, Gemini, Codex,
 
 ## Status
 
-**Implemented and tested (v0.9.1):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
+**Implemented and tested (v0.10.0):** offline evaluator, 32 assertion types, statuses and gates, comparison, trace analysis, reports, repro capsule, installer, 18 skills, self-audit, JSON Schema files, signed intel bundle, `scan`/`deps`/`expose`, sandbox doctor, security pack, leak playbooks, opt-in command runner, importers, SARIF/OTLP exporters, reliability metrics, policy v2, GitHub Action, Ed25519 signatures, baselines, judge calibration, cost budgets, public API, read-only MCP server, review labels, scenario templates, documentation set.
 
 **How this repo is kept safe:** `main` accepts pull requests only. Live required checks include CI gate, package smoke, workflow lint, secret scan, dependency review, CodeQL, visual contract, coverage floor, mutation score, and Alpine Node 22. This release also runs OSV scan and PR title lint; ruleset-as-code lists those as required and they are applied to live `main` after merge. Force push and deletion are blocked. Dependabot opens weekly grouped updates. Auto-merge is allowed only for safe Dependabot patch and minor updates after those checks pass. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. Publish runs only after CI gate is green for that commit. If main turns red, one issue opens; a bot merge can get a revert pull request; a human commit is never reverted by script. `docs/maintaining.md` is the manual path. OSV-Scanner skips `fixtures/` because those lockfiles are planted test data.
 

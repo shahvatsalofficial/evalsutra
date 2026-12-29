@@ -10,6 +10,6 @@
 <text x="80" y="470" font-size="64" font-weight="700" fill="#F5B028">104/104</text><text x="80" y="510" font-size="24" fill="#FDF9EF">known-answer cases right</text>
 <text x="520" y="470" font-size="64" font-weight="700" fill="#F5B028">0</text><text x="520" y="510" font-size="24" fill="#FDF9EF">false passes</text>
 <text x="800" y="470" font-size="64" font-weight="700" fill="#F5B028">0</text><text x="800" y="510" font-size="24" fill="#FDF9EF">false fails</text>
-<text x="80" y="585" font-size="22" fill="#BFB296">Source: benchmarks/results.json, 2026-12-28. Synthetic cases.</text>
+<text x="80" y="585" font-size="22" fill="#BFB296">Source: benchmarks/results.json, 2026-12-29. Synthetic cases.</text>
 </g>
 </svg>

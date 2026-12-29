@@ -2,7 +2,7 @@
 
 Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothing marked planned should be described to users as available.
 
-## Status matrix (v0.9.1)
+## Status matrix (v0.10.0)
 
 | Capability | Status |
 |---|---|
@@ -39,7 +39,8 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 4. **0.8.1**: shipped. Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark. Live-host skill discovery and Sigstore stay unclaimed.
 5. **0.9.0**: shipped. Offline kit, Sigstore-signed release `SHA256SUMS`, `verify-install` file manifest, security programme. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
 6. **0.9.1**: Best Practices project 18885 registered; first-party linter. Passing badge earned 2026-12-28. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
-7. **1.0**: only when live-host compatibility is tested and the report schema is stable.
+7. **0.10.0**: shipped. Generated reference pages, benchmarks, safety net, launch kit, AI search files, SEO, architecture diagrams, sourced comparison, quality workflow pack, and the website data pack. Live-host skill discovery stays unclaimed. OpenSSF Gold is not claimed.
+8. **1.0**: only when live-host compatibility is tested and the report schema is stable.
 
 ## Decisions deferred
 

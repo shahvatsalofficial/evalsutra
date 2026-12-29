@@ -16,7 +16,7 @@ Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm AP
 
 One card for the release and one for each report type. Each shows 104 of 104 known-answer cases from `benchmarks/results.json`.
 
-- [Release 0.9.1 card](assets/cards/release.svg)
+- [Release 0.10.0 card](assets/cards/release.svg)
 - [JSON report card](assets/cards/json.svg)
 - [Markdown report card](assets/cards/markdown.svg)
 - [HTML report card](assets/cards/html.svg)

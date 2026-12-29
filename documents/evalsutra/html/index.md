@@ -7,9 +7,9 @@ EvalSutra grades recorded agent observations with deterministic assertions, trea
 | What | Offline, keyless evaluation of recorded AI agent runs |
 | Who | Developers, QA, security reviewers and auditors |
 | Licence | Apache-2.0 |
-| Version | 0.9.1 |
+| Version | 0.10.0 |
 | Offline | Yes on the default path; network use is opt-in |
-| Last release | 2026-12-28 |
+| Last release | 2026-12-29 |
 
 ## Quick start
 

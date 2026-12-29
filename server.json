@@ -7,12 +7,12 @@
     "source": "github"
   },
   "websiteUrl": "https://shahvatsalofficial.github.io/evalsutra/",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "evalsutra",
-      "version": "0.9.1",
+      "version": "0.10.0",
       "transport": {
         "type": "stdio"
       },

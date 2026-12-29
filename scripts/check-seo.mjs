@@ -89,6 +89,8 @@ export function checkSeo(root) {
     if (h1 !== 1) errors.push(`${name}: h1 count ${h1}`);
     if (/<img\b(?![^>]*\balt=)/i.test(html)) errors.push(`${name}: image missing alt`);
     if (/noindex/i.test(html)) errors.push(`${name}: noindex on a real page`);
+    const csp = meta(html, 'http-equiv', 'Content-Security-Policy');
+    if (csp && html.includes('rel="manifest"') && !csp.includes("manifest-src 'self'")) errors.push(`${name}: CSP blocks the web manifest`);
 
     const card = `${seo.site}html/assets/cards/${cardName(name)}`;
     for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) if (!meta(html, 'property', p)) errors.push(`${name}: missing ${p}`);

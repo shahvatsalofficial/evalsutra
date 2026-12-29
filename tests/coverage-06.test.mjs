@@ -161,8 +161,19 @@ test('0.6 sign CLI, sandbox verdicts, policy branches, git history, runner conse
   const review = applyPolicy({ ...report, releaseGate: 'REVIEW', metrics: { ...report.metrics, coverage: 1, inconclusive: 0 } }, {});
   assert.equal(review.decision === 'REVIEW' || review.decision === 'GO_CANDIDATE' || review.decision === 'NO_GO', true);
 
-  const hist = scanHistory(root);
-  assert.equal(Array.isArray(hist), true);
+  const repo = mkdtempSync(join(tmpdir(), 'es-hist-'));
+  const git = (...a) => spawnSync('git', ['-c', 'safe.directory=*', '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', '-C', repo, ...a], { encoding: 'utf8' });
+  git('init', '-q');
+  const value = ['A1b2C3d4', 'E5f6G7h8', 'I9j0'].join('');
+  for (let i = 0; i < 6; i++) {
+    writeFileSync(join(repo, 'f.txt'), `${i === 0 ? `api_key = "${value}"\n` : ''}${'x'.repeat(2000)}${i}\n`);
+    git('add', 'f.txt');
+    git('commit', '-q', '-m', `c${i}`);
+  }
+  const hist = scanHistory(repo, { rules: [] });
+  assert.ok(hist.length >= 1);
+  assert.deepEqual(scanHistory(repo, { rules: [], maxBuffer: 12000 }), hist);
+  assert.throws(() => scanHistory(repo, { rules: [], maxBuffer: 100 }), /ENOBUFS/);
   assert.throws(() => scanHistory(join(tmpdir(), 'no-git-here-' + Date.now())), /git/);
 
   assert.throws(() => runCommand({ command: 'node', consent: false }), /consent/);
