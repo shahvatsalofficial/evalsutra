@@ -169,7 +169,9 @@ test('security programme: live report is report-only text built from the injecte
   assert.match(clean.join('\n'), /not registered/);
   const bad = await liveReport({ now: new Date('2027-12-10T00:00:00Z'), fetchImpl: replies({ 'https://shahvatsalofficial.github.io/': [200, txt], 'https://www.bestpractices.dev/': [200, '[{"id":7}]'] }) });
   assert.match(bad.join('\n'), /expires within 30 days/);
-  assert.match(bad.join('\n'), /registered as 7/);
+  assert.match(bad.join('\n'), /registered as 7; update/);
+  const known = await liveReport({ now, fetchImpl: replies({ 'https://shahvatsalofficial.github.io/': [200, txt], 'https://www.bestpractices.dev/': [200, '[{"id":18885}]'] }) });
+  assert.match(known.join('\n'), /registered as 18885 \(passing\)/);
   const down = await liveReport({ now, fetchImpl: replies({ 'https://shahvatsalofficial.github.io/': [404, ''] }) });
   assert.match(down.join('\n'), /NOT_RUN: security\.txt HTTP 404[\s\S]*NOT_RUN: bestpractices/);
   const lines = [];

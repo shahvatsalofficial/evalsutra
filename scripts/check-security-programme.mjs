@@ -138,7 +138,11 @@ export async function liveReport({ fetchImpl = globalThis.fetch, now = new Date(
   }
   try {
     const projects = JSON.parse(await fetchText(fetchImpl, BEST_PRACTICES_URL));
-    lines.push(projects.length ? `Best Practices: registered as ${Number(projects[0].id)}; update .github/bestpractices-status.json and add the badge` : 'Best Practices: not registered');
+    const id = Number(projects[0]?.id);
+    const recorded = JSON.parse(readFileSync(join(ROOT, '.github/bestpractices-status.json'), 'utf8'));
+    if (!projects.length) lines.push('Best Practices: not registered');
+    else if (recorded.registered && recorded.id === id) lines.push(`Best Practices: registered as ${id} (${recorded.badge_level})`);
+    else lines.push(`Best Practices: registered as ${id}; update .github/bestpractices-status.json and add the badge`);
   } catch (err) {
     lines.push(`NOT_RUN: bestpractices ${err.message}`);
   }

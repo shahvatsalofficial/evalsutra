@@ -38,7 +38,7 @@ jobs:
           curl -fsSLo "$RUNNER_TEMP/lychee.tgz" https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
           echo "1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a  $RUNNER_TEMP/lychee.tgz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/lychee.tgz" -C "$RUNNER_TEMP"
-          timeout 180 "$RUNNER_TEMP/lychee-x86_64-unknown-linux-gnu/lychee" --no-progress --scheme https --max-retries 1 --timeout 15 --accept 200..=299,403,429 README.md 'docs/**/*.md' 'documents/evalsutra/*.md' > "$RUNNER_TEMP/links.txt" 2>&1 || true
+          timeout 180 "$RUNNER_TEMP/lychee-x86_64-unknown-linux-gnu/lychee" --no-progress --scheme https --max-retries 1 --timeout 15 --accept 200..=299,403,429 --exclude '/evalsutra/settings' --exclude '/security/advisories/new' README.md 'docs/**/*.md' 'documents/evalsutra/*.md' > "$RUNNER_TEMP/links.txt" 2>&1 || true
       - id: summary
         name: Summarise scores
         run: |

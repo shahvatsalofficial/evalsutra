@@ -24,6 +24,7 @@ test('OSC-79 SEO check passes clean and fails on each planted fault', () => {
       .replace(/<title>[^<]*<\/title>/, `<title>${'x'.repeat(61)}</title>`)
       .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${'y'.repeat(156)}">`)
       .replace(/<link rel="canonical"[^>]*>/, '')
+      .replace("manifest-src 'self'; ", '')
       .replace(/<meta property="og:image" content="[^"]*">/, '')
       .replace('<main class="prose" id="main">', '<main class="prose" id="main"><h1>Two</h1><img src="a.png"><a href="nope.html">x</a>'));
     edit('documents/evalsutra/html/01-executive-summary.html', t => t.replace('"@type":"BreadcrumbList"', '"@type":"Other"').replace('"description":"Evidence-first', '"description":"Hidden'));
@@ -34,7 +35,7 @@ test('OSC-79 SEO check passes clean and fails on each planted fault', () => {
     remove('.github/workflows/pages.yml');
     const bad = runScript('scripts/check-seo.mjs', [], dir);
     assert.equal(bad.status, 1);
-    for (const want of [/title over 60/, /description over 155/, /canonical should be/, /h1 count 2/, /image missing alt/, /broken internal link nope\.html/, /missing og:image/, /missing BreadcrumbList/, /description is not visible/, /page weight/, /FAQ answer is not visible/, /missing from sitemap\.xml/, /keyword missing from README: quantum bananas/, /missing IndexNow ping/]) {
+    for (const want of [/title over 60/, /description over 155/, /canonical should be/, /h1 count 2/, /image missing alt/, /CSP blocks the web manifest/, /broken internal link nope\.html/, /missing og:image/, /missing BreadcrumbList/, /description is not visible/, /page weight/, /FAQ answer is not visible/, /missing from sitemap\.xml/, /keyword missing from README: quantum bananas/, /missing IndexNow ping/]) {
       assert.match(bad.stderr, want);
     }
   });

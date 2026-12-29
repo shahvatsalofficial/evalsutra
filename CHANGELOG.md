@@ -5,6 +5,7 @@
 ## 0.10.0 (2026-12-29)
 
 - Fixed: `evalsutra scan --history` failed on large repositories. It now reads the history in slices.
+- Fixed: the Pages content security policy blocked the web manifest. The home page heading order is corrected.
 - Refresh `examples/output/report.json` so the shipped sample report passes `evalsutra verify-report`.
 - Let `scripts/build-evidence.mjs` run tests in batches with `--batch i/n` and `--from-batches`.
 - Add a website data pack: `data/gaps.json` with quoted sources and issue links, five flows in `flows/` as SVG and numbered text, `data/scenarios.json` with runnable use cases, and `data/site/index.json`. README and a new flows and gaps page show the same content.
