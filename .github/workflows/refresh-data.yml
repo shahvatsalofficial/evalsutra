@@ -1,0 +1,60 @@
+name: Refresh public data
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+    - cron: '37 5 1 * *'
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which data to refresh
+        type: choice
+        options: [growth, trending]
+        default: growth
+permissions:
+  contents: read
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+jobs:
+  growth:
+    name: Weekly growth numbers
+    if: github.event.schedule == '23 5 * * 1' || inputs.job == 'growth'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/refresh-data.mjs growth --pr
+  trending:
+    name: Monthly trending watchlist
+    if: github.event.schedule == '37 5 1 * *' || inputs.job == 'trending'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node scripts/refresh-data.mjs trending --pr

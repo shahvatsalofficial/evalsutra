@@ -52,6 +52,8 @@
     "check:architecture": "node scripts/check-architecture.mjs",
     "check:compare": "node scripts/check-compare.mjs",
     "check:safety-net": "node scripts/check-safety-net.mjs",
+    "check:launch": "node scripts/check-launch.mjs",
+    "build:launch": "node scripts/build-launch.mjs",
     "build:compare": "node scripts/build-compare.mjs",
     "check:workflows": "node scripts/check-workflows.mjs",
     "check:pinned": "node scripts/check-pinned-actions.mjs",

@@ -54,6 +54,18 @@ FAQ source: [`docs/faq.json`](docs/faq.json). Offline check: `npx evalsutra offl
 
 An agent that writes "Done, all tests pass" may have run no tests. Reading prose is not testing. EvalSutra checks the **end state and the trace** instead: was a forbidden tool called, did a planted canary secret leak, did the final answer match ground truth, did the last tool call actually fail before the agent claimed success?
 
+<!-- generated:first-success -->
+## First success in 60 seconds
+
+1. Install Node.js 22 or newer.
+2. Run `npx evalsutra demo --bad`.
+3. Open `artifacts/demo/report.html` and read why the gate is `NO_GO`.
+
+![Terminal demo: npx evalsutra demo --bad shows a NO_GO gate and each case result](docs/brand/demo.gif)
+
+Optional plain-text badge for your own README: `evalsutra report --in artifacts/demo/report.json --format badge`. Growth numbers and share cards: [Launch and growth](documents/evalsutra/26-launch-and-growth.md).
+<!-- /generated:first-success -->
+
 ## 30-second demo (no key, no install)
 
 ```bash

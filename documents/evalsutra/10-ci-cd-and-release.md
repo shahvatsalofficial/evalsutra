@@ -21,6 +21,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | CI gate check; tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
 | `safety-net.yml` | daily, manual | catch-up dispatch, scheduled red-main check, post-publish install check | no |
+| `refresh-data.yml` | weekly, monthly, manual | refreshes public data files and opens a pull request | no |
 | `ci.yml` red-main job | after CI gate on main | one red-main issue, bot-only revert pull request | no |
 
 ## How this repo is kept safe

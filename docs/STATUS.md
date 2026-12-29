@@ -1,7 +1,7 @@
 # Feature status (v0.9.1)
 Superseded in detail by documents/evalsutra/13-roadmap-and-status.md.
 
-Verified locally on Windows 11, Node 24 (`npm test`: 241 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
+Verified locally on Windows 11, Node 24 (`npm test`: 245 tests, 2 skipped symlink tests that are POSIX-only). Linux/macOS results come only from real CI runs.
 
 | Capability | Status | Evidence |
 |---|---|---|
@@ -28,6 +28,7 @@ Verified locally on Windows 11, Node 24 (`npm test`: 241 tests, 2 skipped symlin
 | Pages inventory: `pages.json`, generated CLI/report reference, skills catalog, changelog page | Implemented | `tests/pages-inventory.test.mjs`, `scripts/check-pages.mjs` |
 | Benchmarks page generated only from `benchmarks/results.json` | Implemented | `tests/benchmarks.test.mjs`, `scripts/check-benchmarks.mjs` |
 | Hands-off safety net: publish gate, catch-up, red main, post-publish check, manual path | Implemented | `tests/safety-net.test.mjs`, `scripts/check-safety-net.mjs` |
+| Launch kit, share cards, demo GIF, growth page, opt-in badge | Implemented | `tests/launch.test.mjs`, `scripts/check-launch.mjs` |
 | Drive brand kit 67 files, `/brand/` downloads, inline SVG logo, report mark | Implemented | `check-brand`, brand-081 tests |
 | Offline kit, per-file manifest, `verify-install` exit 0/1 | Implemented | `tests/offline-release.test.mjs`, `scripts/offline-verify.mjs` |
 | Byte-identical tarball from two clean copies | Implemented (same OS and Node; cross-OS not claimed) | `scripts/reproducible-pack.mjs` |

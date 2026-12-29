@@ -400,7 +400,7 @@ Generated from the CLI help text.
 | `validate` | validate --suite path \| validate --kind suite\|observations\|trace\|report\|capsule\|policy --in path |
 | `run` | run --suite path --observations path --out dir [--runner replay\|command] [--consent] [--dry-run] [--force]   Writes report.json/.md/.html and junit.xml atomically. Refuses to overwrite unless --force. Replay is the default. --runner command needs --consent. --suite and --observations are required. |
 | `compare` | compare --baseline report.json --candidate report.json [--out file] [--report md\|html] [--allow-lost-evidence] |
-| `report` | report --in report.json --format md\|html\|junit |
+| `report` | report --in report.json --format md\|html\|junit\|badge [--badge]  badge prints a plain-text "Checked with EvalSutra" line. --badge adds it as a report footer. Off by default. |
 | `gate` | gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest. |
 | `install` | install --ide claude\|cursor\|codex\|gemini\|copilot --project path [--skills a,b] [--dry-run] |
 | `uninstall` | uninstall --ide ... --project path [--dry-run]  Removes unmodified EvalSutra files only. |
@@ -1064,6 +1064,7 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | CI gate check; tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
 | `safety-net.yml` | daily, manual | catch-up dispatch, scheduled red-main check, post-publish install check | no |
+| `refresh-data.yml` | weekly, monthly, manual | refreshes public data files and opens a pull request | no |
 | `ci.yml` red-main job | after CI gate on main | one red-main issue, bot-only revert pull request | no |
 
 ## How this repo is kept safe
@@ -1860,6 +1861,7 @@ This page is generated from `CHANGELOG.md`. Current package version: **0.9.1**.
 
 ## Unreleased
 
+- Add generated share cards, a launch kit with a text lint, a listings plan, a demo GIF, a trending watchlist, weekly growth numbers on a new Pages page, and an opt-in plain-text "Checked with EvalSutra" badge.
 - Add a hands-off safety net: publish only after CI gate, catch-up dispatch, one red-main issue, bot-only revert pull request, post-publish install check, and a manual path in `docs/maintaining.md`. Red-main handling runs after CI gate on `main` and on the daily schedule.
 - Add a benchmarks Pages page generated only from `benchmarks/results.json`. Two known-answer runs keep the same counts. `scripts/check-benchmarks.mjs` fails if a page number drifts from that file.
 - Add `pages.json`, generated CLI/report reference, skills catalog tables, and a changelog Pages page. `scripts/check-pages.mjs` fails if a listed page is missing, a CLI command or skill is absent, or the changelog page lacks the package version.
@@ -2037,3 +2039,50 @@ Reproduce: `node scripts/run-benchmarks.mjs --check`.
 - On this known-answer table the grader matched every listed row. That table is finite. It does not prove live agents, live IDEs, or other products.
 
 This page does not rank EvalSutra against other tools. See [Compare](18-compare.md).
+
+
+# Launch and growth
+
+Public growth numbers, share cards and the optional Checked with EvalSutra badge. This site has no tracking.
+
+## Growth
+
+Counts come from `data/growth.json`, refreshed weekly from the GitHub and npm APIs.
+
+<!--@growth-->
+
+| Date | Stars | Forks | Clones (14 days) | npm downloads (7 days) |
+|---|---|---|---|---|
+| 2026-12-28 | 7 | 0 | 1524 | 1253 |
+
+## Share cards
+
+One card for the release and one for each report type. Each shows 104 of 104 known-answer cases from `benchmarks/results.json`.
+
+- [Release 0.9.1 card](assets/cards/release.svg)
+- [JSON report card](assets/cards/json.svg)
+- [Markdown report card](assets/cards/markdown.svg)
+- [HTML report card](assets/cards/html.svg)
+- [JUnit report card](assets/cards/junit.svg)
+
+## Checked with EvalSutra badge
+
+Off by default. Plain text, no link, no tracking and no network call.
+
+```bash
+evalsutra report --in artifacts/run/report.json --format badge
+evalsutra report --in artifacts/run/report.json --format md --badge
+```
+
+## Watchlist
+
+- [Release gates versus dashboards](15-how-it-works.md)
+- [SBOM and signed checksums for CLI tools](19-security-glance.md)
+- [New agent security standards such as OWASP agentic guidance](07-security-and-legal.md)
+- [Skill and MCP install safety in AI editors](06-skills-catalog.md)
+- [Secret leakage in shared agent traces](16-threat-model.md)
+- [Agent evals that treat missing proof as a pass](11-faq-and-glossary.md)
+- [Model-judge bias](02-functional-specification.md)
+- [Tool-call traces that claim success after a failed call](14-real-world-scenarios.md)
+- [Regression comparison with too little data](04-technical-reference.md)
+- [Offline and air-gapped evaluation](22-offline-install.md)

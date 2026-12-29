@@ -172,8 +172,14 @@ function figures() {
     disclosure: () => flow([{ t: 'Report privately', s: 'GitHub form', k: 'brand' }, { t: 'Acknowledge', s: 'within 3 days' }, { t: 'Fix plan', s: 'within 14 days' }, { t: 'Release fix', s: 'latest 0.x' }, { t: 'Publish', s: 'advisory and CVE', k: 'ok' }], 'What happens to a vulnerability report'),
     install: () => flow([{ t: 'Preview', s: '--dry-run', k: 'brand' }, { t: 'Check path', s: 'inside project only' }, { t: 'Copy 18 skills', s: 'never overwrite' }, { t: 'Record hashes', s: 'lock file' }, { t: 'Uninstall', s: 'keeps your edits', k: 'ok' }], 'Safe skill installation')
   };
+  const growthBars = () => {
+    const last = readJson(join(ROOT, 'data/growth.json')).snapshots.at(-1);
+    const items = [['Stars', last.stars], ['Forks', last.forks], ['Clones (14 days)', last.clones], ['npm downloads (7 days)', last.downloads]].filter(([, v]) => Number.isFinite(v));
+    const total = Math.max(1, ...items.map(([, v]) => v));
+    return bars(items.map(([label, value]) => ({ label, value, total, text: String(value), k: 'ok' })), `Public growth counts on ${last.date}, from data/growth.json.`);
+  };
   const directive = (kind, name) => {
-    const f = kind === 'diagram' ? DIA[name] : kind === 'term' && t[name] ? () => `<div class="t-wrap">${terminal(t[name], 'real output, generated at build time')}</div>` : { layers, ladder, auditbars: auditBars, samplebars: sampleBars, samplesize: sampleSize }[kind];
+    const f = kind === 'diagram' ? DIA[name] : kind === 'term' && t[name] ? () => `<div class="t-wrap">${terminal(t[name], 'real output, generated at build time')}</div>` : { layers, ladder, auditbars: auditBars, samplebars: sampleBars, samplesize: sampleSize, growth: growthBars }[kind];
     if (!f) throw new Error(`unknown directive ${kind}:${name}`);
     return f();
   };
