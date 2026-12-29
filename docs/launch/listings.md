@@ -12,7 +12,7 @@ Generated from `data/launch.json`. A listing is `listed` only with a public proo
 | [Node Weekly](https://nodeweekly.com/) | newsletter | ready | none yet |
 | [TLDR AI](https://tldr.tech/ai) | newsletter | ready | none yet |
 | [The Changelog](https://changelog.com/podcast) | podcast | ready | none yet |
-| [Latent Space](https://www.latent.space/podcast) | podcast | ready | none yet |
+| [Latent Space](https://latent.space/podcasts/) | podcast | ready | none yet |
 | [npm](https://www.npmjs.com/package/evalsutra) | registry | listed | https://www.npmjs.com/package/evalsutra |
 
 ## Awesome-list pull request text

@@ -81,7 +81,7 @@
     { "id": "node-weekly", "place": "Node Weekly", "kind": "newsletter", "url": "https://nodeweekly.com/", "status": "ready" },
     { "id": "tldr-ai", "place": "TLDR AI", "kind": "newsletter", "url": "https://tldr.tech/ai", "status": "ready" },
     { "id": "changelog-podcast", "place": "The Changelog", "kind": "podcast", "url": "https://changelog.com/podcast", "status": "ready" },
-    { "id": "latent-space", "place": "Latent Space", "kind": "podcast", "url": "https://www.latent.space/podcast", "status": "ready" },
+    { "id": "latent-space", "place": "Latent Space", "kind": "podcast", "url": "https://latent.space/podcasts/", "status": "ready" },
     { "id": "npm", "place": "npm", "kind": "registry", "url": "https://www.npmjs.com/package/evalsutra", "status": "listed", "proof": "https://www.npmjs.com/package/evalsutra" }
   ],
   "listingText": "EvalSutra AI - offline, keyless evaluation of recorded AI agent runs with honest release gates."

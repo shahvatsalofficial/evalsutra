@@ -48,7 +48,7 @@ jobs:
             tldr.tech:443
             token.actions.githubusercontent.com:443
             www.bestpractices.dev:443
-            www.latent.space:443
+            latent.space:443
             www.linkedin.com:443
             www.npmjs.com:443
             www.producthunt.com:443
