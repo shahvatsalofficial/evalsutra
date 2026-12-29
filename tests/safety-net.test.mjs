@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { publishDecision, catchUpDecision, redMainDecision, postPublishCheck } from '../scripts/safety-net.mjs';
+import { publishDecision, catchUpDecision, redMainDecision, revertMergeDecision, postPublishCheck } from '../scripts/safety-net.mjs';
 import { allowAutomerge } from '../scripts/automerge-policy.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +20,10 @@ test('OSC-14 publish decision fails closed unless gate is green and version is n
   assert.equal(red.status, 1);
   const green = spawnSync(process.execPath, [join(root, 'scripts/safety-net.mjs'), 'publish', '{"gate":"success","versionOnNpm":false}'], { encoding: 'utf8' });
   assert.equal(green.status, 0);
+  const pairs = spawnSync(process.execPath, [join(root, 'scripts/safety-net.mjs'), 'publish', 'gate=success', 'versionOnNpm=false'], { encoding: 'utf8' });
+  assert.equal(pairs.status, 0, pairs.stderr);
+  const junk = spawnSync(process.execPath, [join(root, 'scripts/safety-net.mjs'), 'publish', '{bad'], { encoding: 'utf8' });
+  assert.equal(junk.status, 1);
 });
 
 test('OSC-14 catch-up dispatch only when head has no gate result', () => {
@@ -38,6 +42,9 @@ test('OSC-14 red main: bot revert, human issue only, no duplicate, green closes'
   assert.equal(dup.openIssue, false);
   const green = redMainDecision({ gate: 'success', previousOpen: true });
   assert.equal(green.closeIssue, true);
+  assert.equal(revertMergeDecision({ gate: 'success', branch: 'revert-red-main-abcdef0' }).merge, true);
+  assert.equal(revertMergeDecision({ gate: 'failure', branch: 'revert-red-main-abcdef0' }).merge, false);
+  assert.equal(revertMergeDecision({ gate: 'success', branch: 'main' }).merge, false);
 });
 
 test('OSC-14 maintaining docs, workflow_dispatch, and AUTOMERGE_ENABLED=false', () => {
@@ -50,6 +57,12 @@ test('OSC-14 maintaining docs, workflow_dispatch, and AUTOMERGE_ENABLED=false', 
     const yml = readFileSync(join(root, '.github/workflows', file), 'utf8');
     assert.match(yml, /workflow_dispatch:/);
   }
+  const safety = readFileSync(join(root, '.github/workflows/safety-net.yml'), 'utf8');
+  assert.equal(safety.includes('workflow_run'), false);
+  const ci = readFileSync(join(root, '.github/workflows/ci.yml'), 'utf8');
+  assert.equal(ci.includes('scripts/safety-net-live.mjs redmain'), true);
+  const off = spawnSync(process.execPath, [join(root, 'scripts/automerge-policy.mjs'), '--decide'], { encoding: 'utf8', env: { ...process.env, PR_ACTOR: 'dependabot[bot]', UPDATE_TYPE: 'patch', DEP_TYPE: 'dev', PR_FILES: 'package.json', AUTOMERGE_ENABLED: 'false' } });
+  assert.equal(off.stdout.trim(), 'deny');
   assert.equal(allowAutomerge({ actor: 'dependabot[bot]', updateType: 'patch', depType: 'dev', files: ['package.json'], checksGreen: true, automergeEnabled: false }), false);
   const clean = spawnSync(process.execPath, [join(root, 'scripts/check-safety-net.mjs')], { encoding: 'utf8', cwd: root });
   assert.equal(clean.status, 0, clean.stderr);

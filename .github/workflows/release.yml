@@ -27,6 +27,11 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Release runs only from the tag it names
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          RUN_REF: ${{ github.ref }}
+        run: test "$RUN_REF" = "refs/tags/$RELEASE_TAG"
       - env:
           RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: node scripts/check-release.mjs

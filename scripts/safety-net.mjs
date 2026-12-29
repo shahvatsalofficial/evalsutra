@@ -24,6 +24,12 @@ export function redMainDecision({ gate, actor, existingIssue, previousOpen }) {
   };
 }
 
+export function revertMergeDecision({ gate, branch }) {
+  if (!/^revert-red-main-[0-9a-f]{7}$/.test(String(branch || ''))) return { merge: false, reason: 'not a revert branch' };
+  if (gate !== 'success') return { merge: false, reason: 'gate red or missing' };
+  return { merge: true, reason: 'gate green' };
+}
+
 export function postPublishCheck({ installed, demoExit, verifyExit }) {
   if (!installed) return { ok: false, reason: 'install failed' };
   if (demoExit !== 0) return { ok: false, reason: 'demo failed' };
@@ -33,10 +39,23 @@ export function postPublishCheck({ installed, demoExit, verifyExit }) {
 
 if (process.argv[1] && process.argv[1].endsWith('safety-net.mjs')) {
   const mode = process.argv[2];
-  const input = JSON.parse(process.argv[3] || '{}');
-  const fn = { publish: publishDecision, catchup: catchUpDecision, redmain: redMainDecision, postpublish: postPublishCheck }[mode];
-  if (!fn) {
-    console.error('usage: node scripts/safety-net.mjs publish|catchup|redmain|postpublish JSON');
+  const fns = { publish: publishDecision, catchup: catchUpDecision, redmain: redMainDecision, revert: revertMergeDecision, postpublish: postPublishCheck };
+  const fn = Object.hasOwn(fns, mode) ? fns[mode] : null;
+  const raw = process.argv[3] || '{}';
+  let input = null;
+  if (raw.startsWith('{')) {
+    try { if (raw.length <= 4096) input = JSON.parse(raw); } catch { input = null; }
+  } else {
+    input = {};
+    for (const pair of process.argv.slice(3)) {
+      const m = /^([A-Za-z]{1,32})=([\w.\[\]-]{0,64})$/.exec(pair);
+      if (!m) { input = null; break; }
+      const v = m[2];
+      input[m[1]] = v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? Number(v) : v;
+    }
+  }
+  if (!fn || !input || typeof input !== 'object' || Array.isArray(input)) {
+    console.error('usage: node scripts/safety-net.mjs publish|catchup|redmain|revert|postpublish JSON');
     process.exit(1);
   }
   const out = fn(input);

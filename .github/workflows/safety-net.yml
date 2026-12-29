@@ -3,9 +3,6 @@ on:
   schedule:
     - cron: '17 7 * * *'
   workflow_dispatch:
-  workflow_run:
-    workflows: ['Cross-platform CI']
-    types: [completed]
 permissions:
   contents: read
 concurrency:
@@ -19,6 +16,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      checks: read
       actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,39 +25,38 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-      - name: Dispatch CI and Pages when main head has no CI gate result
+          package-manager-cache: false
+      - name: Dispatch CI, Pages and release when main head has no CI gate result
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: node scripts/safety-net-live.mjs catchup
   redmain:
     name: Red main issue and bot revert
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.head_branch == 'main'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
       issues: write
       pull-requests: write
+      checks: read
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
+          persist-credentials: false
+          fetch-depth: 2
           ref: main
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
+          package-manager-cache: false
       - name: Open one issue; revert only a bot merge
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GATE_RESULT: ${{ github.event.workflow_run.conclusion }}
-          HEAD_ACTOR: ${{ github.event.workflow_run.actor.login }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          node scripts/safety-net-live.mjs redmain
+        run: node scripts/safety-net-live.mjs redmain
   postpublish:
     name: Post-publish install check
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -75,7 +72,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
-          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
       - name: Install published package and run demo plus verify
         env:
           GH_TOKEN: ${{ github.token }}

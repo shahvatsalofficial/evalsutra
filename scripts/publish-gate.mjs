@@ -17,7 +17,8 @@ const repo = process.env.GITHUB_REPOSITORY || 'shahvatsalofficial/evalsutra';
 function gateFromEnv() {
   if (process.env.CI_GATE_RESULT) return process.env.CI_GATE_RESULT;
   if (!sha) return undefined;
-  const r = spawnSync('gh', ['api', `repos/${repo}/commits/${sha}/check-runs`, '--jq', '.check_runs'], { encoding: 'utf8' });
+  if (!/^[0-9a-f]{40}$/.test(sha)) return undefined;
+  const r = spawnSync('gh', ['api', `repos/${repo}/commits/${sha}/check-runs?check_name=CI%20gate&filter=latest`, '--jq', '.check_runs'], { encoding: 'utf8' });
   if (r.status !== 0) return undefined;
   try {
     const runs = JSON.parse(r.stdout || '[]');
@@ -33,11 +34,12 @@ function versionOnNpm() {
   if (process.env.VERSION_ON_NPM === 'false') return false;
   try {
     return String(runNpm(['view', `${pkg.name}@${pkg.version}`, 'version'], ROOT) || '').trim() === pkg.version;
-  } catch {
-    return false;
+  } catch (e) {
+    // Only a clear "not found" from the registry means the version is new.
+    return !/E404|404 Not Found/i.test(String(e.message || e));
   }
 }
 
-const decision = publishDecision({ gate: gateFromEnv() === 'success' ? 'success' : gateFromEnv(), versionOnNpm: versionOnNpm() });
+const decision = publishDecision({ gate: gateFromEnv(), versionOnNpm: versionOnNpm() });
 console.log(JSON.stringify({ sha, version: pkg.version, ...decision }));
 process.exit(decision.publish ? 0 : 1);

@@ -20,11 +20,12 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site | no |
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | CI gate check; tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
-| `safety-net.yml` | daily, manual, after CI on main | catch-up dispatch, one red-main issue, bot-only revert pull request, post-publish install check | no |
+| `safety-net.yml` | daily, manual | catch-up dispatch, scheduled red-main check, post-publish install check | no |
+| `ci.yml` red-main job | after CI gate on main | one red-main issue, bot-only revert pull request | no |
 
 ## How this repo is kept safe
 
-`main` accepts pull requests only. Publish runs only after `CI gate` is green for that commit and the version is not already on npm. Pull requests dry-run `npm publish --dry-run`, the pack file list, and a Pages assemble. If a bot merge leaves `main` with no gate result, the scheduled safety-net job dispatches CI and Pages. If `CI gate` fails on `main`, one issue opens. A bot merge can get a revert pull request that still needs a green gate. A human commit is never reverted by script. Never unpublish by script. Never force push. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. Manual commands are in `docs/maintaining.md`.
+`main` accepts pull requests only. Publish runs only after `CI gate` is green for that commit and the version is not already on npm. Pull requests dry-run `npm publish --dry-run`, the pack file list, and a Pages assemble. If a bot merge leaves `main` with no gate result, the scheduled safety-net job dispatches CI and Pages. If `CI gate` fails on `main`, the CI workflow opens one issue. The daily safety-net job repeats that check. A bot merge can get a revert pull request that still needs a green gate. A human commit is never reverted by script. Never unpublish by script. Never force push. Set `AUTOMERGE_ENABLED=false` to stop auto-merge. Manual commands are in `docs/maintaining.md`.
 
 ## Branch protection
 
