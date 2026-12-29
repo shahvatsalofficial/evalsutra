@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Generate `llms.txt` and `llms-full.txt` from data files, add a Markdown mirror for every Pages page, a key facts block, documented AI crawler rules, MCP Registry metadata, and a monthly local AI visibility score.
 - Add generated share cards, a launch kit with a text lint, a listings plan, a demo GIF, a trending watchlist, weekly growth numbers on a new Pages page, and an opt-in plain-text "Checked with EvalSutra" badge.
 - Add a hands-off safety net: publish only after CI gate, catch-up dispatch, one red-main issue, bot-only revert pull request, post-publish install check, and a manual path in `docs/maintaining.md`. Red-main handling runs after CI gate on `main` and on the daily schedule.
 - Add a benchmarks Pages page generated only from `benchmarks/results.json`. Two known-answer runs keep the same counts. `scripts/check-benchmarks.mjs` fails if a page number drifts from that file.

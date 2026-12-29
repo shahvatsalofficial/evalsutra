@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "name": "EvalSutra AI",
+  "what": "Offline, keyless evaluation of recorded AI agent runs",
+  "who": "Developers, QA, security reviewers and auditors",
+  "author": "Vatsal Shah",
+  "offline": "Yes on the default path; network use is opt-in",
+  "site": "https://shahvatsalofficial.github.io/evalsutra/",
+  "repo": "https://github.com/shahvatsalofficial/evalsutra",
+  "summary": "EvalSutra grades recorded agent observations with deterministic assertions, treats missing evidence as inconclusive, never lets model-judge opinions or unlabelled sources prove a pass, gates releases as NO_GO / REVIEW / GO_CANDIDATE, compares runs for regressions and lost evidence, analyses tool traces, builds reproducibility capsules and audits itself. Replay is the default. An opt-in command runner needs --consent. Intel network update is opt-in. It does not call models. Live IDE skill discovery is unverified.",
+  "offlineInstall": "From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `evalsutra verify-install` checks installed files with no network (exit 0 or 1).",
+  "listingDescription": "Offline, keyless evaluation of recorded AI agent runs with honest release gates.",
+  "quickStart": "npx evalsutra demo"
+}

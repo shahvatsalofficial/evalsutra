@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shahvatsalofficial/evalsutra",
+  "description": "Offline, keyless evaluation of recorded AI agent runs with honest release gates.",
+  "repository": {
+    "url": "https://github.com/shahvatsalofficial/evalsutra",
+    "source": "github"
+  },
+  "websiteUrl": "https://shahvatsalofficial.github.io/evalsutra/",
+  "version": "0.9.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "evalsutra",
+      "version": "0.9.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ]
+    }
+  ]
+}
