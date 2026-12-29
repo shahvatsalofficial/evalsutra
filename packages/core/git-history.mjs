@@ -7,11 +7,14 @@ import { scanText, loadSecretRulesCached } from './secretscan.mjs';
 const MAX_COMMITS = 200;
 
 function gitLog(cwd, extra, maxBuffer) {
-  return spawnSync('git', ['-c', 'safe.directory=*', '-C', cwd, 'log', '-p', '--all', '--no-color', ...extra], {
+  const r = spawnSync('git', ['-c', 'safe.directory=*', '-C', cwd, 'log', '-p', '--all', '--no-color', ...extra], {
     encoding: 'utf8',
     maxBuffer,
     timeout: 60000
   });
+  // spawnSync can return a little more than maxBuffer, so enforce the limit here too.
+  if (r.status === 0 && Buffer.byteLength(r.stdout) > maxBuffer) return { status: null, error: { code: 'ENOBUFS' } };
+  return r;
 }
 
 function failure(r) {
