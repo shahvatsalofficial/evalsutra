@@ -19,6 +19,19 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](THIRD_PARTY_NOTICES.md)
 
+<!-- generated:facts -->
+| Fact | Value |
+|---|---|
+| What | Offline, keyless evaluation of recorded AI agent runs |
+| Who | Developers, QA, security reviewers and auditors |
+| Licence | Apache-2.0 |
+| Version | 0.9.1 |
+| Offline | Yes on the default path; network use is opt-in |
+| Last release | 2026-12-28 |
+
+Offline, keyless evaluation of recorded AI agent runs with honest release gates.
+<!-- /generated:facts -->
+
 Created by **Vatsal Shah**. Apache-2.0. Free for commercial use.
 
 EvalSutra checks recorded evidence of what an AI agent did against rules you wrote first. Missing proof is never a pass. This is AI agent evaluation and LLM evals for agent testing, with offline evaluation and a release gate.

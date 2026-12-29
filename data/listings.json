@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "listings": [
+    {
+      "id": "mcp-registry",
+      "name": "MCP Registry",
+      "file": "server.json",
+      "description": "Offline, keyless evaluation of recorded AI agent runs with honest release gates.",
+      "status": "ready"
+    },
+    {
+      "id": "claude-marketplace",
+      "name": "Claude Code plugin marketplace",
+      "file": ".claude-plugin/marketplace.json",
+      "description": "Offline, keyless evaluation of recorded AI agent runs with honest release gates.",
+      "status": "listed"
+    }
+  ]
+}

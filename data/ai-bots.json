@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "default": "Allow search and citation bots. Training bots are an owner choice.",
+  "bots": [
+    { "agent": "GPTBot", "purpose": "training", "rule": "Allow", "why": "Owner choice: allow training so models can learn about the project." },
+    { "agent": "OAI-SearchBot", "purpose": "search", "rule": "Allow", "why": "Search and citation in ChatGPT search." },
+    { "agent": "ClaudeBot", "purpose": "training", "rule": "Allow", "why": "Owner choice: allow training so models can learn about the project." },
+    { "agent": "Claude-SearchBot", "purpose": "search", "rule": "Allow", "why": "Search and citation in Claude." },
+    { "agent": "PerplexityBot", "purpose": "search", "rule": "Allow", "why": "Search and citation in Perplexity." },
+    { "agent": "Google-Extended", "purpose": "training", "rule": "Disallow", "why": "Owner choice: opt out of Gemini training. Google Search indexing is not affected." }
+  ]
+}

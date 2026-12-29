@@ -60,6 +60,11 @@ const JOBS = {
     const trending = readJsonFile(REPO_ROOT, 'data/trending.json');
     writeOutputs(REPO_ROOT, { 'data/trending.json': jsonText(refreshTrending(trending, date, trendingCounts(trending, date))) });
     node('scripts/build-launch.mjs');
+  },
+  async visibility(date) {
+    const vis = readJsonFile(REPO_ROOT, 'data/ai-visibility.json');
+    writeOutputs(REPO_ROOT, { 'data/ai-visibility.json': jsonText({ ...vis, date }) });
+    node('scripts/build-aieo.mjs');
   }
 };
 
