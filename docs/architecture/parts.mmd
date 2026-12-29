@@ -1,8 +1,57 @@
 flowchart TB
-  evalsutra[evalsutra.mjs CLI]
-  evaluate[evaluate.mjs grader]
-  reporters[index.mjs reporters]
-  offline[offline.mjs allow-list]
-  evalsutra --> evaluate
-  evaluate --> reporters
-  evalsutra --> offline
+  subgraph part_cli["packages/cli"]
+    cli_args["args.mjs"]
+    cli_evalsutra["evalsutra.mjs"]
+    cli_install["install.mjs"]
+    cli_leftover["leftover.mjs"]
+    cli_more["more.mjs"]
+  end
+  subgraph part_audit["packages/audit"]
+    audit_audit["audit.mjs"]
+  end
+  subgraph part_mcp["packages/mcp"]
+    mcp_server["server.mjs"]
+  end
+  subgraph part_root["packages/index.mjs"]
+    index["index.mjs"]
+  end
+  subgraph part_core["packages/core"]
+    core_assertions["assertions.mjs"]
+    core_atomic["atomic.mjs"]
+    core_capsule["capsule.mjs"]
+    core_deps["deps.mjs"]
+    core_evaluate["evaluate.mjs"]
+    core_explain["explain.mjs"]
+    core_exporters["exporters.mjs"]
+    core_exposure["exposure.mjs"]
+    core_features["features.mjs"]
+    core_git_history["git-history.mjs"]
+    core_importers["importers.mjs"]
+    core_install_manifest["install-manifest.mjs"]
+    core_intel_net["intel-net.mjs"]
+    core_intel["intel.mjs"]
+    core_offline["offline.mjs"]
+    core_playground["playground.mjs"]
+    core_policy["policy.mjs"]
+    core_runner["runner.mjs"]
+    core_sandbox["sandbox.mjs"]
+    core_scan["scan.mjs"]
+    core_schema["schema.mjs"]
+    core_secretscan["secretscan.mjs"]
+    core_security["security.mjs"]
+    core_sign["sign.mjs"]
+    core_stats["stats.mjs"]
+    core_trace["trace.mjs"]
+    core_upgrade["upgrade.mjs"]
+  end
+  subgraph part_reporters["packages/reporters"]
+    reporters_checked_with["checked-with.mjs"]
+    reporters_index["index.mjs"]
+    reporters_theme["theme.mjs"]
+  end
+  part_audit --> part_core
+  part_audit --> part_reporters
+  part_cli --> part_audit
+  part_cli --> part_mcp
+  part_root --> part_core
+  part_mcp --> part_core

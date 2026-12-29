@@ -9,7 +9,8 @@ Plain-language map of workflows. Required merge checks are listed in branch prot
 | Security | gitleaks, dependency review, OSV-Scanner (skips `fixtures/`), harden-runner audit |
 | Dependabot automerge | safe Dependabot updates only |
 | PR title | conventional title lint |
-| Report-only | live GitHub settings; never fails a pull request |
+| Report-only | live GitHub settings and Lighthouse phone scores; never fails a pull request |
+| Diagrams | architecture rules and a mermaid-cli render of every diagram |
 | CodeQL | JavaScript and Actions analysis |
 | Visual contract | 390 and 1440, light/dark/mix, axe, link check |
 | Scorecard | weekly public score upload |
@@ -17,4 +18,4 @@ Plain-language map of workflows. Required merge checks are listed in branch prot
 | Release | tarball, SBOM, checksums, attestation |
 | Publish | npm trusted publishing |
 
-Live Lighthouse and Search Console run only in the report-only workflow. They never fail a pull request.
+Live Lighthouse runs only in the report-only workflow. The IndexNow ping after a Pages deploy is report only. Neither fails a pull request.

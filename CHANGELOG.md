@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Generate architecture diagrams from the code layout, enforce dependency rules in CI, render every Mermaid diagram with mermaid-cli, and add zoomable diagrams and decision record links to the architecture page.
 - Add per-page share images, clean URLs, a generated sitemap and 404 page, structured data that matches the visible text, an IndexNow ping after each Pages deploy, a report-only Lighthouse check, and Sutra family links. FAQ answers on Pages are now generated from `docs/faq.json`.
 - Generate `llms.txt` and `llms-full.txt` from data files, add a Markdown mirror for every Pages page, a key facts block, documented AI crawler rules, MCP Registry metadata, and a monthly local AI visibility score.
 - Add generated share cards, a launch kit with a text lint, a listings plan, a demo GIF, a trending watchlist, weekly growth numbers on a new Pages page, and an opt-in plain-text "Checked with EvalSutra" badge.

@@ -51,6 +51,8 @@
     "check:seo": "node scripts/check-seo.mjs",
     "check:aeo": "node scripts/check-aeo.mjs",
     "check:architecture": "node scripts/check-architecture.mjs",
+    "build:architecture": "node scripts/build-architecture.mjs",
+    "render:diagrams": "node scripts/render-diagrams.mjs",
     "check:compare": "node scripts/check-compare.mjs",
     "check:safety-net": "node scripts/check-safety-net.mjs",
     "check:launch": "node scripts/check-launch.mjs",

@@ -1,5 +1,12 @@
-flowchart LR
-  suite[Read suite] --> grade[Grade assertions]
-  obs[Read observations] --> grade
-  grade --> gate[Compute gate]
-  gate --> write[Atomic report write]
+flowchart TB
+  args["Check flags"]
+  scan["Scan inputs for secrets"]
+  grade["Grade rules and compute gate"]
+  render["Render report formats"]
+  redact["Redact secrets"]
+  write["Write files atomically"]
+  args --> scan
+  scan --> grade
+  grade --> render
+  render --> redact
+  redact --> write

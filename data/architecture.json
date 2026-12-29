@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "purpose": "EvalSutra grades recorded evidence of what an AI agent did. You write rules first. EvalSutra compares them with a saved run and returns NO_GO, REVIEW or GO_CANDIDATE. On the default path it does not run your agent and it does not call a model.",
+  "parts": {
+    "cli": "Reads your command and flags, then calls the right part.",
+    "audit": "Runs the built-in self-audit of this repository.",
+    "mcp": "Offers the same grading to AI editors over the Model Context Protocol.",
+    "root": "Public entry point for programs that import EvalSutra.",
+    "core": "Checks inputs, grades each rule, computes the gate and writes files safely.",
+    "reporters": "Turns one result into HTML, JUnit and badge output."
+  },
+  "request": [
+    { "module": "packages/cli/args.mjs", "text": "The CLI checks the command and its flags." },
+    { "module": "packages/core/secretscan.mjs", "text": "Inputs are scanned for secret fingerprints. A hit is reported without its value." },
+    { "module": "packages/core/evaluate.mjs", "text": "The suite and observations are read and validated. Each rule is graded as pass, fail or inconclusive." },
+    { "module": "packages/core/evaluate.mjs", "text": "The gate is computed from critical failures, coverage and pass rate. The report gets a digest." },
+    { "module": "packages/reporters/index.mjs", "text": "The same report is rendered as JSON, Markdown, HTML and JUnit." },
+    { "module": "packages/core/security.mjs", "text": "Known secret patterns are redacted from every output." },
+    { "module": "packages/core/atomic.mjs", "text": "Files are written atomically. An existing report is kept unless you pass --force." }
+  ],
+  "files": [
+    { "action": "Reads", "path": "--suite and --observations", "why": "Your rules and the recorded run." },
+    { "action": "Reads", "path": "intel/ inside the package", "why": "The bundled, signed intelligence data." },
+    { "action": "Writes", "path": "--out, default artifacts/latest", "why": "report.json, report.md, report.html and junit.xml." },
+    { "action": "Writes", "path": "artifacts/demo", "why": "Output of evalsutra demo." },
+    { "action": "Writes", "path": "--out, default artifacts/compare.json", "why": "Output of evalsutra compare." },
+    { "action": "Writes", "path": "Your project's editor skill folder", "why": "Only when you run evalsutra install." },
+    { "action": "Writes", "path": "--out, default intel-cache", "why": "Only when you run evalsutra intel update." }
+  ],
+  "diagrams": {
+    "context": {
+      "title": "Context",
+      "caption": "You or your CI run the CLI on local files and get local reports.",
+      "dir": "TB",
+      "nodes": [
+        { "id": "user", "label": "You or your CI" },
+        { "id": "suite", "label": "Suite: your rules" },
+        { "id": "obs", "label": "Observations: the recorded run" },
+        { "id": "cli", "label": "EvalSutra CLI", "module": "packages/cli/evalsutra.mjs" },
+        { "id": "report", "label": "Reports and gate" }
+      ],
+      "edges": [
+        { "from": "user", "to": "suite" },
+        { "from": "user", "to": "obs" },
+        { "from": "suite", "to": "cli" },
+        { "from": "obs", "to": "cli" },
+        { "from": "cli", "to": "report" }
+      ]
+    },
+    "data-flow": {
+      "title": "Data flow",
+      "caption": "One run from input files to reports.",
+      "dir": "TB",
+      "nodes": [
+        { "id": "args", "label": "Check flags", "module": "packages/cli/args.mjs" },
+        { "id": "scan", "label": "Scan inputs for secrets", "module": "packages/core/secretscan.mjs" },
+        { "id": "grade", "label": "Grade rules and compute gate", "module": "packages/core/evaluate.mjs" },
+        { "id": "render", "label": "Render report formats", "module": "packages/reporters/index.mjs" },
+        { "id": "redact", "label": "Redact secrets", "module": "packages/core/security.mjs" },
+        { "id": "write", "label": "Write files atomically", "module": "packages/core/atomic.mjs" }
+      ],
+      "edges": [
+        { "from": "args", "to": "scan" },
+        { "from": "scan", "to": "grade" },
+        { "from": "grade", "to": "render" },
+        { "from": "render", "to": "redact" },
+        { "from": "redact", "to": "write" }
+      ]
+    },
+    "trust": {
+      "title": "Trust boundary",
+      "caption": "What leaves the machine: nothing unless the user opts in.",
+      "dir": "TB",
+      "nodes": [
+        { "id": "user", "label": "You run a command" },
+        { "id": "input", "label": "Default: read local JSON" },
+        { "id": "core", "label": "Replay on your machine", "module": "packages/core/evaluate.mjs" },
+        { "id": "disk", "label": "Local reports on disk" }
+      ],
+      "edges": [
+        { "from": "user", "to": "input" },
+        { "from": "input", "to": "core" },
+        { "from": "core", "to": "disk" }
+      ],
+      "optIn": {
+        "intel-net.mjs": "Downloads a signed intel bundle",
+        "runner.mjs": "Starts a command you name",
+        "git-history.mjs": "Runs git log in your repository"
+      }
+    }
+  },
+  "optInImporters": ["packages/cli/more.mjs"],
+  "offlineRoots": ["packages/core/evaluate.mjs", "packages/index.mjs", "packages/mcp/server.mjs", "packages/reporters/index.mjs"]
+}

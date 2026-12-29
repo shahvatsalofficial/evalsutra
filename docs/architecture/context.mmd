@@ -1,5 +1,11 @@
-flowchart LR
-  user[User or CI] --> cli[evalsutra CLI]
-  cli --> suite[suite.json]
-  cli --> obs[observations.json]
-  cli --> report[report.json]
+flowchart TB
+  user["You or your CI"]
+  suite["Suite: your rules"]
+  obs["Observations: the recorded run"]
+  cli["EvalSutra CLI"]
+  report["Reports and gate"]
+  user --> suite
+  user --> obs
+  suite --> cli
+  obs --> cli
+  cli --> report

@@ -1,7 +1,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories: [/.github/ci-tools, /fuzz]
+    directories: [/.github/ci-tools, /.github/mermaid-tools, /fuzz]
     schedule:
       interval: weekly
     cooldown:
