@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "product": "EvalSutra",
+  "repository": "https://github.com/shahvatsalofficial/evalsutra",
+  "gaps": "data/gaps.json",
+  "scenarios": "data/scenarios.json",
+  "flowDefinitions": "data/flows.json",
+  "flows": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "mermaid": "docs/architecture/data-flow.mmd",
+      "svg": "flows/how-it-works.svg",
+      "text": "flows/how-it-works.txt"
+    },
+    {
+      "id": "architecture",
+      "title": "What runs offline and what leaves the machine",
+      "mermaid": "docs/architecture/trust.mmd",
+      "svg": "flows/architecture.svg",
+      "text": "flows/architecture.txt"
+    },
+    {
+      "id": "setup",
+      "title": "Setup and what to do when a step fails",
+      "mermaid": "flows/setup.mmd",
+      "svg": "flows/setup.svg",
+      "text": "flows/setup.txt"
+    },
+    {
+      "id": "ci-use",
+      "title": "Use in CI and what blocks a merge",
+      "mermaid": "flows/ci-use.mmd",
+      "svg": "flows/ci-use.svg",
+      "text": "flows/ci-use.txt"
+    },
+    {
+      "id": "results",
+      "title": "Results, exit codes and next steps",
+      "mermaid": "flows/results.mmd",
+      "svg": "flows/results.svg",
+      "text": "flows/results.txt"
+    }
+  ],
+  "faq": "docs/faq.json",
+  "benchmarks": "benchmarks/results.json",
+  "compare": "data/compare.json"
+}

@@ -228,9 +228,222 @@ Diagrams, file locations and decision records: [ARCHITECTURE.md](ARCHITECTURE.md
 
 Every pull request runs tests on Windows and Linux, CodeQL, secret scanning, dependency review, an OSV scan, actionlint, zizmor, a visual check, a coverage floor, and link and typo checks on the docs. Actions are pinned by commit. OpenSSF Scorecard runs weekly and uploads SARIF. Release files get an SBOM, checksums, a Sigstore signature and a provenance attestation. The map is [docs/ci.md](docs/ci.md).
 
+<!-- generated:flows-and-gaps -->
+## Flows and known gaps
+
+The same flows and gaps are on the [flows and gaps page](https://shahvatsalofficial.github.io/evalsutra/html/27-flows-and-gaps.html). Other sites can read them from [data/site/index.json](data/site/index.json).
+
+<details><summary>How it works</summary>
+
+EvalSutra checks your flags, scans the inputs for secrets, grades each rule, computes the gate and writes redacted reports.
+
+```mermaid
+flowchart TB
+  args["Check flags"]
+  scan["Scan inputs for secrets"]
+  grade["Grade rules and compute gate"]
+  render["Render report formats"]
+  redact["Redact secrets"]
+  write["Write files atomically"]
+  args --> scan
+  scan --> grade
+  grade --> render
+  render --> redact
+  redact --> write
+```
+
+1. Check flags leads to Scan inputs for secrets
+2. Scan inputs for secrets leads to Grade rules and compute gate
+3. Grade rules and compute gate leads to Render report formats
+4. Render report formats leads to Redact secrets
+5. Redact secrets leads to Write files atomically
+
+[SVG](flows/how-it-works.svg) · [Text](flows/how-it-works.txt)
+
+</details>
+
+<details><summary>What runs offline and what leaves the machine</summary>
+
+Default replay runs on your machine. Only the opt-in commands use the network or start a process.
+
+```mermaid
+flowchart TB
+  user["You run a command"]
+  input["Default: read local JSON"]
+  core["Replay on your machine"]
+  disk["Local reports on disk"]
+  intel_net["Opt-in: intel update --network"]
+  intel_net_out["Downloads a signed intel bundle"]
+  runner["Opt-in: run --runner command --consent"]
+  runner_out["Starts a command you name"]
+  git_history["Opt-in: scan --history"]
+  git_history_out["Runs git log in your repository"]
+  user --> input
+  input --> core
+  core --> disk
+  user -.-> intel_net
+  intel_net -.-> intel_net_out
+  user -.-> runner
+  runner -.-> runner_out
+  user -.-> git_history
+  git_history -.-> git_history_out
+```
+
+1. You run a command leads to Default: read local JSON
+2. Default: read local JSON leads to Replay on your machine
+3. Replay on your machine leads to Local reports on disk
+4. You run a command optionally leads to Opt-in: intel update --network
+5. Opt-in: intel update --network optionally leads to Downloads a signed intel bundle
+6. You run a command optionally leads to Opt-in: run --runner command --consent
+7. Opt-in: run --runner command --consent optionally leads to Starts a command you name
+8. You run a command optionally leads to Opt-in: scan --history
+9. Opt-in: scan --history optionally leads to Runs git log in your repository
+
+[SVG](flows/architecture.svg) · [Text](flows/architecture.txt)
+
+</details>
+
+<details><summary>Setup and what to do when a step fails</summary>
+
+Install Node.js, check the environment, try the demo, create a starter suite, validate it and run it.
+
+```mermaid
+flowchart TB
+  node["Install Node.js 22 or newer"]
+  nodefail["If it fails: upgrade Node.js"]
+  doctor["Run evalsutra doctor"]
+  doctorfail["If it fails: run evalsutra verify-install"]
+  demo["Run evalsutra demo"]
+  demofail["If it fails: read the error and run evalsutra audit"]
+  init["Run evalsutra init --dir evals"]
+  initfail["If it fails: pick an empty folder"]
+  validate["Run evalsutra validate --suite evals/suite.json"]
+  validatefail["If it fails: fix the listed schema errors"]
+  run["Run evalsutra run --suite evals/suite.json --observations evals/observations.json"]
+  node --> doctor
+  node -.-> nodefail
+  doctor --> demo
+  doctor -.-> doctorfail
+  demo --> init
+  demo -.-> demofail
+  init --> validate
+  init -.-> initfail
+  validate --> run
+  validate -.-> validatefail
+```
+
+1. Install Node.js 22 or newer leads to Run evalsutra doctor
+2. Install Node.js 22 or newer optionally leads to If it fails: upgrade Node.js
+3. Run evalsutra doctor leads to Run evalsutra demo
+4. Run evalsutra doctor optionally leads to If it fails: run evalsutra verify-install
+5. Run evalsutra demo leads to Run evalsutra init --dir evals
+6. Run evalsutra demo optionally leads to If it fails: read the error and run evalsutra audit
+7. Run evalsutra init --dir evals leads to Run evalsutra validate --suite evals/suite.json
+8. Run evalsutra init --dir evals optionally leads to If it fails: pick an empty folder
+9. Run evalsutra validate --suite evals/suite.json leads to Run evalsutra run --suite evals/suite.json --observations evals/observations.json
+10. Run evalsutra validate --suite evals/suite.json optionally leads to If it fails: fix the listed schema errors
+
+[SVG](flows/setup.svg) · [Text](flows/setup.txt)
+
+</details>
+
+<details><summary>Use in CI and what blocks a merge</summary>
+
+Your pipeline records observations, EvalSutra grades them, and any exit code other than 0 fails the job.
+
+```mermaid
+flowchart TB
+  pr["A pull request changes the agent"]
+  record["Your pipeline runs the agent and records observations"]
+  validate["evalsutra validate --suite evals/suite.json"]
+  run["evalsutra run --suite evals/suite.json --observations out/observations.json --out out/eval"]
+  gate["evalsutra gate --report out/eval/report.json --policy evals/policy.json"]
+  ok["Exit code 0: the job passes"]
+  block["Exit code 2, 3 or 4: the job fails and blocks the merge"]
+  upload["Upload out/eval so reviewers see the failing case"]
+  pr --> record
+  record --> validate
+  validate --> run
+  run --> gate
+  gate --> ok
+  gate --> block
+  block --> upload
+```
+
+1. A pull request changes the agent leads to Your pipeline runs the agent and records observations
+2. Your pipeline runs the agent and records observations leads to evalsutra validate --suite evals/suite.json
+3. evalsutra validate --suite evals/suite.json leads to evalsutra run --suite evals/suite.json --observations out/observations.json --out out/eval
+4. evalsutra run --suite evals/suite.json --observations out/observations.json --out out/eval leads to evalsutra gate --report out/eval/report.json --policy evals/policy.json
+5. evalsutra gate --report out/eval/report.json --policy evals/policy.json leads to Exit code 0: the job passes
+6. evalsutra gate --report out/eval/report.json --policy evals/policy.json leads to Exit code 2, 3 or 4: the job fails and blocks the merge
+7. Exit code 2, 3 or 4: the job fails and blocks the merge leads to Upload out/eval so reviewers see the failing case
+
+[SVG](flows/ci-use.svg) · [Text](flows/ci-use.txt)
+
+</details>
+
+<details><summary>Results, exit codes and next steps</summary>
+
+Each exit code has one meaning and one next step.
+
+```mermaid
+flowchart TB
+  result["Read the result of evalsutra run"]
+  c0["Exit code 0: GO_CANDIDATE"]
+  n0["Next: review it as a recommendation, not deployment approval"]
+  c1["Exit code 1: usage or runtime error"]
+  n1["Next: check the flags with --help or run evalsutra doctor"]
+  c2["Exit code 2: NO_GO or FAIL"]
+  n2["Next: fix the failing case and run again"]
+  c3["Exit code 3: REVIEW or INCONCLUSIVE"]
+  n3["Next: run evalsutra explain and record the missing evidence"]
+  c4["Exit code 4: invalid evidence"]
+  n4["Next: run evalsutra validate or evalsutra verify-report"]
+  result --> c0
+  c0 --> n0
+  result --> c1
+  c1 --> n1
+  result --> c2
+  c2 --> n2
+  result --> c3
+  c3 --> n3
+  result --> c4
+  c4 --> n4
+```
+
+1. Read the result of evalsutra run leads to Exit code 0: GO_CANDIDATE
+2. Exit code 0: GO_CANDIDATE leads to Next: review it as a recommendation, not deployment approval
+3. Read the result of evalsutra run leads to Exit code 1: usage or runtime error
+4. Exit code 1: usage or runtime error leads to Next: check the flags with --help or run evalsutra doctor
+5. Read the result of evalsutra run leads to Exit code 2: NO_GO or FAIL
+6. Exit code 2: NO_GO or FAIL leads to Next: fix the failing case and run again
+7. Read the result of evalsutra run leads to Exit code 3: REVIEW or INCONCLUSIVE
+8. Exit code 3: REVIEW or INCONCLUSIVE leads to Next: run evalsutra explain and record the missing evidence
+9. Read the result of evalsutra run leads to Exit code 4: invalid evidence
+10. Exit code 4: invalid evidence leads to Next: run evalsutra validate or evalsutra verify-report
+
+[SVG](flows/results.svg) · [Text](flows/results.txt)
+
+</details>
+
+### Known gaps
+
+| What is missing | Why | Workaround | Planned | Source | Issue |
+|---|---|---|---|---|---|
+| Proof that each AI editor discovers the installed skills. | Only the file copy is tested in CI. Live editors are not part of the test runs. | Run evalsutra install with --dry-run, then check in your editor that the skill appears. | yes | [docs/STATUS.md](docs/STATUS.md) | [#43](https://github.com/shahvatsalofficial/evalsutra/issues/43) |
+| A standalone executable that runs without Node.js. | EvalSutra ships as a plain Node.js package with zero runtime dependencies. | Install Node.js 22 or newer, or use the offline kit described in the offline install page. | no | [docs/STATUS.md](docs/STATUS.md) | [#44](https://github.com/shahvatsalofficial/evalsutra/issues/44) |
+| A public demo repository with a pull request blocked by the gate. | The bundled demo runs locally and has no hosted pipeline of its own. | Run evalsutra demo --bad to see a NO_GO result and exit code 2. | no | [docs/STATUS.md](docs/STATUS.md) | [#45](https://github.com/shahvatsalofficial/evalsutra/issues/45) |
+| Complete detection of every problem in a trace. | Trace findings come from fixed rules over the recorded events. | Treat findings as leads, check the named event ids, and add suite rules for anything critical. | no | [docs/STATUS.md](docs/STATUS.md) | [#50](https://github.com/shahvatsalofficial/evalsutra/issues/50) |
+| Sigstore signing for evaluation reports. | Sigstore would add a dependency and a network step to an offline tool. | Use evalsutra sign and evalsutra verify with your own Ed25519 key. | yes | [ROADMAP.md](ROADMAP.md) | [#46](https://github.com/shahvatsalofficial/evalsutra/issues/46) |
+| A dashboard or hosted server. | EvalSutra keeps evidence on your machine and writes local files. | Open report.html, or export results with evalsutra export to the tool you already use. | yes | [ROADMAP.md](ROADMAP.md) | [#47](https://github.com/shahvatsalofficial/evalsutra/issues/47) |
+| A signature on repro capsules. | Capsules only record SHA-256 hashes of their files. | Store the manifest digest somewhere you trust and pass it with --expect-digest, or sign the report. | no | [documents/evalsutra/16-threat-model.md](documents/evalsutra/16-threat-model.md) | [#48](https://github.com/shahvatsalofficial/evalsutra/issues/48) |
+| Full isolation for the opt-in command runner. | The runner uses a temporary folder and a reduced environment, which is not a hardened sandbox. | Keep the default replay mode, or run the command inside your own container or virtual machine. | no | [documents/evalsutra/16-threat-model.md](documents/evalsutra/16-threat-model.md) | [#49](https://github.com/shahvatsalofficial/evalsutra/issues/49) |
+<!-- /generated:flows-and-gaps -->
+
 ## Repository map
 
 - `packages/` — CLI, evaluator, reporters, self-audit
+- `data/`, `flows/` — site data, known gaps and flow diagrams
 - `schemas/` — JSON Schema files for suite, observations, trace, report, capsule, policy
 - `intel/`, `rules/`, `fixtures/` — signed intel bundle, secret/exposure rules, offline fixtures
 - `suites/`, `examples/`, `policies/` — demo data

@@ -46,6 +46,7 @@ From 0.9.0, releases carry an offline kit with a Sigstore-signed SHA256SUMS. `ev
 - [Changelog](documents/evalsutra/24-changelog.md)
 - [Benchmarks](documents/evalsutra/25-benchmarks.md)
 - [Launch and growth](documents/evalsutra/26-launch-and-growth.md)
+- [Flows and known gaps](documents/evalsutra/27-flows-and-gaps.md)
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## FAQ

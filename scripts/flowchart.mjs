@@ -55,7 +55,7 @@ function wrap(text, max) {
 }
 
 // Draw a chart. Groups become one box that lists their members.
-export function toSvg(chart, { id, title, dir = chart.dir, standalone = false, stack = false }) {
+export function toSvg(chart, { id, title, desc = '', dir = chart.dir, standalone = false, stack = false }) {
   const owner = new Map();
   const boxes = [];
   for (const n of chart.nodes) { owner.set(n.id, n.id); boxes.push({ id: n.id, lines: wrap(n.label, 26), members: [] }); }
@@ -131,7 +131,7 @@ export function toSvg(chart, { id, title, dir = chart.dir, standalone = false, s
   if (skips.length) cross += 14 + Math.min(skips.length, 6) * 8;
   const W = dir === 'TB' ? cross : main, H = dir === 'TB' ? main : cross;
   const byId = new Map(boxes.map(b => [b.id, b]));
-  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" class="flow-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}-t"><title id="${id}-t">${xml(title)}</title>`];
+  const parts = [`<svg xmlns="http://www.w3.org/2000/svg" class="flow-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="${id}-t${desc ? ` ${id}-d` : ''}"><title id="${id}-t">${xml(title)}</title>${desc ? `<desc id="${id}-d">${xml(desc)}</desc>` : ''}`];
   if (standalone) parts.push('<style>.fb{fill:#FFFFFF;stroke:#8A5300;stroke-width:1.5}.ft{fill:#1D1608;font:600 14px system-ui,sans-serif}.fm{fill:#6B5A3A;font:11px ui-monospace,monospace}.fe{fill:none;stroke:#6B5A3A;stroke-width:1.5}.fd{stroke-dasharray:5 4}.fl{fill:#6B5A3A;font:11px system-ui,sans-serif}.fa{fill:#6B5A3A}@media (prefers-color-scheme:dark){.fb{fill:#201607;stroke:#FFC94D}.ft{fill:#F8F0DD}.fm,.fl{fill:#C4B48A}.fe{stroke:#C4B48A}.fa{fill:#C4B48A}}</style>');
   parts.push(`<defs><marker id="${id}-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa" d="M0 0L10 5L0 10z"/></marker></defs>`);
   for (const e of edges) {
@@ -164,8 +164,9 @@ export function chartText(chart) {
 }
 
 // Zoomable figure with a desktop and a phone layout and a text version.
-export function figure(chart, { id, title, caption }) {
-  const desktop = toSvg(chart, { id: `${id}-h`, title, dir: chart.dir });
-  const phone = toSvg(chart, { id: `${id}-v`, title, dir: 'TB', stack: true });
-  return `<figure class="dia flow" data-flow="${id}"><div class="zoom" role="group" aria-label="Zoom ${xml(title)}"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Reset zoom">Fit</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></div><div class="flow-view" tabindex="0" role="region" aria-label="${xml(title)} diagram"><div class="dia-h">${desktop}</div><div class="dia-v">${phone}</div></div><figcaption>${xml(caption)}</figcaption><details><summary>Text version</summary><ul>${chartText(chart).map(t => `<li>${xml(t)}</li>`).join('')}</ul></details></figure>`;
+export function figure(chart, { id, title, caption, desc = '' }) {
+  const desktop = toSvg(chart, { id: `${id}-h`, title, desc, dir: chart.dir });
+  const phone = toSvg(chart, { id: `${id}-v`, title, desc, dir: 'TB', stack: true });
+  const list = desc ? 'ol' : 'ul';
+  return `<figure class="dia flow" data-flow="${id}"><div class="zoom" role="group" aria-label="Zoom ${xml(title)}"><button type="button" data-zoom="-1" aria-label="Zoom out">−</button><button type="button" data-zoom="0" aria-label="Reset zoom">Fit</button><button type="button" data-zoom="1" aria-label="Zoom in">+</button></div><div class="flow-view" tabindex="0" role="region" aria-label="${xml(title)} diagram"><div class="dia-h">${desktop}</div><div class="dia-v">${phone}</div></div><figcaption>${xml(caption)}</figcaption><details><summary>Text version</summary><${list}>${chartText(chart).map(t => `<li>${xml(t)}</li>`).join('')}</${list}></details></figure>`;
 }

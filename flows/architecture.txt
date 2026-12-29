@@ -1,0 +1,13 @@
+What runs offline and what leaves the machine
+
+Default replay runs on your machine. Only the opt-in commands use the network or start a process.
+
+1. You run a command leads to Default: read local JSON
+2. Default: read local JSON leads to Replay on your machine
+3. Replay on your machine leads to Local reports on disk
+4. You run a command optionally leads to Opt-in: intel update --network
+5. Opt-in: intel update --network optionally leads to Downloads a signed intel bundle
+6. You run a command optionally leads to Opt-in: run --runner command --consent
+7. Opt-in: run --runner command --consent optionally leads to Starts a command you name
+8. You run a command optionally leads to Opt-in: scan --history
+9. Opt-in: scan --history optionally leads to Runs git log in your repository

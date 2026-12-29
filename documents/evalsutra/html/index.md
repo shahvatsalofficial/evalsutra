@@ -23,6 +23,7 @@ npx evalsutra demo
 - [Playground](21-playground.md)
 - [Real-world scenarios](14-real-world-scenarios.md)
 - [How it works](15-how-it-works.md)
+- [Flows and known gaps](27-flows-and-gaps.md)
 - [Executive summary](01-executive-summary.md)
 - [Functional specification](02-functional-specification.md)
 - [Architecture](03-architecture.md)

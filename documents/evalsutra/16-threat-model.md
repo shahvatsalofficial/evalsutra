@@ -31,3 +31,8 @@ Nothing, unless you opt in:
 | Skills | yes | install copy | instruction files only |
 
 See also [Security and legal](07-security-and-legal.md). `GO_CANDIDATE` is not deployment approval.
+
+## Limits
+
+- Repro capsules are hashed but not signed.
+- The opt-in command runner starts the command you name with your own user rights.

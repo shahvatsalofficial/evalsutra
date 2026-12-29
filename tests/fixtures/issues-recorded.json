@@ -1,0 +1,113 @@
+{
+  "recorded": "2026-12-29",
+  "issues": [
+    {
+      "number": 8,
+      "title": "Add a FAQ entry for validate --kind observations",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/8",
+      "state": "CLOSED"
+    },
+    {
+      "number": 9,
+      "title": "Test that validate --kind policy exits 0",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/9",
+      "state": "CLOSED"
+    },
+    {
+      "number": 10,
+      "title": "Test that validate --kind trace rejects events as an object",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/10",
+      "state": "CLOSED"
+    },
+    {
+      "number": 11,
+      "title": "Document the six schema files in the technical reference",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/11",
+      "state": "CLOSED"
+    },
+    {
+      "number": 12,
+      "title": "Test that a suite with an extra top-level property fails validate",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/12",
+      "state": "CLOSED"
+    },
+    {
+      "number": 13,
+      "title": "Extend the Windows path test for space and non-ASCII folder names",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/13",
+      "state": "CLOSED"
+    },
+    {
+      "number": 14,
+      "title": "Make check-docs fail when README loses the Repository map heading",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/14",
+      "state": "CLOSED"
+    },
+    {
+      "number": 15,
+      "title": "Confirm schemas ship in the npm pack",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/15",
+      "state": "CLOSED"
+    },
+    {
+      "number": 16,
+      "title": "Keep a single CHANGELOG Unreleased heading",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/16",
+      "state": "CLOSED"
+    },
+    {
+      "number": 17,
+      "title": "Match the contributor handbook to the 3-command setup",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/17",
+      "state": "CLOSED"
+    },
+    {
+      "number": 43,
+      "title": "Gap: live IDE skill discovery is unverified",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/43",
+      "state": "OPEN"
+    },
+    {
+      "number": 44,
+      "title": "Gap: no single-file executable",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/44",
+      "state": "OPEN"
+    },
+    {
+      "number": 45,
+      "title": "Gap: no separate demo repository with a blocked pull request",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/45",
+      "state": "OPEN"
+    },
+    {
+      "number": 46,
+      "title": "Gap: evaluation reports are not signed with Sigstore",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/46",
+      "state": "OPEN"
+    },
+    {
+      "number": 47,
+      "title": "Gap: no dashboard or hosted server",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/47",
+      "state": "OPEN"
+    },
+    {
+      "number": 48,
+      "title": "Gap: repro capsules are hashed but not signed",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/48",
+      "state": "OPEN"
+    },
+    {
+      "number": 49,
+      "title": "Gap: the opt-in command runner trusts the command you name",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/49",
+      "state": "OPEN"
+    },
+    {
+      "number": 50,
+      "title": "Gap: trace analysis is heuristic",
+      "url": "https://github.com/shahvatsalofficial/evalsutra/issues/50",
+      "state": "OPEN"
+    }
+  ]
+}

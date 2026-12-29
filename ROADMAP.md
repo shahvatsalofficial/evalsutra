@@ -4,3 +4,8 @@
 - **Later:** verified IDE adapters beyond file install, optional accessible dashboard.
 - **Advanced:** hosted server only if it can stay honest about evidence. `GO_CANDIDATE` is not deployment approval.
 Status is explicitly not a promise of dates or feature completeness.
+
+## Limits
+
+- Evaluation reports cannot be signed with Sigstore.
+- EvalSutra has no dashboard or hosted server.
