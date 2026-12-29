@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">JSON report</title>
+<desc id="d">Machine-readable verdicts and evidence. 104 of 104 known-answer cases correct, 0 false passes.</desc>
+<rect width="1200" height="630" fill="#150F05"/>
+<rect x="0" y="0" width="1200" height="14" fill="#F5B028"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="80" y="110" font-size="32" font-weight="700" fill="#F5B028">EvalSutra AI</text>
+<text x="80" y="230" font-size="64" font-weight="700" fill="#FDF9EF">JSON report</text>
+<text x="80" y="300" font-size="30" fill="#E8DCC0">Machine-readable verdicts and evidence</text>
+<text x="80" y="470" font-size="64" font-weight="700" fill="#F5B028">104/104</text><text x="80" y="510" font-size="24" fill="#FDF9EF">known-answer cases right</text>
+<text x="520" y="470" font-size="64" font-weight="700" fill="#F5B028">0</text><text x="520" y="510" font-size="24" fill="#FDF9EF">false passes</text>
+<text x="800" y="470" font-size="64" font-weight="700" fill="#F5B028">0</text><text x="800" y="510" font-size="24" fill="#FDF9EF">false fails</text>
+<text x="80" y="585" font-size="22" fill="#BFB296">Source: benchmarks/results.json, 2026-12-28. Synthetic cases.</text>
+</g>
+</svg>

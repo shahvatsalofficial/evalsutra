@@ -12,6 +12,7 @@ import { analyzeTrace } from '../core/trace.mjs';
 import { exportCapsule, verifyCapsule } from '../core/capsule.mjs';
 import { validateKind, SCHEMA_KINDS } from '../core/schema.mjs';
 import { toHtml, toJunit, toCompareHtml } from '../reporters/index.mjs';
+import { checkedWithText, withFooter } from '../reporters/checked-with.mjs';
 import { passAtK } from '../core/stats.mjs';
 import { install, uninstall, listSkills, ROOT, IDE_DIRS } from './install.mjs';
 import { parseArgv, checkFlags, requireFlag } from './args.mjs';
@@ -29,7 +30,7 @@ const HELP = {
   validate: 'validate --suite path | validate --kind suite|observations|trace|report|capsule|policy --in path',
   run: 'run --suite path --observations path --out dir [--runner replay|command] [--consent] [--dry-run] [--force]\n  Writes report.json/.md/.html and junit.xml atomically. Refuses to overwrite unless --force. Replay is the default. --runner command needs --consent. --suite and --observations are required.',
   compare: 'compare --baseline report.json --candidate report.json [--out file] [--report md|html] [--allow-lost-evidence]',
-  report: 'report --in report.json --format md|html|junit',
+  report: 'report --in report.json --format md|html|junit|badge [--badge]  badge prints a plain-text "Checked with EvalSutra" line. --badge adds it as a report footer. Off by default.',
   gate: 'gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest.',
   install: 'install --ide claude|cursor|codex|gemini|copilot --project path [--skills a,b] [--dry-run]',
   uninstall: 'uninstall --ide ... --project path [--dry-run]  Removes unmodified EvalSutra files only.',
@@ -192,9 +193,10 @@ try {
     } else if (command === 'report') {
       const r = loadReport(requireFlag(flags, 'in'));
       const fmt = arg('format', 'md');
-      const fns = { md: makeMarkdown, html: toHtml, junit: toJunit };
-      if (!fns[fmt]) throw new Error('--format must be md, html or junit');
-      process.stdout.write(redact(fns[fmt](r)));
+      const fns = { md: makeMarkdown, html: toHtml, junit: toJunit, badge: rep => `${checkedWithText(rep, VERSION)}\n` };
+      if (!Object.hasOwn(fns, fmt)) throw new Error('--format must be md, html, junit or badge');
+      const body = fns[fmt](r);
+      process.stdout.write(redact(flags.badge === true ? withFooter(fmt, body, checkedWithText(r, VERSION)) : body));
     } else if (command === 'gate') {
       const r = loadReport(requireFlag(flags, 'report'));
       const p = arg('policy') ? readJson(resolve(arg('policy'))) : {};

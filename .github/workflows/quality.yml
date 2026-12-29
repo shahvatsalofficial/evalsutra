@@ -47,6 +47,8 @@ jobs:
       - run: node scripts/check-architecture.mjs
       - run: node scripts/check-compare.mjs
       - run: node scripts/check-safety-net.mjs
+      - run: node scripts/build-launch.mjs --check
+      - run: node scripts/check-launch.mjs
       - run: node scripts/check-workflows.mjs
       - run: node scripts/check-brand.mjs
       - run: node scripts/check-ruleset.mjs

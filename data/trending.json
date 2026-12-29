@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "refreshed": "2026-12-29",
+  "topics": [
+    {
+      "id": "release-gate",
+      "topic": "Release gates versus dashboards",
+      "page": "15-how-it-works.md",
+      "idea": "When a gate helps more than another chart",
+      "query": "release gate",
+      "activity": 5652
+    },
+    {
+      "id": "supply-chain",
+      "topic": "SBOM and signed checksums for CLI tools",
+      "page": "19-security-glance.md",
+      "idea": "Checking which workflow built your CLI",
+      "query": "sbom",
+      "activity": 2370
+    },
+    {
+      "id": "standards",
+      "topic": "New agent security standards such as OWASP agentic guidance",
+      "page": "07-security-and-legal.md",
+      "idea": "Mapping eval cases to a security standard",
+      "query": "owasp",
+      "activity": 842
+    },
+    {
+      "id": "skill-safety",
+      "topic": "Skill and MCP install safety in AI editors",
+      "page": "06-skills-catalog.md",
+      "idea": "Installing agent skills without overwriting your files",
+      "query": "mcp security",
+      "activity": 798
+    },
+    {
+      "id": "secret-leak",
+      "topic": "Secret leakage in shared agent traces",
+      "page": "16-threat-model.md",
+      "idea": "Redacting traces before you share them",
+      "query": "secret leak",
+      "activity": 722
+    },
+    {
+      "id": "missing-proof",
+      "topic": "Agent evals that treat missing proof as a pass",
+      "page": "11-faq-and-glossary.md",
+      "idea": "Why an unmeasured check should block a release",
+      "query": "agent evaluation",
+      "activity": 535
+    },
+    {
+      "id": "judge-bias",
+      "topic": "Model-judge bias",
+      "page": "02-functional-specification.md",
+      "idea": "Letting a judge flag problems without approving releases",
+      "query": "llm judge",
+      "activity": 415
+    },
+    {
+      "id": "false-success",
+      "topic": "Tool-call traces that claim success after a failed call",
+      "page": "14-real-world-scenarios.md",
+      "idea": "Reading the trace instead of the final answer",
+      "query": "tool call failed",
+      "activity": 277
+    },
+    {
+      "id": "small-samples",
+      "topic": "Regression comparison with too little data",
+      "page": "04-technical-reference.md",
+      "idea": "How many cases a fair comparison needs",
+      "query": "eval regression",
+      "activity": 161
+    },
+    {
+      "id": "air-gapped",
+      "topic": "Offline and air-gapped evaluation",
+      "page": "22-offline-install.md",
+      "idea": "Installing an eval tool with no registry",
+      "query": "offline evaluation",
+      "activity": 144
+    }
+  ]
+}

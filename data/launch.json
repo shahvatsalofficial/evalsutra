@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "ethics": [
+    "No bought stars.",
+    "No star-for-star trades.",
+    "No vote rings.",
+    "No fake accounts.",
+    "No hidden text written for AI engines.",
+    "Follow every community's rules.",
+    "Say plainly that you built the tool.",
+    "No tracking in the tool or on the Pages site."
+  ],
+  "posts": [
+    {
+      "id": "show-hn",
+      "channel": "Show HN",
+      "limit": 2000,
+      "titleLimit": 80,
+      "rules": "https://news.ycombinator.com/showhn.html",
+      "ruleNote": "Something people can try, made by the poster. No asking friends to upvote.",
+      "title": "Show HN: EvalSutra, offline evals for AI agents that never guess a pass",
+      "body": "I built EvalSutra because my agents kept saying \"done\" when a tool call had failed. You write rules first, record what the agent did, and EvalSutra grades that record. Missing evidence is inconclusive, and another model's opinion cannot prove a pass.\n\nIt runs offline with no API key and no runtime dependencies. The grader gets {{correct}} of {{cases}} known-answer cases right, with {{falsePass}} false passes. Those cases are synthetic, so treat that as a check of the grader, not a claim about your agent.\n\nTry it: npx evalsutra demo --bad\n\nI would like feedback on the rule format and on what evidence you record today."
+    },
+    {
+      "id": "reddit-localllama",
+      "channel": "Reddit r/LocalLLaMA",
+      "limit": 3000,
+      "titleLimit": 300,
+      "rules": "https://www.reddit.com/r/LocalLLaMA/about/rules",
+      "ruleNote": "Disclose that you made it, keep self-promotion a small share of your activity, and use the resources flair.",
+      "title": "I made an offline, keyless eval CLI for agents (Apache-2.0)",
+      "body": "Disclosure: I built this.\n\nEvalSutra grades recorded agent runs against rules you write first. It does not call any model, so it works next to a local setup. If a measurement is missing, the result is inconclusive.\n\nThe grader matches {{correct}} of {{cases}} synthetic known-answer cases. It ships {{assertions}} check types and has no runtime dependencies.\n\nRun npx evalsutra demo to see a sample report. Feedback on the trace checks is welcome."
+    },
+    {
+      "id": "reddit-ai-agents",
+      "channel": "Reddit r/AI_Agents",
+      "limit": 3000,
+      "titleLimit": 300,
+      "rules": "https://www.reddit.com/r/AI_Agents/about/rules",
+      "ruleNote": "Lead with what you learned, disclose ownership, and follow the self-promotion rules.",
+      "title": "What I learned building a release gate for AI agents",
+      "body": "I built EvalSutra, an open-source tool that grades recorded agent runs. Three lessons:\n\n- A confident final answer says little. Check the tool calls and the end state.\n- Missing data should block a release decision, not count as a pass.\n- A model judge can flag a problem, but I do not let it approve a release alone.\n\nThe grader is tested on {{cases}} synthetic known-answer cases and gets {{correct}} right. Code is Apache-2.0. I am curious how others decide when an agent change is ready."
+    },
+    {
+      "id": "devto",
+      "channel": "dev.to",
+      "limit": 6000,
+      "titleLimit": 128,
+      "rules": "https://dev.to/code-of-conduct",
+      "ruleNote": "Write useful content, disclose that you made the tool, and avoid spam.",
+      "title": "Grading AI agents on recorded evidence with EvalSutra",
+      "body": "I am the author of EvalSutra, an Apache-2.0 command line tool for agent evaluation.\n\n## The problem\n\nAn agent can report success after its last tool call failed. Reading the reply does not catch that.\n\n## The approach\n\nWrite a suite of rules, record the run, then grade the record. EvalSutra has {{assertions}} deterministic check types, including forbidden tools, tool order and latency limits.\n\n## Honest results\n\nMissing evidence is inconclusive. A model judge cannot prove a pass. The release gate is NO_GO, REVIEW or GO_CANDIDATE, and GO_CANDIDATE is not deployment approval.\n\n## Checking the grader\n\nOn {{cases}} synthetic known-answer cases the grader gets {{correct}} right, with {{falsePass}} false passes and {{falseFail}} false fails.\n\n## Try it\n\nRun npx evalsutra demo --bad and open the HTML report."
+    },
+    {
+      "id": "linkedin",
+      "channel": "LinkedIn",
+      "limit": 3000,
+      "titleLimit": 120,
+      "rules": "https://www.linkedin.com/legal/professional-community-policies",
+      "ruleNote": "Be accurate about who built it and what it does.",
+      "title": "EvalSutra: check what your AI agent did",
+      "body": "I built EvalSutra, an open-source tool that checks recorded AI agent runs against rules you write first.\n\nIt runs offline, needs no API key, and never counts missing proof as a pass. The grader matches {{correct}} of {{cases}} synthetic known-answer cases.\n\nIf your team ships agents, I would value your feedback."
+    },
+    {
+      "id": "product-hunt",
+      "channel": "Product Hunt",
+      "limit": 500,
+      "titleLimit": 60,
+      "rules": "https://www.producthunt.com/launch",
+      "ruleNote": "Tagline and description stay within the length limits. Do not ask for upvotes.",
+      "title": "Offline evals for AI agents that never guess a pass",
+      "body": "I built EvalSutra to grade recorded AI agent runs against rules you write first. Missing evidence is inconclusive. No API key, no runtime dependencies, Apache-2.0. The grader matches {{correct}} of {{cases}} synthetic known-answer cases."
+    }
+  ],
+  "listings": [
+    { "id": "awesome-llmops", "place": "awesome-llmops", "kind": "awesome-list", "url": "https://github.com/tensorchord/Awesome-LLMOps", "status": "ready" },
+    { "id": "awesome-ai-agents", "place": "awesome-ai-agents", "kind": "awesome-list", "url": "https://github.com/e2b-dev/awesome-ai-agents", "status": "ready" },
+    { "id": "alternativeto", "place": "AlternativeTo", "kind": "directory", "url": "https://alternativeto.net/", "status": "ready" },
+    { "id": "product-hunt", "place": "Product Hunt", "kind": "launch-site", "url": "https://www.producthunt.com/", "status": "ready" },
+    { "id": "stackshare", "place": "StackShare", "kind": "directory", "url": "https://stackshare.io/", "status": "ready" },
+    { "id": "node-weekly", "place": "Node Weekly", "kind": "newsletter", "url": "https://nodeweekly.com/", "status": "ready" },
+    { "id": "tldr-ai", "place": "TLDR AI", "kind": "newsletter", "url": "https://tldr.tech/ai", "status": "ready" },
+    { "id": "changelog-podcast", "place": "The Changelog", "kind": "podcast", "url": "https://changelog.com/podcast", "status": "ready" },
+    { "id": "latent-space", "place": "Latent Space", "kind": "podcast", "url": "https://www.latent.space/podcast", "status": "ready" },
+    { "id": "npm", "place": "npm", "kind": "registry", "url": "https://www.npmjs.com/package/evalsutra", "status": "listed", "proof": "https://www.npmjs.com/package/evalsutra" }
+  ],
+  "listingText": "EvalSutra AI - offline, keyless evaluation of recorded AI agent runs with honest release gates."
+}

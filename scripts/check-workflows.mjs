@@ -9,7 +9,7 @@ import { findActionRefs } from './check-pinned-actions.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = join(ROOT, '.github/workflows');
 const errors = [];
-const need = ['ci.yml', 'quality.yml', 'security.yml', 'codeql.yml', 'visual.yml', 'scorecard.yml', 'pages.yml', 'release.yml', 'publish.yml', 'dependabot-automerge.yml', 'pr-title.yml', 'report-only.yml', 'safety-net.yml'];
+const need = ['ci.yml', 'quality.yml', 'security.yml', 'codeql.yml', 'visual.yml', 'scorecard.yml', 'pages.yml', 'release.yml', 'publish.yml', 'dependabot-automerge.yml', 'pr-title.yml', 'report-only.yml', 'safety-net.yml', 'refresh-data.yml'];
 for (const n of need) if (!existsSync(join(dir, n))) errors.push(`missing workflow ${n}`);
 for (const name of readdirSync(dir).filter(n => n.endsWith('.yml'))) {
   const body = readFileSync(join(dir, name), 'utf8');

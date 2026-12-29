@@ -48,7 +48,7 @@ Generated from the CLI help text.
 | `validate` | validate --suite path \| validate --kind suite\|observations\|trace\|report\|capsule\|policy --in path |
 | `run` | run --suite path --observations path --out dir [--runner replay\|command] [--consent] [--dry-run] [--force]   Writes report.json/.md/.html and junit.xml atomically. Refuses to overwrite unless --force. Replay is the default. --runner command needs --consent. --suite and --observations are required. |
 | `compare` | compare --baseline report.json --candidate report.json [--out file] [--report md\|html] [--allow-lost-evidence] |
-| `report` | report --in report.json --format md\|html\|junit |
+| `report` | report --in report.json --format md\|html\|junit\|badge [--badge]  badge prints a plain-text "Checked with EvalSutra" line. --badge adds it as a report footer. Off by default. |
 | `gate` | gate --report report.json [--policy policy.json]  Apply a stricter policy to a report. Rechecks reportDigest. |
 | `install` | install --ide claude\|cursor\|codex\|gemini\|copilot --project path [--skills a,b] [--dry-run] |
 | `uninstall` | uninstall --ide ... --project path [--dry-run]  Removes unmodified EvalSutra files only. |

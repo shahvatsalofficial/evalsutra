@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "note": "Public counts only. Clones come from the GitHub traffic API and stay null when the workflow token cannot read them. No tracking in the tool or on the site.",
+  "sources": {
+    "stars": "https://api.github.com/repos/shahvatsalofficial/evalsutra",
+    "forks": "https://api.github.com/repos/shahvatsalofficial/evalsutra",
+    "clones": "https://api.github.com/repos/shahvatsalofficial/evalsutra/traffic/clones",
+    "downloads": "https://api.npmjs.org/downloads/point/last-week/evalsutra"
+  },
+  "snapshots": [
+    { "date": "2026-12-28", "stars": 7, "forks": 0, "clones": 1524, "downloads": 1253 }
+  ]
+}

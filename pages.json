@@ -66,7 +66,8 @@
         "11-faq-and-glossary",
         "12-contributor-handbook",
         "13-roadmap-and-status",
-        "17-brand"
+        "17-brand",
+        "26-launch-and-growth"
       ]
     }
   ],
@@ -199,6 +200,11 @@
     {
       "id": "17-brand",
       "file": "17-brand.html",
+      "nav": true
+    },
+    {
+      "id": "26-launch-and-growth",
+      "file": "26-launch-and-growth.html",
       "nav": true
     },
     {
