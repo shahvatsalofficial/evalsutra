@@ -89,6 +89,7 @@ export function buildLaunch(root = REPO_ROOT) {
   ].join('\n');
 
   const n = v => (v === null || v === undefined ? 'not available' : String(v));
+  const seo = readJsonFile(root, 'data/seo.json');
   out['documents/evalsutra/26-launch-and-growth.md'] = [
     '# Launch and growth', '',
     'Public growth numbers, share cards and the optional Checked with EvalSutra badge. This site has no tracking.', '',
@@ -103,6 +104,11 @@ export function buildLaunch(root = REPO_ROOT) {
     '## Checked with EvalSutra badge', '',
     'Off by default. Plain text, no link, no tracking and no network call.', '',
     '```bash', 'evalsutra report --in artifacts/run/report.json --format badge', 'evalsutra report --in artifacts/run/report.json --format md --badge', '```', '',
+    '## Search and sharing', '',
+    `Every page has its own title, description, canonical URL and 1200 by 630 share image. Structured data repeats the text you can read on the page. Each page stays under ${Math.round(seo.maxPageBytes / 1024)} KB without images.`, '',
+    ...Object.values(seo.cleanUrls).map(clean => `- [${seo.site}${clean}](${seo.site}${clean})`), '',
+    `The [sitemap](${seo.site}sitemap.xml) lists every page. After each deploy an IndexNow ping tells search engines that pages changed. Settings live in \`data/seo.json\`.`, '',
+    `Sutra family: ${seo.family.map(f => `[${f.name}](${f.url})`).join(', ')}.`, '',
     '## Watchlist', '',
     ...trending.topics.map(t => `- [${t.topic}](${t.page})`), ''
   ].join('\n');

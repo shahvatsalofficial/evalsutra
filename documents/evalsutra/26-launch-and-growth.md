@@ -31,6 +31,21 @@ evalsutra report --in artifacts/run/report.json --format badge
 evalsutra report --in artifacts/run/report.json --format md --badge
 ```
 
+## Search and sharing
+
+Every page has its own title, description, canonical URL and 1200 by 630 share image. Structured data repeats the text you can read on the page. Each page stays under 300 KB without images.
+
+- [https://shahvatsalofficial.github.io/evalsutra/](https://shahvatsalofficial.github.io/evalsutra/)
+- [https://shahvatsalofficial.github.io/evalsutra/brand/](https://shahvatsalofficial.github.io/evalsutra/brand/)
+- [https://shahvatsalofficial.github.io/evalsutra/compare/](https://shahvatsalofficial.github.io/evalsutra/compare/)
+- [https://shahvatsalofficial.github.io/evalsutra/architecture/](https://shahvatsalofficial.github.io/evalsutra/architecture/)
+- [https://shahvatsalofficial.github.io/evalsutra/benchmarks/](https://shahvatsalofficial.github.io/evalsutra/benchmarks/)
+- [https://shahvatsalofficial.github.io/evalsutra/faq/](https://shahvatsalofficial.github.io/evalsutra/faq/)
+
+The [sitemap](https://shahvatsalofficial.github.io/evalsutra/sitemap.xml) lists every page. After each deploy an IndexNow ping tells search engines that pages changed. Settings live in `data/seo.json`.
+
+Sutra family: [ArchSutra](https://github.com/shahvatsalofficial/archsutra-ai), [GovernSutra](https://github.com/shahvatsalofficial/governsutra-ai), [IntentSutra](https://github.com/shahvatsalofficial/intentsutra-ai), [PramanaSutra](https://github.com/shahvatsalofficial/pramanasutra-ai), [VigilSutra](https://github.com/shahvatsalofficial/vigilsutra).
+
 ## Watchlist
 
 - [Release gates versus dashboards](15-how-it-works.md)

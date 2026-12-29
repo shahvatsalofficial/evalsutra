@@ -2,7 +2,7 @@ name: Deploy docs to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['documents/**', 'assets/**', 'scripts/pages-*.mjs', '.github/workflows/pages.yml']
+    paths: ['documents/**', 'assets/**', 'scripts/pages-*.mjs', 'scripts/indexnow.mjs', 'data/seo.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,3 +42,6 @@ jobs:
           include-hidden-files: true
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: IndexNow ping (report only)
+        continue-on-error: true
+        run: node scripts/indexnow.mjs

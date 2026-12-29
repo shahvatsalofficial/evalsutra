@@ -19,6 +19,7 @@ for (const item of faq.items) {
   if (words > 60) errors.push(`faq answer over 60 words: ${item.id}`);
   if (words < 40) errors.push(`faq answer under 40 words: ${item.id}`);
   if (!pages.includes(item.q)) errors.push(`Pages FAQ missing question: ${item.q}`);
+  if (!pages.includes(item.a)) errors.push(`Pages FAQ answer drifted: ${item.id}`);
   if (!llms.includes(item.q) && !llms.includes(item.id)) errors.push(`llms.txt missing FAQ id or question: ${item.id}`);
 }
 if (!readme.includes('docs/faq.json')) errors.push('README.md missing docs/faq.json');

@@ -100,6 +100,11 @@ export function pagesInventory() {
   return { schemaVersion: 1, version: pkg().version, nav, groups: groups.map(([name, keys]) => ({ name, pages: keys })), pages };
 }
 
+export function syncFaqPage(md, items) {
+  const answers = new Map(items.map(i => [i.q, i.a]));
+  return md.replace(/^\*\*(.+?)\*\* .*$/gm, (line, q) => (answers.has(q) ? `**${q}** ${answers.get(q)}` : line));
+}
+
 export function buildReference() {
   const tech = replaceBlock(replaceBlock(read('documents/evalsutra/04-technical-reference.md'), 'cli-commands', `## Commands\n\nGenerated from the CLI help text.\n\n${renderCliTable()}`), 'report-fields', `## Report fields\n\nGenerated from \`schemas/report.schema.json\`.\n\n${renderReportFields()}`);
   const skills = replaceBlock(read('documents/evalsutra/06-skills-catalog.md'), 'skills-table', `## The ${skillRows().length} skills\n\nGenerated from \`.agents/skills/*/SKILL.md\`.\n\n${renderSkillsTable()}`);
@@ -109,6 +114,7 @@ export function buildReference() {
     'documents/evalsutra/04-technical-reference.md': tech.endsWith('\n') ? tech : `${tech}\n`,
     'documents/evalsutra/06-skills-catalog.md': skills.endsWith('\n') ? skills : `${skills}\n`,
     'documents/evalsutra/24-changelog.md': changelog.endsWith('\n') ? changelog : `${changelog}\n`,
+    'documents/evalsutra/11-faq-and-glossary.md': syncFaqPage(read('documents/evalsutra/11-faq-and-glossary.md'), JSON.parse(read('docs/faq.json')).items),
     'pages.json': pages
   };
 }

@@ -10,8 +10,38 @@ concurrency:
   group: report-only
   cancel-in-progress: false
 jobs:
+  lighthouse:
+    name: Lighthouse phone scores
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      summary: ${{ steps.summary.outputs.text }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Run Lighthouse on the live home page (phone)
+        continue-on-error: true
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lh" --ignore-scripts --no-audit --no-fund lighthouse@13.9.1
+          "$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" https://shahvatsalofficial.github.io/evalsutra/ --form-factor=mobile --output=json --output-path="$RUNNER_TEMP/lh.json" --chrome-flags="--headless=new --no-sandbox" --quiet
+      - id: summary
+        name: Summarise scores
+        run: |
+          {
+            echo 'text<<LIGHTHOUSE_END'
+            node scripts/lighthouse-report.mjs "$RUNNER_TEMP/lh.json"
+            echo 'LIGHTHOUSE_END'
+          } >> "$GITHUB_OUTPUT"
   report:
     name: Live settings and discoverability
+    needs: lighthouse
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,11 +55,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          LIGHTHOUSE: ${{ needs.lighthouse.outputs.summary }}
         run: |
           node scripts/check-repo-settings.mjs --live | tee "$RUNNER_TEMP/settings.txt"
           node scripts/check-discoverability.mjs --live | tee "$RUNNER_TEMP/discover.txt"
           node scripts/check-scorecard.mjs --live | tee -a "$RUNNER_TEMP/discover.txt" || echo "scorecard: reported above"
           node scripts/check-security-programme.mjs --live | tee -a "$RUNNER_TEMP/discover.txt"
+          printf '%s\n' "${LIGHTHOUSE:-lighthouse: NOT_RUN}" | tee -a "$RUNNER_TEMP/discover.txt"
       - name: Open or update one report issue
         env:
           GH_TOKEN: ${{ github.token }}
