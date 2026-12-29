@@ -1106,14 +1106,14 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript and for the workflows | yes |
 | `scorecard.yml` | push to main, weekly | OpenSSF Scorecard | no |
 | `report-only.yml` | weekly, manual | Live GitHub settings, Scorecard floor, security.txt, Lighthouse phone scores and external links; opens one issue and never fails a pull request | no |
-| `diagrams.yml` | push to main, pull request | architecture rules and a mermaid-cli render of every diagram | no |
-| `ci.yml` pack | push to main, pull request | checks that every security and quality control is still in place and every action is pinned | yes, through `CI gate` |
+| `ci.yml` diagrams | push to main, pull request | architecture rules and a mermaid-cli render of every diagram | yes, through `CI gate` |
+| `ci.yml` pack | push to main, pull request | checks that every security and quality control is still in place, every action is pinned, and the Scorecard floor was not lowered | yes, through `CI gate` |
 | `ci.yml` links | push to main, pull request | offline lychee check of internal links and a typo check of README and docs | yes, through `CI gate` |
 | `pages.yml` | push to main touching `documents/**`, `assets/**`, or this workflow | deploys this documentation site and sends a report-only IndexNow ping | no |
 | `release.yml` | tag `v*` | tag equals version; tests; SBOM; SHA-256; attestation; GitHub Release files | no |
 | `publish.yml` | published GitHub release | CI gate check; tag check; tarball smoke test; SBOM; checksums; attestation; npm publish with provenance | no |
 | `safety-net.yml` | daily, manual | catch-up dispatch, scheduled red-main check, post-publish install check | no |
-| `refresh-data.yml` | weekly, monthly, manual | refreshes public data files and opens a pull request | no |
+| `refresh-data.yml` | weekly, monthly, manual | refreshes public data files, raises the Scorecard floor after a better score, and opens a pull request | no |
 | `ci.yml` red-main job | after CI gate on main | one red-main issue, bot-only revert pull request | no |
 
 ## How this repo is kept safe
@@ -1124,8 +1124,10 @@ Workflows live in `.github/workflows/`. Default permission is `contents: read`. 
 
 - Every change runs tests on Windows and Linux before it can merge.
 - CodeQL, a secret scan, dependency review and an OSV scan look for security problems.
-- Every action is pinned to a commit, every job has its own permissions and a time limit, and Linux jobs record their network use with harden-runner.
-- OpenSSF Scorecard runs weekly. The target is 8 or more.
+- Every action is pinned to a commit, and every job has its own permissions and a time limit.
+- Ubuntu-only jobs use harden-runner in block mode, so each job reaches only the hosts on its allow-list. The Scorecard workflow, the Alpine container job and the mixed Windows and Linux jobs are the exceptions.
+- OpenSSF Scorecard runs weekly. The target is 8 or more. CI rejects a change that lowers the recorded floor, and a weekly job raises the floor after a better score.
+- Every architecture diagram must render before a change can merge.
 - Releases ship an SBOM, signed checksums and provenance.
 - Internal links and spelling in the docs are checked on every change. External links and Lighthouse scores are reported weekly and never block a merge.
 - `scripts/check-workflows.mjs` fails the CI gate if any of these controls is removed.
@@ -1170,7 +1172,7 @@ npm audit signatures
 
 ## npm publish (maintainer action)
 
-Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, `evalsutra@0.8.0`, `evalsutra@0.8.1`, `evalsutra@0.9.0`, and `evalsutra@0.9.1` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
+Published as [`evalsutra`](https://www.npmjs.com/package/evalsutra). The repository contains `.github/workflows/publish.yml`, which publishes with npm **trusted publishing** (OIDC, provenance, no stored token) when a GitHub release is published. Trusted publisher setup on npmjs.com is in place for owner `shahvatsalofficial`, repository `evalsutra`, workflow `publish.yml`. `publish.yml` published `evalsutra@0.5.2`, `evalsutra@0.5.3`, `evalsutra@0.5.4`, `evalsutra@0.6.0`, `evalsutra@0.7.0`, `evalsutra@0.8.0`, `evalsutra@0.8.1`, `evalsutra@0.9.0`, `evalsutra@0.9.1`, and `evalsutra@0.10.0` with provenance. A manual `npm publish` remains a fallback and needs the maintainer's login and two-factor code.
 
 ```bash
 npm test && node packages/cli/evalsutra.mjs audit   # must be green
@@ -1187,7 +1189,7 @@ Semantic versioning. 0.x means the CLI and report format may still change; chang
 
 ## Hardening backlog
 
-Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, and `0.9.1` with provenance. Best Practices passing badge earned as project 18885. Gold is not claimed.
+Done: Actions pinned to SHAs, Dependabot, CodeQL, gitleaks, dependency review, OSV-Scanner, PR title lint, OpenSSF Scorecard, actionlint, zizmor, branch protection, coverage floor, mutation score, fuzz tests, SBOM and checksums on the GitHub Release path, and successful npm trusted publishes of `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, `0.9.1`, and `0.10.0` with provenance. harden-runner block mode, a required diagram render, and a Scorecard floor that only rises are in place. Best Practices passing badge earned as project 18885. Gold is not claimed.
 
 
 # FAQ and glossary
@@ -1376,7 +1378,7 @@ Legend: **Done** = implemented and tested. **Planned** = not implemented. Nothin
 | Property-based and fuzz tests | Done (in-repo fuzz; no extra package) |
 | Server API and accessible dashboard | Planned |
 | Verified live skill discovery in each IDE | Planned |
-| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, and `0.9.1` |
+| npm publication | Done (`evalsutra` on npm). Trusted publishing with provenance published `0.5.2`, `0.5.3`, `0.5.4`, `0.6.0`, `0.7.0`, `0.8.0`, `0.8.1`, `0.9.0`, `0.9.1`, and `0.10.0` |
 | Signed releases, SBOM, Scorecard | SBOM, checksums, and GitHub artifact attestation on the GitHub Release; Scorecard runs; npm provenance is on the published tarball |
 
 ## Next milestones
@@ -1796,7 +1798,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | Private vulnerability reporting | On, checked with the GitHub API on 2026-12-24 | [Report form](https://github.com/shahvatsalofficial/evalsutra/security/advisories/new) |
 | security.txt | Served at `/evalsutra/.well-known/security.txt` on the Pages site | [security.txt](https://shahvatsalofficial.github.io/evalsutra/.well-known/security.txt) |
 | Response times | Acknowledge in 3 days, fix plan in 14 days (a target of one maintainer, not a guarantee) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md) |
-| OpenSSF Scorecard | Public Scorecard 5.7, read 2026-12-23; CI holds it as the floor | [Live score](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra), [floor file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/scorecard-floor.json) |
+| OpenSSF Scorecard | Public Scorecard 7.3, read 2026-12-29; CI holds it as the floor | [Live score](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/evalsutra), [floor file](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/scorecard-floor.json) |
 | OpenSSF Best Practices badge | Passing badge earned on 2026-12-28 as project 18885. Passing criteria 100 percent. Gold is not claimed | [Project 18885](https://www.bestpractices.dev/projects/18885), [badge](https://www.bestpractices.dev/projects/18885/badge), [registry query](https://www.bestpractices.dev/projects.json?url=https://github.com/shahvatsalofficial/evalsutra) |
 | Pinned actions | Every action is pinned by commit SHA and CI fails otherwise | [check](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-pinned-actions.mjs), [workflows](https://github.com/shahvatsalofficial/evalsutra/tree/main/.github/workflows) |
 | CodeQL | On for JavaScript and workflows, every pull request and weekly | [codeql.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/codeql.yml), [runs](https://github.com/shahvatsalofficial/evalsutra/actions/workflows/codeql.yml) |
@@ -1807,7 +1809,7 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 | Deprecation notice | At least one minor release and 90 days before removal | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [stability contract](20-stability.md) |
 | CVE path | GitHub Security Advisory, then Request CVE (GitHub assigns the number) | [SECURITY.md](https://github.com/shahvatsalofficial/evalsutra/blob/main/SECURITY.md), [GitHub docs](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/publishing-a-repository-security-advisory) |
 | Fuzzing | Property-based tests with a fixed seed on every pull request | [properties](https://github.com/shahvatsalofficial/evalsutra/blob/main/fuzz/properties.js) |
-| npm provenance | Trusted publishing on 0.5.2 through 0.9.1 | [npm](https://www.npmjs.com/package/evalsutra) |
+| npm provenance | Trusted publishing on 0.5.2 through 0.10.0 | [npm](https://www.npmjs.com/package/evalsutra) |
 | Threat model | Written | [Threat model](16-threat-model.md) |
 | Offline default | Static check plus `evalsutra offline-check` | [check-offline](https://github.com/shahvatsalofficial/evalsutra/blob/main/scripts/check-offline.mjs) |
 | Secret and dependency scans | gitleaks, OSV-Scanner, dependency review | [security.yml](https://github.com/shahvatsalofficial/evalsutra/blob/main/.github/workflows/security.yml) |
@@ -1817,15 +1819,15 @@ This page lists each public security item and where to check it. OpenSSF Gold is
 Download the release package and ask GitHub which workflow built it:
 
 ```bash
-gh release download v0.9.1 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
-gh attestation verify evalsutra-0.9.1.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
+gh release download v0.10.0 --repo shahvatsalofficial/evalsutra --pattern "*.tgz"
+gh attestation verify evalsutra-0.10.0.tgz --repo shahvatsalofficial/evalsutra --format json --jq ".[].verificationResult.signature.certificate.buildSignerURI"
 ```
 
-Real output, 2026-12-28:
+Real output, 2026-12-29:
 
 ```text
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.9.1
-https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.9.1
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/publish.yml@refs/tags/v0.10.0
+https://github.com/shahvatsalofficial/evalsutra/.github/workflows/release.yml@refs/tags/v0.10.0
 ```
 
 ## SLSA: what is missing for Level 3
@@ -1853,7 +1855,7 @@ This level is our own reading of GitHub's definition. Nobody outside the project
 ## Known limits
 
 - The security.txt standard expects the file at the domain root. A project Pages site can only serve it under `/evalsutra/`.
-- Scorecard items that code cannot fix: Code-Review (one maintainer), Maintained (repository younger than 90 days), and part of Branch-Protection (no required second approver). The Best Practices passing badge was earned on 2026-12-28; a later Scorecard refresh may still lag.
+- Scorecard items that code cannot fix: Code-Review (one maintainer), Maintained (repository younger than 90 days), and part of Branch-Protection (no required second approver). The Best Practices passing badge was earned on 2026-12-28 and now counts in the Scorecard. The recorded floor only rises: CI rejects a lower floor, and a weekly job raises it after a better public score.
 
 
 # Stability contract
@@ -2103,6 +2105,11 @@ Source: [ARCHITECTURE.md](https://github.com/shahvatsalofficial/evalsutra/blob/m
 This page is generated from `CHANGELOG.md`. Current package version: **0.10.0**.
 
 ## Unreleased
+
+- Record that `publish.yml` published `evalsutra@0.10.0` with provenance.
+- Raise the OpenSSF Scorecard floor to 7.3. CI rejects a change that lowers the floor, and a weekly `refresh-data.yml` job raises it after a better public score. Gold is not claimed.
+- Switch every harden-runner job to block mode with an allow-list of hosts. `scripts/check-workflows.mjs` enforces it.
+- Move the diagram render into `ci.yml` so `CI gate` requires it before a merge.
 
 ## 0.10.0 (2026-12-29)
 

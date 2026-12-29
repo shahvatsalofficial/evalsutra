@@ -3,8 +3,9 @@
 // Copyright 2026 Vatsal Shah
 // Scheduled data refresh. Live reads happen only here, from refresh-data.yml. Then opens one pull request.
 import { spawnSync } from 'node:child_process';
-import { REPO_ROOT, readJsonFile, jsonText, writeOutputs, isMain } from './gen-lib.mjs';
+import { REPO_ROOT, readJsonFile, readText, jsonText, writeOutputs, isMain } from './gen-lib.mjs';
 import { registryUrl, refreshTool } from './compare-facts.mjs';
+import { SCORECARD_API, compareScorecard, raiseFloor, recordResult, glanceLine } from './check-scorecard.mjs';
 
 const repo = process.env.GITHUB_REPOSITORY || 'shahvatsalofficial/evalsutra';
 
@@ -72,7 +73,30 @@ export async function refreshCompare(data, { date, bench, getJson: load, reachab
   return { ...data, updated: date, tools };
 }
 
+const GLANCE = 'documents/evalsutra/19-security-glance.md';
+
+// Raises the Scorecard floor after a better public score. A drop changes nothing and is reported.
+export function scorecardOutputs(floor, page, result) {
+  const problems = compareScorecard(floor, result);
+  if (problems.length) throw new Error(problems.join('; '));
+  const next = raiseFloor(floor, result);
+  if (!next) return {};
+  const line = /Public Scorecard \d+\.\d, read \d{4}-\d{2}-\d{2}; CI holds it as the floor/;
+  if (!line.test(page)) throw new Error(`${GLANCE} has no Scorecard line`);
+  return {
+    '.github/scorecard-floor.json': jsonText(next),
+    'tests/fixtures/scorecard-recorded.json': jsonText(recordResult(result)),
+    [GLANCE]: page.replace(line, glanceLine(next))
+  };
+}
+
 const JOBS = {
+  async scorecard() {
+    const floor = readJsonFile(REPO_ROOT, '.github/scorecard-floor.json');
+    const outputs = scorecardOutputs(floor, readText(REPO_ROOT, GLANCE), await getJson(SCORECARD_API));
+    if (!Object.keys(outputs).length) { console.log(`scorecard: floor ${floor.score} unchanged`); return; }
+    writeOutputs(REPO_ROOT, outputs);
+  },
   async growth(date) {
     const growth = readJsonFile(REPO_ROOT, 'data/growth.json');
     const info = JSON.parse(ok('gh', ['api', `repos/${repo}`]));

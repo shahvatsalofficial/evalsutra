@@ -1,20 +1,27 @@
 {
-  "note": "Lowest acceptable public OpenSSF Scorecard values, read from api.securityscorecards.dev. Raise it after a better score is read; do not lower it to hide a drop.",
-  "readAt": "2026-12-23T16:49:10Z",
-  "commit": "34c3f70d7d00fdf7b44d647a58a725d9945d1f7c",
-  "score": 5.7,
+  "note": "Lowest acceptable public OpenSSF Scorecard values, read from api.securityscorecards.dev. The weekly scorecard job in refresh-data.yml raises it after a better score. CI rejects a pull request that lowers it.",
+  "readAt": "2026-12-29T16:09:18Z",
+  "commit": "bd87ab66a7b559e12c54df83fdade35d2d977295",
+  "score": 7.3,
   "target": 8,
   "checks": {
     "Binary-Artifacts": 10,
     "Branch-Protection": 4,
     "CI-Tests": 10,
+    "CII-Best-Practices": 5,
+    "Code-Review": 0,
+    "Contributors": 0,
     "Dangerous-Workflow": 10,
     "Dependency-Update-Tool": 10,
+    "Fuzzing": 10,
     "License": 10,
+    "Maintained": 0,
     "Packaging": 10,
-    "Pinned-Dependencies": 8,
+    "Pinned-Dependencies": 9,
     "SAST": 10,
     "Security-Policy": 10,
+    "Signed-Releases": 4,
+    "Token-Permissions": 10,
     "Vulnerabilities": 10
   }
 }

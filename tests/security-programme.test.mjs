@@ -125,7 +125,7 @@ const PLANTED = [
   ['proof link to a missing file', 'documents/evalsutra/19-security-glance.md', 'blob/main/SECURITY.md', 'blob/main/NOPE.md', /NOPE\.md/],
   ['fake Best Practices badge', 'README.md', '## Security', '[![bp](https://www.bestpractices.dev/projects/1/badge)](https://www.bestpractices.dev/projects/1)\n\n## Security', /Best Practices badge/],
   ['registered badge removed from README', 'README.md', /\[!\[OpenSSF Best Practices\][^\n]*\n/, '', /Best Practices badge/],
-  ['score that was not read', 'documents/evalsutra/19-security-glance.md', /Scorecard 5\.7/g, 'Scorecard 9.9', /score/i],
+  ['score that was not read', 'documents/evalsutra/19-security-glance.md', /Scorecard \d+\.\d/g, 'Scorecard 9.9', /score/i],
   ['missing Scorecard badge', 'README.md', /\[!\[OpenSSF Scorecard\][^\n]*\n/, '', /Scorecard badge/],
   ['badge for another repo', 'README.md', 'api.scorecard.dev/projects/github.com/shahvatsalofficial/evalsutra/badge', 'api.scorecard.dev/projects/github.com/ossf/scorecard/badge', /badge/i],
   ['response time removed', 'SECURITY.md', 'acknowledge in 3 days', 'acknowledge soon', /3 days/],

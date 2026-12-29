@@ -20,7 +20,40 @@ jobs:
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            alternativeto.net:443
+            api.github.com:443
+            api.scorecard.dev:443
+            arize.com:443
+            changelog.com:443
+            deepeval.com:443
+            dev.to:443
+            docs.github.com:443
+            docs.ragas.io:443
+            github.com:443
+            img.shields.io:443
+            inspect.aisi.org.uk:443
+            langfuse.com:443
+            news.ycombinator.com:443
+            nodeweekly.com:443
+            objects.githubusercontent.com:443
+            pypi.org:443
+            raw.githubusercontent.com:443
+            registry.npmjs.org:443
+            release-assets.githubusercontent.com:443
+            scorecard.dev:443
+            shahvatsalofficial.github.io:443
+            stackshare.io:443
+            tldr.tech:443
+            token.actions.githubusercontent.com:443
+            www.bestpractices.dev:443
+            www.latent.space:443
+            www.linkedin.com:443
+            www.npmjs.com:443
+            www.producthunt.com:443
+            www.promptfoo.dev:443
+            www.reddit.com:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -61,7 +94,14 @@ jobs:
     steps:
       - uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
-          egress-policy: audit
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            api.securityscorecards.dev:443
+            bestpractices.dev:443
+            github.com:443
+            shahvatsalofficial.github.io:443
+            www.bestpractices.dev:443
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
