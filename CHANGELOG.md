@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a hands-off safety net: publish only after CI gate, catch-up dispatch, one red-main issue, bot-only revert pull request, post-publish install check, and a manual path in `docs/maintaining.md`. Red-main handling runs after CI gate on `main` and on the daily schedule.
 - Add a benchmarks Pages page generated only from `benchmarks/results.json`. Two known-answer runs keep the same counts. `scripts/check-benchmarks.mjs` fails if a page number drifts from that file.
 - Add `pages.json`, generated CLI/report reference, skills catalog tables, and a changelog Pages page. `scripts/check-pages.mjs` fails if a listed page is missing, a CLI command or skill is absent, or the changelog page lacks the package version.
 - Record that OpenSSF Best Practices project 18885 earned the passing badge on 2026-12-28, and that `publish.yml` published `evalsutra@0.9.1` with provenance. Gold is not claimed.

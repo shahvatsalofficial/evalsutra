@@ -1,0 +1,21 @@
+{
+  "heading": "How this repo is kept safe",
+  "killSwitch": "AUTOMERGE_ENABLED=false",
+  "manualPath": "docs/maintaining.md",
+  "gate": "CI gate",
+  "dispatchWorkflows": ["ci.yml", "pages.yml", "release.yml", "safety-net.yml"],
+  "scripts": [
+    "scripts/safety-net.mjs",
+    "scripts/automerge-policy.mjs",
+    "scripts/check-safety-net.mjs",
+    "scripts/publish-gate.mjs",
+    "scripts/publish-dry-run.mjs",
+    "scripts/safety-net-live.mjs"
+  ],
+  "promises": [
+    "CI gate",
+    "AUTOMERGE_ENABLED=false",
+    "docs/maintaining.md",
+    "never reverted by script"
+  ]
+}

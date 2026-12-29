@@ -169,7 +169,7 @@ test('F14 upgradeCheck reports missing goldens and status diffs', () => {
 });
 
 test('quality check scripts pass clean and reject planted bad titles', () => {
-  const scripts = ['check-seo.mjs', 'check-aeo.mjs', 'check-architecture.mjs', 'check-compare.mjs', 'check-workflows.mjs', 'check-brand.mjs', 'check-ruleset.mjs', 'check-repo-settings.mjs', 'check-discoverability.mjs', 'automerge-policy.mjs'];
+  const scripts = ['check-seo.mjs', 'check-aeo.mjs', 'check-architecture.mjs', 'check-compare.mjs', 'check-safety-net.mjs', 'check-workflows.mjs', 'check-brand.mjs', 'check-ruleset.mjs', 'check-repo-settings.mjs', 'check-discoverability.mjs', 'automerge-policy.mjs'];
   for (const name of scripts) {
     const r = spawnSync(process.execPath, [join(root, 'scripts', name)], { encoding: 'utf8', cwd: root });
     assert.equal(r.status, 0, `${name}: ${r.stderr || r.stdout}`);

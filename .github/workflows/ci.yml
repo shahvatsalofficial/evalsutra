@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -124,3 +125,33 @@ jobs:
           OFFLINE: ${{ needs.offline-install.result }}
           REPRODUCIBLE: ${{ needs.reproducible-build.result }}
         run: test "$TESTS" = "success" && test "$OFFLINE" = "success" && test "$REPRODUCIBLE" = "success"
+
+  redmain:
+    name: Red main safety net
+    needs: [gate]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (needs.gate.result == 'success' || needs.gate.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      checks: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Open one issue; revert only a bot merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GATE_RESULT: ${{ needs.gate.result }}
+          HEAD_SHA: ${{ github.sha }}
+        run: node scripts/safety-net-live.mjs redmain

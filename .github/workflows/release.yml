@@ -2,6 +2,12 @@ name: GitHub Release artifacts
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag such as v0.9.2
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
@@ -16,12 +22,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.inputs.tag || github.ref }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Release runs only from the tag it names
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          RUN_REF: ${{ github.ref }}
+        run: test "$RUN_REF" = "refs/tags/$RELEASE_TAG"
       - env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: node scripts/check-release.mjs
       - run: npm test
       - run: node packages/cli/evalsutra.mjs audit
@@ -33,11 +45,13 @@ jobs:
         with:
           cosign-release: 'v3.1.7'
       - name: Sign SHA256SUMS (Sigstore keyless) and verify the bundle
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           KIT="$RUNNER_TEMP/release"
           cosign sign-blob --yes --bundle "$KIT/SHA256SUMS.sigstore.json" "$KIT/SHA256SUMS"
           cosign verify-blob --bundle "$KIT/SHA256SUMS.sigstore.json" \
-            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/tags/$GITHUB_REF_NAME" \
+            --certificate-identity "https://github.com/$GITHUB_REPOSITORY/.github/workflows/release.yml@refs/tags/$RELEASE_TAG" \
             --certificate-oidc-issuer https://token.actions.githubusercontent.com \
             "$KIT/SHA256SUMS"
       - id: attest
@@ -47,15 +61,17 @@ jobs:
       - name: Attach the provenance bundle to the release files
         env:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
-        run: cp "$BUNDLE" "$RUNNER_TEMP/release/evalsutra-${GITHUB_REF_NAME#v}.intoto.jsonl"
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: cp "$BUNDLE" "$RUNNER_TEMP/release/evalsutra-${RELEASE_TAG#v}.intoto.jsonl"
       - name: Create or update the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           notes="$RUNNER_TEMP/notes.md"
-          awk -v ver="${GITHUB_REF_NAME#v}" 'BEGIN{p=0} $0 ~ "^## " ver {p=1; print; next} p && /^## / {exit} p {print}' CHANGELOG.md > "$notes"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" "$RUNNER_TEMP/release"/* --clobber
+          awk -v ver="${RELEASE_TAG#v}" 'BEGIN{p=0} $0 ~ "^## " ver {p=1; print; next} p && /^## / {exit} p {print}' CHANGELOG.md > "$notes"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/release"/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/release"/* --title "$GITHUB_REF_NAME" --notes-file "$notes"
+            gh release create "$RELEASE_TAG" "$RUNNER_TEMP/release"/* --title "$RELEASE_TAG" --notes-file "$notes"
           fi
