@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Vatsal Shah
 const title = process.env.PR_TITLE ?? process.argv[2] ?? '';
-if (typeof title !== 'string' || title.length < 8 || title.length > 90) {
-  console.error('PR title must be 8 to 90 characters');
+// Dependabot builds its own long titles from package and folder names.
+const max = /^deps(\(.+\))?: /.test(title) ? 200 : 90;
+if (typeof title !== 'string' || title.length < 8 || title.length > max) {
+  console.error('PR title must be 8 to ' + max + ' characters');
   process.exit(1);
 }
 if (!/^(feat|fix|docs|chore|test|ci|refactor)(\(.+\))?: /.test(title) && !/^deps: /.test(title)) {
