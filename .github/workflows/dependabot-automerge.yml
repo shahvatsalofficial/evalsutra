@@ -43,7 +43,8 @@ jobs:
           files=$(gh pr diff "$PR_NUMBER" --name-only)
           export PR_FILES="$files"
           if node scripts/automerge-policy.mjs --decide; then
-            gh pr merge --auto --squash "$PR_NUMBER"
+            # Repository auto-merge may be off; then a person merges and the job stays green.
+            gh pr merge --auto --squash "$PR_NUMBER" || echo "::notice::auto-merge not enabled; merge by hand"
           else
             gh label create needs-human --color B60205 --description "Needs a person" 2>/dev/null || true
             gh pr edit "$PR_NUMBER" --add-label needs-human
