@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "maxAgeDays": 120,
   "note": "Public product facts. Package size is the size the registry reports for the package alone, without its dependencies. Offline means the default documented use needs no model provider or hosted service. Feature and offline facts are curated from each project site and rechecked by the scheduled refresh.",
   "chooseUs": "you already have recorded runs and want an offline, keyless release gate",
@@ -31,7 +31,7 @@
         "offline": {
           "value": true,
           "source": "https://github.com/shahvatsalofficial/evalsutra",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -42,32 +42,32 @@
             "skills"
           ],
           "source": "https://github.com/shahvatsalofficial/evalsutra",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "Apache-2.0",
           "source": "https://www.npmjs.com/package/evalsutra",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
-          "value": 9108231,
+          "value": 9937867,
           "source": "https://www.npmjs.com/package/evalsutra",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
-          "value": "2026-12-28",
+          "value": "2026-12-29",
           "source": "https://www.npmjs.com/package/evalsutra",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Node.js)",
           "source": "https://www.npmjs.com/package/evalsutra",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "104 of 104 known-answer cases correct",
           "source": "benchmarks/results.json",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -84,7 +84,7 @@
         "offline": {
           "value": false,
           "source": "https://www.promptfoo.dev/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -95,32 +95,32 @@
             "redTeam"
           ],
           "source": "https://www.promptfoo.dev/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "MIT",
           "source": "https://www.npmjs.com/package/promptfoo",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
           "value": 36522845,
           "source": "https://www.npmjs.com/package/promptfoo",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
           "value": "2026-12-13",
           "source": "https://www.npmjs.com/package/promptfoo",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Node.js)",
           "source": "https://www.npmjs.com/package/promptfoo",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -137,7 +137,7 @@
         "offline": {
           "value": false,
           "source": "https://deepeval.com",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -148,32 +148,32 @@
             "rag"
           ],
           "source": "https://deepeval.com",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "Apache-2.0",
           "source": "https://pypi.org/project/deepeval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
           "value": 2686963,
           "source": "https://pypi.org/project/deepeval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
           "value": "2026-12-01",
           "source": "https://pypi.org/project/deepeval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Python)",
           "source": "https://pypi.org/project/deepeval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -190,7 +190,7 @@
         "offline": {
           "value": false,
           "source": "https://inspect.aisi.org.uk/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -199,32 +199,32 @@
             "ci"
           ],
           "source": "https://inspect.aisi.org.uk/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "MIT",
           "source": "https://pypi.org/project/inspect-ai/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
-          "value": 36223586,
+          "value": 36311702,
           "source": "https://pypi.org/project/inspect-ai/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
-          "value": "2026-12-16",
+          "value": "2026-12-29",
           "source": "https://pypi.org/project/inspect-ai/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Python)",
           "source": "https://pypi.org/project/inspect-ai/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -241,7 +241,7 @@
         "offline": {
           "value": false,
           "source": "https://github.com/EleutherAI/lm-evaluation-harness",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -249,32 +249,32 @@
             "benchmarks"
           ],
           "source": "https://github.com/EleutherAI/lm-evaluation-harness",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "MIT",
           "source": "https://pypi.org/project/lm-eval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
           "value": 9149387,
           "source": "https://pypi.org/project/lm-eval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
           "value": "2026-08-31",
           "source": "https://pypi.org/project/lm-eval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Python)",
           "source": "https://pypi.org/project/lm-eval/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -291,7 +291,7 @@
         "offline": {
           "value": false,
           "source": "https://docs.ragas.io",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -300,32 +300,32 @@
             "rag"
           ],
           "source": "https://docs.ragas.io",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "Apache-2.0",
           "source": "https://pypi.org/project/ragas/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
           "value": 470516,
           "source": "https://pypi.org/project/ragas/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
           "value": "2026-11-14",
           "source": "https://pypi.org/project/ragas/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Python)",
           "source": "https://pypi.org/project/ragas/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -342,7 +342,7 @@
         "offline": {
           "value": false,
           "source": "https://langfuse.com",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -351,32 +351,32 @@
             "modelJudge"
           ],
           "source": "https://langfuse.com",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "MIT",
           "source": "https://pypi.org/project/langfuse/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
-          "value": 713944,
+          "value": 807123,
           "source": "https://pypi.org/project/langfuse/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
-          "value": "2026-12-02",
+          "value": "2026-12-29",
           "source": "https://pypi.org/project/langfuse/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Python)",
           "source": "https://pypi.org/project/langfuse/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     },
@@ -393,7 +393,7 @@
         "offline": {
           "value": false,
           "source": "https://arize.com/docs/phoenix/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "features": {
           "value": [
@@ -402,32 +402,32 @@
             "modelJudge"
           ],
           "source": "https://arize.com/docs/phoenix/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "license": {
           "value": "Elastic-2.0",
           "source": "https://pypi.org/project/arize-phoenix/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "installSize": {
-          "value": 9285176,
+          "value": 9290587,
           "source": "https://pypi.org/project/arize-phoenix/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "lastRelease": {
-          "value": "2026-12-28",
+          "value": "2026-12-29",
           "source": "https://pypi.org/project/arize-phoenix/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "os": {
           "value": "Windows, macOS, Linux (Python)",
           "source": "https://pypi.org/project/arize-phoenix/",
-          "date": "2026-12-29"
+          "date": "2027-01-01"
         },
         "benchmark": {
           "value": "not measured",
           "source": "scripts/compare-facts.mjs",
-          "date": "2026-12-28"
+          "date": "2027-01-01"
         }
       }
     }
