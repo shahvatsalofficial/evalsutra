@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-28",
+  "date": "2027-01-01",
   "method": "Local keyword overlap between each buyer question and docs/faq.json. No online calls.",
   "answered": 18,
   "total": 20,
